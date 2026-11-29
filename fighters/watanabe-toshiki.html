@@ -325,6 +325,33 @@ table.cal{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px;
 table.cal{table-layout:fixed;width:100%;}
 table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word;}
 table.cal .ev-item{display:block;margin-top:2px;overflow-wrap:anywhere;word-break:break-word;}
+/* career timeline (batch 7, 2026-11-29): vertical lanes — wins left,
+losses right, newest first; compact spacing and fonts; no legend. */
+.tl{position:relative;padding:2px 0;margin-bottom:8px;}
+.tl:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#D2D2D7;}
+.tl-year{position:relative;text-align:center;margin:8px 0 3px;}
+.tl-year span{position:relative;background:#3A3A3C;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 11px;}
+.tl-row{position:relative;width:50%;padding:3px 26px 3px 0;box-sizing:border-box;}
+.tl-row.r{margin-left:50%;padding:3px 0 3px 26px;}
+.tl-dot{position:absolute;top:16px;right:-6px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;z-index:1;}
+.tl-row.r .tl-dot{right:auto;left:-6px;}
+.tl-card{background:#F5F5F7;border-radius:10px;padding:6px 11px;}
+.tl-card.title{border:2px solid #BF8700;}
+.tl-meta{font-size:10.5px;color:#6E6E73;}
+.tl-meta a{color:#0066CC;text-decoration:none;}
+.tl-opp{font-size:15px;font-weight:700;margin:0;}
+.tl-opp a{color:#1D1D1F;text-decoration:none;}
+.tl-opp a:hover{text-decoration:underline;}
+.tl-fin{font-size:11.5px;color:#3F3F44;}
+.tl-res{color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:0 7px;}
+.tl-crown{color:#BF8700;font-weight:700;font-size:11px;margin-left:5px;}
+.tl-ff{color:#0066CC;text-decoration:none;font-weight:600;font-size:11px;margin-left:7px;white-space:nowrap;}
+@media (max-width:760px){
+  .tl:before{left:9px;}
+  .tl-year{text-align:left;}
+  .tl-row,.tl-row.r{width:auto;margin-left:0;padding:3px 0 3px 26px;}
+  .tl-dot,.tl-row.r .tl-dot{left:3px;right:auto;}
+}
 table.cal thead th{font-size:11px;color:#6E6E73;font-weight:600;background:#F5F5F7;}
 table.cal td{height:70px;}
 table.cal .d{font-weight:700;font-size:12.5px;}
@@ -438,6 +465,8 @@ table.lb td.name{font-weight:600;}
 <tr><th>X</th><td class="none">―</td><th>Instagram</th><td class="none">―</td></tr>
 <tr><th>YouTube</th><td class="none">―</td></tr>
 </table>
+<h2>キャリア・タイムライン</h2>
+<div class="tl"><div class="tl-year"><span>2023</span></div><div class="tl-row l"><div class="tl-card"><div class="tl-meta">2023.06.24｜<a href="../rizin-43.html">RIZIN.43</a></div><div class="tl-opp"><a href="azumi-kento.html">安海健人</a></div><div class="tl-fin"><span class="tl-res" style="background:#0071E3">○ 勝利</span> 1R 1:07 膝十字固め</div></div><span class="tl-dot" style="background:#0071E3"></span></div></div>
 <h2>パフォーマンス（MMA）</h2><div class="stat-grid"><div class="stat-card"><div class="k">MMA試合数</div><div class="v">1</div><div class="s">1勝0敗</div></div><div class="stat-card"><div class="k">勝率</div><div class="v">100.0%</div><div class="s">勝÷（勝＋敗）</div></div><div class="stat-card"><div class="k">総試合時間</div><div class="v">1:07</div><div class="s">集計対象1試合の平均 1:07</div></div><div class="stat-card"><div class="k">最速勝利</div><div class="v">1:07</div><div class="s">RIZIN.43 vs 安海健人</div></div><div class="stat-card"><div class="k">1Rフィニッシュ勝ち</div><div class="v">1</div><div class="s">KO・TKO／一本</div></div><div class="stat-card"><div class="k">フィニッシュ率（勝ち）</div><div class="v">100.0%</div><div class="s">フィニッシュ勝ち1／全1勝</div></div></div><div class="donuts"><div class="donut-card"><div class="donut-top"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-hidden="true"><circle cx="52" cy="52" r="40" fill="none" stroke="#0071E3" stroke-width="13" stroke-dasharray="249.3 2.0" stroke-dashoffset="-0.0" transform="rotate(-90 52 52)"/></svg><div><h3>勝敗内訳（MMA全1試合）</h3><div class="donut-legend"><div><span class="sw" style="background:#0071E3"></span>一本勝ち 1（100.0%）</div></div></div></div><table class="rate-t">
 <tr><th></th><th>KO・TKO</th><th>一本</th><th>判定</th><th>フィニッシュ計</th></tr>
 <tr><th>勝ち（全1勝中）</th><td>0（0.0%）</td><td>1（100.0%）</td><td>0（0.0%）</td><td>1（100.0%）</td></tr>

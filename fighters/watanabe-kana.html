@@ -245,7 +245,8 @@
 </style>
 <style>
 /* --- design revision 2026-11-23 --- */
-.h1-jp{font-size:16px;color:#6E6E73;font-weight:600;margin-left:10px;}
+.h1-jp{display:block;font-size:15px;color:#6E6E73;font-weight:600;margin:4px 0 0;}
+.header-note{font-size:12.5px;color:#6E6E73;line-height:1.65;margin:0;padding:2px 0 12px;}
 header.site nav.main a{font-size:12px;letter-spacing:.02em;padding:6px 7px;}
 header.site .header-in{gap:12px;}
 .nav-search{display:inline-flex;align-items:center;}
@@ -291,7 +292,8 @@ table.index3 a:hover{text-decoration:underline;}
 .sort-row{margin:0 0 14px;}
 .profile-t{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6;margin:0 0 8px;}
 .profile-t th,.profile-t td{padding:9px 12px;border-bottom:1px solid #E8E8ED;text-align:left;vertical-align:top;}
-.profile-t th{width:110px;color:#6E6E73;font-weight:600;font-size:12.5px;white-space:nowrap;}
+.profile-t th{width:84px;color:#6E6E73;font-weight:600;font-size:12.5px;white-space:nowrap;}
+.profile-t tr th:nth-child(3){border-left:1px solid #E8E8ED;padding-left:16px;}
 .profile-t td.none{color:#86868B;}
 .profile-t a{color:#0066CC;text-decoration:none;}
 .profile-t a:hover{text-decoration:underline;}
@@ -301,7 +303,10 @@ table.index3 a:hover{text-decoration:underline;}
 .stat-card .v{font-size:24px;font-weight:700;line-height:1.25;margin-top:2px;}
 .stat-card .s{font-size:12px;color:#6E6E73;margin-top:2px;line-height:1.5;}
 .donuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0 4px;}
-.donut-card{background:#F5F5F7;border-radius:14px;padding:16px;display:flex;gap:16px;align-items:center;}
+.donut-card{background:#F5F5F7;border-radius:14px;padding:16px;}
+.donut-top{display:flex;gap:16px;align-items:center;}
+.donut-card .rate-t{width:100%;margin-top:12px;background:transparent;}
+.donut-card .rate-t th,.donut-card .rate-t td{border-bottom:1px solid #E8E8ED;}
 .donut-card h3{font-size:13px;margin:0 0 8px;font-weight:700;}
 .donut-legend{font-size:13px;line-height:1.9;}
 .donut-legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;}
@@ -317,7 +322,9 @@ table.history a:hover{text-decoration:underline;}
 .res-l{font-weight:700;color:#6E6E73;}
 table.history tr.lose{background:#F5F5F7;}
 table.cal{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px;line-height:1.45;margin:0 0 26px;}
-table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-align:top;text-align:left;}
+table.cal{table-layout:fixed;width:100%;}
+table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word;}
+table.cal .ev-item{display:block;margin-top:2px;overflow-wrap:anywhere;word-break:break-word;}
 table.cal thead th{font-size:11px;color:#6E6E73;font-weight:600;background:#F5F5F7;}
 table.cal td{height:70px;}
 table.cal .d{font-weight:700;font-size:12.5px;}
@@ -392,7 +399,7 @@ table.lb td.name{font-weight:600;}
 .board-note{font-size:12.5px;color:#6E6E73;line-height:1.65;margin:10px 0 0;}
 .board-links .board-note{grid-column:1/-1;margin:0;}
 .sortpills + .sortpills{border-top:1px solid #E8E8ED;padding-top:14px;margin-top:2px;}
-.h1-jp{font-size:16px;color:#6E6E73;font-weight:600;margin-left:10px;}
+.h1-jp{display:block;font-size:15px;color:#6E6E73;font-weight:600;margin:4px 0 0;}
 .sec-div{border-top:1px solid #E8E8ED;padding-top:28px;margin-top:38px;}
 .board-link{display:block;background:#F5F5F7;border-radius:14px;padding:16px 18px;color:#1D1D1F;text-decoration:none;}
 .board-link:hover{background:#ECECF0;}
@@ -423,26 +430,19 @@ table.lb td.name{font-weight:600;}
 <main class="wrap">
 <a class="back-link" href="../fighters.html">‹ Fightersへ戻る</a>
 <h1>渡辺華奈</h1>
-<div class="lead-note">
-<p>RIZIN通算 5試合 ／ 5勝0敗（MMAルールの試合のみ。キックボクシング等の試合は含みません）</p>
-</div>
 <h2>プロフィール</h2>
 <table class="profile-t">
-<tr><th>出身地</th><td>日本 東京都</td></tr>
-<tr><th>生年月日</th><td>1988年8月21日</td></tr>
-<tr><th>身長</th><td>167cm</td></tr>
-<tr><th>リーチ</th><td>168cm（66inc）</td></tr>
-<tr><th>体重</th><td>57.0kg</td></tr>
-<tr><th>所属</th><td>FIGHTER’S FLOW</td></tr>
-<tr><th>X</th><td><a href="https://twitter.com/kanawatanabe821" target="_blank" rel="noopener">@kanawatanabe821</a></td></tr>
-<tr><th>Instagram</th><td><a href="https://www.instagram.com/kana_0821/" target="_blank" rel="noopener">kana_0821</a></td></tr>
+<tr><th>出身地</th><td>日本 東京都</td><th>生年月日</th><td>1988年8月21日</td></tr>
+<tr><th>身長</th><td>167cm</td><th>リーチ</th><td>168cm（66inc）</td></tr>
+<tr><th>体重</th><td>57.0kg</td><th>所属</th><td>FIGHTER’S FLOW</td></tr>
+<tr><th>X</th><td><a href="https://twitter.com/kanawatanabe821" target="_blank" rel="noopener">@kanawatanabe821</a></td><th>Instagram</th><td><a href="https://www.instagram.com/kana_0821/" target="_blank" rel="noopener">kana_0821</a></td></tr>
 <tr><th>YouTube</th><td><a href="https://www.youtube.com/channel/UCxICw9otlPYJhroebs03cOQ" target="_blank" rel="noopener">渡辺華奈Kana Watanabe</a></td></tr>
 </table>
-<h2>パフォーマンス（MMA）</h2><p class="def-note">MMA成績： 5試合 5勝0敗（冒頭の通算と同じMMAルールの試合のみが対象です。キックボクシング・スタンディングバウト・グラップリング等の試合は通算にもこの欄にも含めていません）</p><div class="stat-grid"><div class="stat-card"><div class="k">MMA試合数</div><div class="v">5</div><div class="s">5勝0敗</div></div><div class="stat-card"><div class="k">勝率</div><div class="v">100.0%</div><div class="s">勝÷（勝＋敗）</div></div><div class="stat-card"><div class="k">総試合時間</div><div class="v">59:50</div><div class="s">集計対象5試合の平均 11:58</div></div><div class="stat-card"><div class="k">最速勝利</div><div class="v">0:11</div><div class="s">RIZIN 平成最後のやれんのか！ vs 杉山しずか</div></div><div class="stat-card"><div class="k">1Rフィニッシュ勝ち</div><div class="v">1</div><div class="s">KO・TKO／一本</div></div><div class="stat-card"><div class="k">フィニッシュ率（勝ち）</div><div class="v">40.0%</div><div class="s">フィニッシュ勝ち2／全5勝</div></div></div><div class="donuts"><div class="donut-card"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-hidden="true"><circle cx="52" cy="52" r="40" fill="none" stroke="#1D1D1F" stroke-width="13" stroke-dasharray="98.5 152.8" stroke-dashoffset="-0.0" transform="rotate(-90 52 52)"/><circle cx="52" cy="52" r="40" fill="none" stroke="#6E6E73" stroke-width="13" stroke-dasharray="148.8 102.5" stroke-dashoffset="-100.5" transform="rotate(-90 52 52)"/></svg><div><h3>勝敗内訳（MMA全5試合）</h3><div class="donut-legend"><div><span class="sw" style="background:#1D1D1F"></span>KO・TKO勝ち 2（40.0%）</div><div><span class="sw" style="background:#6E6E73"></span>判定勝ち 3（60.0%）</div></div></div></div></div><table class="rate-t">
+<h2>パフォーマンス（MMA）</h2><div class="stat-grid"><div class="stat-card"><div class="k">MMA試合数</div><div class="v">5</div><div class="s">5勝0敗</div></div><div class="stat-card"><div class="k">勝率</div><div class="v">100.0%</div><div class="s">勝÷（勝＋敗）</div></div><div class="stat-card"><div class="k">総試合時間</div><div class="v">59:50</div><div class="s">集計対象5試合の平均 11:58</div></div><div class="stat-card"><div class="k">最速勝利</div><div class="v">0:11</div><div class="s">RIZIN 平成最後のやれんのか！ vs 杉山しずか</div></div><div class="stat-card"><div class="k">1Rフィニッシュ勝ち</div><div class="v">1</div><div class="s">KO・TKO／一本</div></div><div class="stat-card"><div class="k">フィニッシュ率（勝ち）</div><div class="v">40.0%</div><div class="s">フィニッシュ勝ち2／全5勝</div></div></div><div class="donuts"><div class="donut-card"><div class="donut-top"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-hidden="true"><circle cx="52" cy="52" r="40" fill="none" stroke="#004EA8" stroke-width="13" stroke-dasharray="98.5 152.8" stroke-dashoffset="-0.0" transform="rotate(-90 52 52)"/><circle cx="52" cy="52" r="40" fill="none" stroke="#7FB8F0" stroke-width="13" stroke-dasharray="148.8 102.5" stroke-dashoffset="-100.5" transform="rotate(-90 52 52)"/></svg><div><h3>勝敗内訳（MMA全5試合）</h3><div class="donut-legend"><div><span class="sw" style="background:#004EA8"></span>KO・TKO勝ち 2（40.0%）</div><div><span class="sw" style="background:#7FB8F0"></span>判定勝ち 3（60.0%）</div></div></div></div><table class="rate-t">
 <tr><th></th><th>KO・TKO</th><th>一本</th><th>判定</th><th>フィニッシュ計</th></tr>
 <tr><th>勝ち（全5勝中）</th><td>2（40.0%）</td><td>0（0.0%）</td><td>3（60.0%）</td><td>2（40.0%）</td></tr>
 <tr><th>負け（全0敗中）</th><td>0（―）</td><td>0（―）</td><td>0（―）</td><td>0（―）</td></tr>
-</table>
+</table></div></div>
 <h2>RIZIN全戦績</h2>
 <div class="table-scroll">
 <table class="history">
@@ -456,6 +456,7 @@ table.lb td.name{font-weight:600;}
 </tbody>
 </table>
 </div>
+<p class="def-note">MMA成績： 5試合 5勝0敗（MMAルールの試合のみを対象に集計しています。キックボクシング・スタンディングバウト・グラップリング等の試合は含めていません）</p>
 <p class="def-note">集計の定義： パフォーマンスはMMAルールの試合のみを対象にしています（キックボクシング等は戦績表にのみ掲載）。勝率は 勝÷（勝＋敗） で、引き分け・ノーコンテストは分母に入りません。試合時間は、フィニッシュ試合は決着までの時間、判定試合は規定時間の合計で計算し、規定時間が記録から読み取れる試合だけを対象にしています（対象外の試合は総試合時間・平均に含みません）。Full FightリンクはRIZIN公式YouTubeの動画です。</p>
 </main>
 <footer class="site">

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<title>Fighters（ファイター） | no contest data design</title>
+<title>Fighters（選手一覧） | no contest data design</title>
 <link rel="icon" type="image/png" href="favicon.png" />
 <style>
       :root{
@@ -245,7 +245,8 @@
 </style>
 <style>
 /* --- design revision 2026-11-23 --- */
-.h1-jp{font-size:16px;color:#6E6E73;font-weight:600;margin-left:10px;}
+.h1-jp{display:block;font-size:15px;color:#6E6E73;font-weight:600;margin:4px 0 0;}
+.header-note{font-size:12.5px;color:#6E6E73;line-height:1.65;margin:0;padding:2px 0 12px;}
 header.site nav.main a{font-size:12px;letter-spacing:.02em;padding:6px 7px;}
 header.site .header-in{gap:12px;}
 .nav-search{display:inline-flex;align-items:center;}
@@ -291,7 +292,8 @@ table.index3 a:hover{text-decoration:underline;}
 .sort-row{margin:0 0 14px;}
 .profile-t{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6;margin:0 0 8px;}
 .profile-t th,.profile-t td{padding:9px 12px;border-bottom:1px solid #E8E8ED;text-align:left;vertical-align:top;}
-.profile-t th{width:110px;color:#6E6E73;font-weight:600;font-size:12.5px;white-space:nowrap;}
+.profile-t th{width:84px;color:#6E6E73;font-weight:600;font-size:12.5px;white-space:nowrap;}
+.profile-t tr th:nth-child(3){border-left:1px solid #E8E8ED;padding-left:16px;}
 .profile-t td.none{color:#86868B;}
 .profile-t a{color:#0066CC;text-decoration:none;}
 .profile-t a:hover{text-decoration:underline;}
@@ -317,7 +319,9 @@ table.history a:hover{text-decoration:underline;}
 .res-l{font-weight:700;color:#6E6E73;}
 table.history tr.lose{background:#F5F5F7;}
 table.cal{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px;line-height:1.45;margin:0 0 26px;}
-table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-align:top;text-align:left;}
+table.cal{table-layout:fixed;width:100%;}
+table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word;}
+table.cal .ev-item{display:block;margin-top:2px;overflow-wrap:anywhere;word-break:break-word;}
 table.cal thead th{font-size:11px;color:#6E6E73;font-weight:600;background:#F5F5F7;}
 table.cal td{height:70px;}
 table.cal .d{font-weight:700;font-size:12.5px;}
@@ -392,7 +396,7 @@ table.lb td.name{font-weight:600;}
 .board-note{font-size:12.5px;color:#6E6E73;line-height:1.65;margin:10px 0 0;}
 .board-links .board-note{grid-column:1/-1;margin:0;}
 .sortpills + .sortpills{border-top:1px solid #E8E8ED;padding-top:14px;margin-top:2px;}
-.h1-jp{font-size:16px;color:#6E6E73;font-weight:600;margin-left:10px;}
+.h1-jp{display:block;font-size:15px;color:#6E6E73;font-weight:600;margin:4px 0 0;}
 .sec-div{border-top:1px solid #E8E8ED;padding-top:28px;margin-top:38px;}
 .board-link{display:block;background:#F5F5F7;border-radius:14px;padding:16px 18px;color:#1D1D1F;text-decoration:none;}
 .board-link:hover{background:#ECECF0;}
@@ -421,7 +425,7 @@ table.lb td.name{font-weight:600;}
       </div>
     </header>
 <main class="wrap">
-<h1>Fighters<span class="h1-jp">ファイター</span></h1>
+<h1>Fighters<span class="h1-jp">選手一覧</span></h1>
 <section class="filter-sec" aria-label="選手の並び替えと絞り込み">
 <div class="sort-row">
 <div class="seg" role="group" aria-label="並び替え">
@@ -434,7 +438,7 @@ table.lb td.name{font-weight:600;}
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
 <input type="search" id="fighterSearch" placeholder="選手名・所属・出身地で検索" aria-label="選手名・所属・出身地で検索" />
 </div>
-<p class="note" id="fighterCount" role="status">全808人を表示しています。</p>
+<p class="note" id="fighterCount" role="status"></p>
 </section>
 <table class="index3" id="fighterTable">
 <thead><tr><th>選手名</th><th>試合数</th><th>戦績</th></tr></thead>
@@ -631,6 +635,7 @@ table.lb td.name{font-weight:600;}
 <tr data-bouts="2" data-first="20260412" data-last="20261108" data-kana="22" data-search="アバイジャ・カレオ・メヘウラ Xtreme Couture アメリカ合衆国 ハワイ"><td class="name"><a href="fighters/meheula-abijah-kaleo.html">アバイジャ・カレオ・メヘウラ</a></td><td class="num">2</td><td class="num">0勝0敗2NC</td></tr>
 <tr data-bouts="2" data-first="20260718" data-last="20261108" data-kana="84" data-search="イリスベク・ティレノフ Ihlas キルギス"><td class="name"><a href="fighters/tilenov-yrysbek.html">イリスベク・ティレノフ</a></td><td class="num">2</td><td class="num">2勝0敗</td></tr>
 <tr data-bouts="2" data-first="20241117" data-last="20261108" data-kana="194" data-search="倉本大悟 JAPAN TOP TEAM 日本 奈良県"><td class="name"><a href="fighters/kuramot-daigo.html">倉本大悟</a></td><td class="num">2</td><td class="num">0勝2敗</td></tr>
+<tr data-bouts="2" data-first="20260510" data-last="20261108" data-kana="251" data-search="ジェイク・ウィルキンス リバーサルジム新宿Me,We 日本 東京都"><td class="name"><a href="fighters/wilkins-jake.html">ジェイク・ウィルキンス</a></td><td class="num">2</td><td class="num">0勝2敗</td></tr>
 <tr data-bouts="2" data-first="20211120" data-last="20261108" data-kana="312" data-search="関原翔 RESURGO MMA 日本 埼玉県"><td class="name"><a href="fighters/sekihara-sho.html">関原翔</a></td><td class="num">2</td><td class="num">1勝1敗</td></tr>
 <tr data-bouts="2" data-first="20240224" data-last="20261003" data-kana="93" data-search="上田将年 G-face TEAM緒方道場 日本 福岡県"><td class="name"><a href="fighters/ueda-masatoshi.html">上田将年</a></td><td class="num">2</td><td class="num">0勝2敗</td></tr>
 <tr data-bouts="2" data-first="20260412" data-last="20261003" data-kana="112" data-search="大木良太 KRAZYBEE/TEAM SALT 日本 鹿児島県"><td class="name"><a href="fighters/oki-ryota.html">大木良太</a></td><td class="num">2</td><td class="num">2勝0敗</td></tr>
@@ -725,7 +730,19 @@ table.lb td.name{font-weight:600;}
 <tr data-bouts="2" data-first="20160925" data-last="20161229" data-kana="265" data-search="シモン・バヨル Spartakus Rzeszow ポーランド"><td class="name"><a href="fighters/bajor-szymon.html">シモン・バヨル</a></td><td class="num">2</td><td class="num">1勝1敗</td></tr>
 <tr data-bouts="2" data-first="20160417" data-last="20160925" data-kana="464" data-search="藤田和之 TEAM FUJITA 千葉県"><td class="name"><a href="fighters/fujita-kazuyuki.html">藤田和之</a></td><td class="num">2</td><td class="num">0勝2敗</td></tr>
 <tr data-bouts="2" data-first="20151231" data-last="20160417" data-kana="284" data-search="シング・心・ジャディブ  インド"><td class="name"><a href="fighters/jaideep-singh-quotheartquot.html">シング・心・ジャディブ</a></td><td class="num">2</td><td class="num">0勝2敗</td></tr>
+<tr data-bouts="1" data-first="20261108" data-last="20261108" data-kana="1" data-search="相本宗輝 フリー 日本 茨城県"><td class="name"><a href="fighters/aimoto-kazuki.html">相本宗輝</a></td><td class="num">1</td><td class="num">0勝0敗1NC</td></tr>
+<tr data-bouts="1" data-first="20261108" data-last="20261108" data-kana="5" data-search="赤沢幸典 HRE Gym 日本 北海道"><td class="name"><a href="fighters/akazawa-yukinori.html">赤沢幸典</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
+<tr data-bouts="1" data-first="20261108" data-last="20261108" data-kana="75" data-search="井上舜矢 THE BLACKBELT JAPAN 日本 熊本県"><td class="name"><a href="fighters/inoue-shunya.html">井上舜矢</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
+<tr data-bouts="1" data-first="20261108" data-last="20261108" data-kana="173" data-search="木村琉音 K-Clann 日本 千葉県"><td class="name"><a href="fighters/kimura-rio.html">木村琉音</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
+<tr data-bouts="1" data-first="20261108" data-last="20261108" data-kana="351" data-search="千春 FREEDOM@OZ 日本 東京都"><td class="name"><a href="fighters/chiharu.html">千春</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
+<tr data-bouts="1" data-first="20261108" data-last="20261108" data-kana="427" data-search="濱田巧 THE BLACKBELT JAPAN 日本 千葉県"><td class="name"><a href="fighters/hamada-takumi.html">濱田巧</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
+<tr data-bouts="1" data-first="20261108" data-last="20261108" data-kana="497" data-search="マイティ・saw T・GRIP TOKYO ミャンマー"><td class="name"><a href="fighters/sawr-mighty.html">マイティ・saw</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
+<tr data-bouts="1" data-first="20261108" data-last="20261108" data-kana="511" data-search="松本尚大 拳心會 日本 長野県"><td class="name"><a href="fighters/matsumoto-naohiro.html">松本尚大</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
+<tr data-bouts="1" data-first="20261108" data-last="20261108" data-kana="521" data-search="溝口司 フリー 日本 兵庫県"><td class="name"><a href="fighters/mizoguchi-tsukasa.html">溝口司</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
 <tr data-bouts="1" data-first="20261108" data-last="20261108" data-kana="573" data-search="力也 村上塾 日本 兵庫県"><td class="name"><a href="fighters/rikiya.html">力也</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
+<tr data-bouts="1" data-first="20261108" data-last="20261108" data-kana="999999" data-search="マック・パパリイ Battle-Box サモア独立国 アピア"><td class="name"><a href="fighters/papalii-mac.html">マック・パパリイ</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
+<tr data-bouts="1" data-first="20261108" data-last="20261108" data-kana="999999" data-search="山﨑弥十朗 TRIBE TOKYO MMA 日本 埼玉県"><td class="name"><a href="fighters/yamasaki-yajuro.html">山﨑弥十朗</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
+<tr data-bouts="1" data-first="20261108" data-last="20261108" data-kana="999999" data-search="高橋正親 BRAVE GYM 日本 千葉県"><td class="name"><a href="fighters/takahashi-masachika.html">高橋正親</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
 <tr data-bouts="1" data-first="20261003" data-last="20261003" data-kana="999999" data-search="ハント・レンジャーズ MMA Rangers Gym 日本 福岡県"><td class="name"><a href="fighters/renjaazu-hanto.html">ハント・レンジャーズ</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20261003" data-last="20261003" data-kana="999999" data-search="小田魁斗 Carpe Diem Fukuoka 日本 長崎県"><td class="name"><a href="fighters/oda-kaito.html">小田魁斗</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20260811" data-last="20260811" data-kana="520" data-search="水野新太 フリー 日本 東京都"><td class="name"><a href="fighters/mizuno-arata.html">水野新太</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
@@ -733,6 +750,7 @@ table.lb td.name{font-weight:600;}
 <tr data-bouts="1" data-first="20260718" data-last="20260718" data-kana="55" data-search="イ・イェジ AOM 韓国"><td class="name"><a href="fighters/ji-lee-ye.html">イ・イェジ</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20260718" data-last="20260718" data-kana="67" data-search="イ・ジェフン SSMA（Sang Seung Martial Arts Academy） 韓国"><td class="name"><a href="fighters/lee-jae-hun.html">イ・ジェフン</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20260718" data-last="20260718" data-kana="155" data-search="神田T800周一 KTCMMA 日本 広島県"><td class="name"><a href="fighters/kanda-shuichi-t800.html">神田T800周一</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
+<tr data-bouts="1" data-first="20260718" data-last="20260718" data-kana="209" data-search="健太朗 正道会館菱川道場 日本 岡山県"><td class="name"><a href="fighters/kentaro.html">健太朗</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20260718" data-last="20260718" data-kana="250" data-search="シヴァエフ リバーサルジム新宿Me,We 日本 広島県"><td class="name"><a href="fighters/shivaev.html">シヴァエフ</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
 <tr data-bouts="1" data-first="20260718" data-last="20260718" data-kana="337" data-search="田中仁 BURST 日本 広島県"><td class="name"><a href="fighters/tanaka-jin.html">田中仁</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
 <tr data-bouts="1" data-first="20260718" data-last="20260718" data-kana="389" data-search="長野将大 リバーサルジム武蔵小杉 所プラス 日本 岡山県"><td class="name"><a href="fighters/nagano-shota.html">長野将大</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
@@ -740,7 +758,6 @@ table.lb td.name{font-weight:600;}
 <tr data-bouts="1" data-first="20260718" data-last="20260718" data-kana="448" data-search="HIME 毛利道場 日本 愛知県"><td class="name"><a href="fighters/hime.html">HIME</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
 <tr data-bouts="1" data-first="20260718" data-last="20260718" data-kana="449" data-search="平田彩音 総合格闘技道場BURST 日本 広島県"><td class="name"><a href="fighters/hirata-ayane.html">平田彩音</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20260718" data-last="20260718" data-kana="479" data-search="ベンジャミン bloom 日本 岡山県"><td class="name"><a href="fighters/benjamin.html">ベンジャミン</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
-<tr data-bouts="1" data-first="20260718" data-last="20260718" data-kana="999999" data-search="健太郎  "><td class="name"><a href="fighters/kentaro.html">健太郎</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20260606" data-last="20260606" data-kana="60" data-search="ISAO NEVER QUIT 日本 宮城県"><td class="name"><a href="fighters/isao.html">ISAO</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20260606" data-last="20260606" data-kana="137" data-search="加藤瑠偉 フリー 日本 宮城県"><td class="name"><a href="fighters/kato-rui.html">加藤瑠偉</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20260606" data-last="20260606" data-kana="202" data-search="黒井海成 BRAVE 日本 宮城県"><td class="name"><a href="fighters/kuroi-kaisei.html">黒井海成</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
@@ -748,7 +765,6 @@ table.lb td.name{font-weight:600;}
 <tr data-bouts="1" data-first="20260606" data-last="20260606" data-kana="557" data-search="湯浅帝蓮 FIGHTER&#x27;S FLOW アメリカ ワシントン州"><td class="name"><a href="fighters/yuasa-taylan.html">湯浅帝蓮</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20260510" data-last="20260510" data-kana="205" data-search="ケイティ・ペレス Team Phoenix アメリカ合衆国 ノースカロライナ州"><td class="name"><a href="fighters/perez-katie.html">ケイティ・ペレス</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20260510" data-last="20260510" data-kana="215" data-search="児玉兼慎 K-1ジム三軒茶屋シルバーウルフ 日本 愛媛県"><td class="name"><a href="fighters/kodama-kenshin.html">児玉兼慎</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
-<tr data-bouts="1" data-first="20260510" data-last="20260510" data-kana="251" data-search="ジェイク・ウィルキンス リバーサルジム新宿Me,We 日本 東京都"><td class="name"><a href="fighters/wilkins-jake.html">ジェイク・ウィルキンス</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20260510" data-last="20260510" data-kana="305" data-search="砂田華杜 blooM 日本 岡山県"><td class="name"><a href="fighters/sunada-haruto.html">砂田華杜</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20260510" data-last="20260510" data-kana="425" data-search="濱口奏琉 フリー 日本 大阪府"><td class="name"><a href="fighters/hamaguchi-soul.html">濱口奏琉</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
 <tr data-bouts="1" data-first="20260412" data-last="20260412" data-kana="27" data-search="荒井銀二 BRAVE GYM 日本 福岡県"><td class="name"><a href="fighters/arai-ginji.html">荒井銀二</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
@@ -965,9 +981,9 @@ Fight Center メキシコ"><td class="name"><a href="fighters/orozco-saray.html"
 <tr data-bouts="1" data-first="20180930" data-last="20180930" data-kana="114" data-search="大砂嵐 フリー エジプト"><td class="name"><a href="fighters/osunaarashi.html">大砂嵐</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20180930" data-last="20180930" data-kana="203" data-search="黒部三奈 マスタージャパン 東京都"><td class="name"><a href="fighters/kurobe-mina.html">黒部三奈</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20180930" data-last="20180930" data-kana="487" data-search="ボブ・サップ TEAM BEAST アメリカ"><td class="name"><a href="fighters/sapp-bob.html">ボブ・サップ</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
+<tr data-bouts="1" data-first="20180812" data-last="20180812" data-kana="44" data-search="アンジェラ・マガーナ フリー プエルトリコ"><td class="name"><a href="fighters/magana-angela.html">アンジェラ・マガーナ</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20180812" data-last="20180812" data-kana="206" data-search="ケイトリン・ヤング MINNESOTA MARTIAL ARTS ACADEMY アメリカ・ミネソタ州"><td class="name"><a href="fighters/young-kaitlin.html">ケイトリン・ヤング</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
 <tr data-bouts="1" data-first="20180812" data-last="20180812" data-kana="441" data-search="日沖発 ALIVE/stArt Japan MMA 愛知県"><td class="name"><a href="fighters/hioki-hatsu.html">日沖発</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
-<tr data-bouts="1" data-first="20180812" data-last="20180812" data-kana="999999" data-search="アンジェラ・アキーナ  "><td class="name"><a href="fighters/akiina-anjera.html">アンジェラ・アキーナ</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20180729" data-last="20180729" data-kana="126" data-search="オニボウズ 総合格闘技ゴンズジム 兵庫県"><td class="name"><a href="fighters/onibozu.html">オニボウズ</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20180729" data-last="20180729" data-kana="376" data-search="トム・サントス BRAZILIANTHAI ブラジル・サンパウロ"><td class="name"><a href="fighters/santos-tom.html">トム・サントス</a></td><td class="num">1</td><td class="num">0勝1敗</td></tr>
 <tr data-bouts="1" data-first="20180729" data-last="20180729" data-kana="491" data-search="ボルドプレフ・ウヌルジャルガル Mongolian Top Team Club / Team Asashoryu モンゴル"><td class="name"><a href="fighters/unurjargal-boldpurev.html">ボルドプレフ・ウヌルジャルガル</a></td><td class="num">1</td><td class="num">1勝0敗</td></tr>
@@ -1234,6 +1250,7 @@ Fight Center メキシコ"><td class="name"><a href="fighters/orozco-saray.html"
 <tr data-bouts="0" data-first="0" data-last="0" data-kana="810" data-search="渡部太基 TEPPEN GYM 東京都"><td class="name"><a href="fighters/watabe-daiki.html">渡部太基</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
 <tr data-bouts="0" data-first="0" data-last="0" data-kana="999999" data-search="HIROKI Y&#x27;ZD南堀江GYM 日本 沖縄県"><td class="name"><a href="fighters/hiroki.html">HIROKI</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
 <tr data-bouts="0" data-first="0" data-last="0" data-kana="999999" data-search="KAKERU Infinity 日本 長崎県"><td class="name"><a href="fighters/kakeru.html">KAKERU</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
+<tr data-bouts="0" data-first="0" data-last="0" data-kana="999999" data-search="Ryuki フリー 日本 大阪府"><td class="name"><a href="fighters/ryuki-3.html">Ryuki</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
 <tr data-bouts="0" data-first="0" data-last="0" data-kana="999999" data-search="がんばれ!ふるかわくん  "><td class="name"><a href="fighters/furukawakun-ganbare.html">がんばれ!ふるかわくん</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
 <tr data-bouts="0" data-first="0" data-last="0" data-kana="999999" data-search="ジャスティン・マルチネス  "><td class="name"><a href="fighters/maruchinesu-jasutin.html">ジャスティン・マルチネス</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
 <tr data-bouts="0" data-first="0" data-last="0" data-kana="999999" data-search="ジョ・サンへ  "><td class="name"><a href="fighters/jo-sanghae.html">ジョ・サンへ</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
@@ -1244,7 +1261,6 @@ Fight Center メキシコ"><td class="name"><a href="fighters/orozco-saray.html"
 <tr data-bouts="0" data-first="0" data-last="0" data-kana="999999" data-search="曙  "><td class="name"><a href="fighters/akebono.html">曙</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
 <tr data-bouts="0" data-first="0" data-last="0" data-kana="999999" data-search="森孝太郎 NEXT STEP GYM 日本 長崎県"><td class="name"><a href="fighters/mori-kotaro.html">森孝太郎</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
 <tr data-bouts="0" data-first="0" data-last="0" data-kana="999999" data-search="歩叶 VLOS 日本 熊本県"><td class="name"><a href="fighters/ayuto.html">歩叶</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
-<tr data-bouts="0" data-first="0" data-last="0" data-kana="999999" data-search="直哉  "><td class="name"><a href="fighters/naoya-2.html">直哉</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
 <tr data-bouts="0" data-first="0" data-last="0" data-kana="999999" data-search="高橋亮  "><td class="name"><a href="fighters/takahashi-ryo.html">高橋亮</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
 <tr data-bouts="0" data-first="0" data-last="0" data-kana="999999" data-search="高橋聖人  "><td class="name"><a href="fighters/takahashi-kiyoto.html">高橋聖人</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
 <tr data-bouts="0" data-first="0" data-last="0" data-kana="999999" data-search="髙橋亮 真門ジム 日本 大阪府"><td class="name"><a href="fighters/takahashi-ryo-2.html">髙橋亮</a></td><td class="num">0</td><td class="num">0勝0敗</td></tr>
@@ -1294,7 +1310,7 @@ Fight Center メキシコ"><td class="name"><a href="fighters/orozco-saray.html"
       tr.style.display = match ? '' : 'none';
       if(match) shown++;
     });
-    countEl.textContent = q ? '「' + q + '」で ' + shown + '人が見つかりました。' : '全' + total + '人を表示しています。';
+    countEl.textContent = q ? '「' + q + '」で ' + shown + '人が見つかりました。' : '';
   });
 })();
 </script>

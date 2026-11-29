@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<title>男子フライ級ランキング | no contest data design</title>
+<title>Men’s Flyweight（男子フライ級） | no contest data design</title>
 <link rel="icon" type="image/png" href="../favicon.png" />
 <style>
       :root{
@@ -16,9 +16,9 @@
         --line:#D2D2D7;
         --line-weak:#E8E8ED;
         --link:#0066CC;
-        --btn:#0066CC;
-        --btn-hover:#0055AA;
-        --accent:#0066CC;
+        --btn:#0071E3;
+        --btn-hover:#0077ED;
+        --accent:#0071E3;
       }
       *{box-sizing:border-box;}
       html{scroll-behavior:smooth;}
@@ -91,10 +91,10 @@
       }
       .btn:active{transform:scale(.98);}
       .btn .chev{font-weight:400;font-size:19px;line-height:1;}
-      .btn-primary{background:var(--btn);color:var(--white);border-color:var(--btn);box-shadow:0 2px 8px rgba(0,102,204,.28);}
+      .btn-primary{background:var(--btn);color:var(--white);border-color:var(--btn);box-shadow:0 2px 8px rgba(0,113,227,.28);}
       .btn-primary:hover{background:var(--btn-hover);border-color:var(--btn-hover);}
       .btn-secondary{background:var(--white);color:var(--btn);border-color:var(--btn);}
-      .btn-secondary:hover{background:#EAF3FC;text-decoration:none;}
+      .btn-secondary:hover{background:var(--bg);text-decoration:none;}
       .btn[disabled]{
         background:var(--bg);color:var(--tertiary);border-color:var(--line);cursor:not-allowed;font-weight:400;
       }
@@ -245,6 +245,7 @@
 </style>
 <style>
 /* --- design revision 2026-11-23 --- */
+.h1-jp{font-size:16px;color:#6E6E73;font-weight:600;margin-left:10px;}
 header.site nav.main a{font-size:12px;letter-spacing:.02em;padding:6px 7px;}
 header.site .header-in{gap:12px;}
 .nav-search{display:inline-flex;align-items:center;}
@@ -385,6 +386,14 @@ table.lb td.name{font-weight:600;}
 .seg-panel{display:none;}
 .seg-panel.is-active{display:block;}
 .board-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;}
+/* Batch 4: item 9 — section/board descriptions move below the choices
+   as small ※ notes; item 10(9) — a thin light divider separates the
+   pill groups; item 3 — English H1 with a smaller Japanese sub-label. */
+.board-note{font-size:12.5px;color:#6E6E73;line-height:1.65;margin:10px 0 0;}
+.board-links .board-note{grid-column:1/-1;margin:0;}
+.sortpills + .sortpills{border-top:1px solid #E8E8ED;padding-top:14px;margin-top:2px;}
+.h1-jp{font-size:16px;color:#6E6E73;font-weight:600;margin-left:10px;}
+.sec-div{border-top:1px solid #E8E8ED;padding-top:28px;margin-top:38px;}
 .board-link{display:block;background:#F5F5F7;border-radius:14px;padding:16px 18px;color:#1D1D1F;text-decoration:none;}
 .board-link:hover{background:#ECECF0;}
 .board-link .t{font-weight:700;font-size:15px;}
@@ -398,22 +407,22 @@ table.lb td.name{font-weight:600;}
           <a href="../index.html" aria-label="no contest data design">
             <img class="brand-logo" src="../logo.png" alt="no contest data design" width="1188" height="419" />
           </a>
-          <span class="brand-sub">RIZINデータベース（非公式）</span>
+          
         </div>
-        <nav class="main" aria-label="メインナビゲーション">
-          <a href="../index.html">大会一覧</a>
-          <a href="../venues.html">会場</a>
-          <a href="../fighters.html">選手</a>
-          <a href="../rankings.html" class="current" aria-current="page">ランキング</a>
-          <a href="../calendar.html">カレンダー</a>
-          <a href="../index.html#merch">グッズ</a>
-          <a href="#" class="next-event">次回大会</a>
-        <a href="../search.html" class="nav-search" aria-label="検索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></a></nav>
+        <nav class="main" aria-label="Main navigation">
+          <a href="../index.html">Events</a>
+          <a href="../venues.html">Venues</a>
+          <a href="../fighters.html">Fighters</a>
+          <a href="../rankings.html" class="current" aria-current="page">Rankings</a>
+          <a href="../calendar.html">Calendar</a>
+          <a href="../index.html#merch">Merch</a>
+          <a href="#" class="next-event">Next Event</a>
+        <a href="../search.html" class="nav-search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></a></nav>
       </div>
     </header>
 <main class="wrap">
-<p><a class="back" href="../rankings.html">‹ ランキング一覧へ戻る</a></p>
-<h1>男子フライ級 ランキング</h1>
+<p><a class="back" href="../rankings.html">‹ Rankingsへ戻る</a></p>
+<h1>Men’s Flyweight<span class="h1-jp">男子フライ級ランキング</span></h1>
 <p class="lead">修正Eloレーティング（初期値1500）による男子フライ級の強さランキングです。男性と女性は分けて集計しています。KO・一本勝ちにはボーナス、タイトルマッチには重み付けをし、期間が空いた選手のレーティングは時間とともに1500へ減衰します。対象はその階級で直近18か月以内に試合のある選手のうち、その階級で3試合以上戦った選手、または3試合以上戦った選手に勝ったことのある選手で、3試合未満は「暫定」です。チャンピオン（C）は各階級の最新タイトルマッチ勝者で、レーティングに関わらず最上段に表示します。また、過去1年以内に直接対決で勝った相手より下には順位付けしません。</p>
 <table class="lb"><thead><tr><th>順位</th><th>選手</th><th>レーティング</th><th>内訳</th></tr></thead><tbody><tr><td class="num champ">C</td><td class="name"><a href="../fighters/laramie-tony.html">トニー・ララミー</a></td><td class="num"></td><td>RIZIN.55で王座獲得</td></tr><tr><td class="num">1</td><td class="name"><a href="../fighters/ito-yuki.html">伊藤裕樹</a></td><td class="num">1621.3</td><td>対象14試合／最終試合 2026.08.11</td></tr><tr><td class="num">2</td><td class="name"><a href="../fighters/hinotori.html">火の鳥</a></td><td class="num">1578.3</td><td>対象3試合／最終試合 2026.10.03</td></tr><tr><td class="num">3</td><td class="name"><a href="../fighters/shinryu-makoto.html">神龍誠</a></td><td class="num">1554.8</td><td>対象15試合／最終試合 2026.11.08</td></tr><tr><td class="num">4</td><td class="name"><a href="../fighters/ougikubo-hiromasa.html">扇久保博正</a></td><td class="num">1571.1</td><td>対象7試合／最終試合 2026.06.06</td></tr><tr><td class="num">5</td><td class="name"><a href="../fighters/hiramoto-joe.html">平本丈</a></td><td class="num">1549.5</td><td>対象4試合／最終試合 2026.08.11</td></tr><tr><td class="num">6</td><td class="name"><a href="../fighters/yamamoto-erson.html">山本アーセン</a></td><td class="num">1511.4</td><td>対象7試合／最終試合 2026.07.18</td></tr><tr><td class="num">7</td><td class="name"><a href="../fighters/gadzhammatov-alibek.html">アリベク・ガジャマトフ</a></td><td class="num">1503.8</td><td>対象4試合／最終試合 2026.08.11</td></tr><tr><td class="num">8</td><td class="name"><a href="../fighters/shinotsuka-tatsuki.html">篠塚辰樹</a><span class="prov">暫定</span></td><td class="num">1503.2</td><td>対象2試合／最終試合 2025.12.31</td></tr><tr><td class="num">9</td><td class="name"><a href="../fighters/torres-jose.html">ホセ・トーレス</a><span class="prov">暫定</span></td><td class="num">1500.2</td><td>対象2試合／最終試合 2025.07.27</td></tr><tr><td class="num">10</td><td class="name"><a href="../fighters/tomizawa-daichi.html">冨澤大智</a></td><td class="num">1499.3</td><td>対象4試合／最終試合 2026.06.06</td></tr><tr><td class="num">11</td><td class="name"><a href="../fighters/lee-jung-hyun.html">イ・ジョンヒョン</a></td><td class="num">1490.0</td><td>対象3試合／最終試合 2026.03.07</td></tr><tr><td class="num">12</td><td class="name"><a href="../fighters/motoya-yuki.html">元谷友貴</a></td><td class="num">1487.9</td><td>対象5試合／最終試合 2026.06.06</td></tr><tr><td class="num">13</td><td class="name"><a href="../fighters/soya-takaki.html">征矢貴</a></td><td class="num">1469.2</td><td>対象8試合／最終試合 2026.03.07</td></tr><tr><td class="num">14</td><td class="name"><a href="../fighters/hiroya.html">ヒロヤ</a></td><td class="num">1465.4</td><td>対象9試合／最終試合 2026.07.18</td></tr><tr><td class="num">15</td><td class="name"><a href="../fighters/zulu-nkazimulo.html">エンカジムーロ・ズールー</a></td><td class="num">1457.5</td><td>対象4試合／最終試合 2026.04.12</td></tr><tr><td class="num">16</td><td class="name"><a href="../fighters/arai-jo.html">新井丈</a></td><td class="num">1427.8</td><td>対象3試合／最終試合 2026.03.07</td></tr></tbody></table>
 <h2>圏外（参考）</h2><p class="sub">対象期間内に試合はあるものの、その階級での試合が3試合未満で、3試合以上戦った選手への勝利もまだないため、ランキングには入れていない選手です。レーティング順に参考表示します。</p><table class="lb"><thead><tr><th>順位</th><th>選手</th><th>レーティング</th><th>内訳</th></tr></thead><tbody><tr><td class="num">―</td><td class="name"><a href="../fighters/hayasaka-suguru.html">早坂優瑠</a><span class="prov">暫定</span></td><td class="num">1543.6</td><td>対象2試合／最終試合 2025.06.14</td></tr><tr><td class="num">―</td><td class="name">濱田巧<span class="prov">暫定</span></td><td class="num">1531.1</td><td>対象1試合／最終試合 2026.11.08</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/hamaguchi-soul.html">濱口奏琉</a><span class="prov">暫定</span></td><td class="num">1528.3</td><td>対象1試合／最終試合 2026.05.10</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/iamazato-enzo-massami.html">ヤマザト・エンゾ・マサミ</a><span class="prov">暫定</span></td><td class="num">1527.1</td><td>対象1試合／最終試合 2025.12.31</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/rikiya.html">力也</a><span class="prov">暫定</span></td><td class="num">1524.0</td><td>対象1試合／最終試合 2026.11.08</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/hime.html">HIME</a><span class="prov">暫定</span></td><td class="num">1523.1</td><td>対象1試合／最終試合 2026.07.18</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/tanaka-jin.html">田中仁</a><span class="prov">暫定</span></td><td class="num">1523.1</td><td>対象1試合／最終試合 2026.07.18</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/hayato.html">颯斗</a><span class="prov">暫定</span></td><td class="num">1522.8</td><td>対象1試合／最終試合 2026.06.06</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/okamoto-shun.html">岡本瞬</a><span class="prov">暫定</span></td><td class="num">1522.4</td><td>対象1試合／最終試合 2026.04.12</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/kobayashi-daisuke.html">小林大介</a><span class="prov">暫定</span></td><td class="num">1521.0</td><td>対象1試合／最終試合 2025.09.28</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/sugiyama-kohei.html">杉山廣平</a><span class="prov">暫定</span></td><td class="num">1509.6</td><td>対象2試合／最終試合 2026.10.03</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/sekihara-sho.html">関原翔</a><span class="prov">暫定</span></td><td class="num">1482.0</td><td>対象2試合／最終試合 2026.11.08</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/sato-syuto.html">佐藤執斗</a><span class="prov">暫定</span></td><td class="num">1479.0</td><td>対象1試合／最終試合 2025.09.28</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/yamauchi-wataru.html">山内渉</a><span class="prov">暫定</span></td><td class="num">1479.0</td><td>対象1試合／最終試合 2025.11.03</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/mota-carlos.html">カルロス・モタ</a><span class="prov">暫定</span></td><td class="num">1478.9</td><td>対象1試合／最終試合 2026.03.07</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/yahiro-daiki.html">八尋大輝</a><span class="prov">暫定</span></td><td class="num">1477.6</td><td>対象1試合／最終試合 2026.04.12</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/yuasa-taylan.html">湯浅帝蓮</a><span class="prov">暫定</span></td><td class="num">1477.2</td><td>対象1試合／最終試合 2026.06.06</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/hirata-ayane.html">平田彩音</a><span class="prov">暫定</span></td><td class="num">1476.9</td><td>対象1試合／最終試合 2026.07.18</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/kentaro.html">健太郎</a><span class="prov">暫定</span></td><td class="num">1476.9</td><td>対象1試合／最終試合 2026.07.18</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/suzuki-arashi.html">鈴木嵐士</a><span class="prov">暫定</span></td><td class="num">1476.4</td><td>対象1試合／最終試合 2025.06.14</td></tr><tr><td class="num">―</td><td class="name">木村琉音<span class="prov">暫定</span></td><td class="num">1476.0</td><td>対象1試合／最終試合 2026.11.08</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/oda-kaito.html">小田魁斗</a><span class="prov">暫定</span></td><td class="num">1475.2</td><td>対象1試合／最終試合 2026.10.03</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/lee-jae-hun.html">イ・ジェフン</a><span class="prov">暫定</span></td><td class="num">1473.5</td><td>対象1試合／最終試合 2026.07.18</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/suda-yuri.html">須田雄律</a><span class="prov">暫定</span></td><td class="num">1472.9</td><td>対象1試合／最終試合 2025.12.31</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/jolly.html">ジョリー</a><span class="prov">暫定</span></td><td class="num">1472.8</td><td>対象1試合／最終試合 2026.08.11</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/honda-ryosuke.html">本田良介</a><span class="prov">暫定</span></td><td class="num">1472.0</td><td>対象1試合／最終試合 2026.04.12</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/sunada-haruto.html">砂田華杜</a><span class="prov">暫定</span></td><td class="num">1471.7</td><td>対象1試合／最終試合 2026.05.10</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/kato-rui.html">加藤瑠偉</a><span class="prov">暫定</span></td><td class="num">1468.7</td><td>対象1試合／最終試合 2026.06.06</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/ueda-masatoshi.html">上田将年</a><span class="prov">暫定</span></td><td class="num">1462.5</td><td>対象2試合／最終試合 2026.10.03</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/ameyama-seiya.html">飴山聖也</a><span class="prov">暫定</span></td><td class="num">1448.8</td><td>対象2試合／最終試合 2026.05.10</td></tr></tbody></table>
@@ -425,7 +434,7 @@ table.lb td.name{font-weight:600;}
         <p>本サイトは非公式ファンデータベースです。RIZIN FF等の公式団体とは関係ありません。選手写真・公式ロゴ・公式映像は使用していません。</p>
         <p>データ出典：Wikipedia等の公開情報を基に作成したユーザーのデータベース（Google Sheets「RIZIN興行一覧」）。入場者数は主催者発表の数値です。</p>
         <p>未発表情報は掲載していません。掲載内容は公開済みの大会情報・試合結果のみです。</p>
-      </div>
+      <p>各パネルを選ぶと、その大会の詳細（勝敗表）へ移動します。開催地・都道府県の表記は公開用に整えています。</p></div>
     </footer>
 </body>
 </html>

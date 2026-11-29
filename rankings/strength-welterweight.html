@@ -245,7 +245,8 @@
 </style>
 <style>
 /* --- design revision 2026-11-23 --- */
-.h1-jp{font-size:16px;color:#6E6E73;font-weight:600;margin-left:10px;}
+.h1-jp{display:block;font-size:15px;color:#6E6E73;font-weight:600;margin:4px 0 0;}
+.header-note{font-size:12.5px;color:#6E6E73;line-height:1.65;margin:0;padding:2px 0 12px;}
 header.site nav.main a{font-size:12px;letter-spacing:.02em;padding:6px 7px;}
 header.site .header-in{gap:12px;}
 .nav-search{display:inline-flex;align-items:center;}
@@ -291,7 +292,8 @@ table.index3 a:hover{text-decoration:underline;}
 .sort-row{margin:0 0 14px;}
 .profile-t{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6;margin:0 0 8px;}
 .profile-t th,.profile-t td{padding:9px 12px;border-bottom:1px solid #E8E8ED;text-align:left;vertical-align:top;}
-.profile-t th{width:110px;color:#6E6E73;font-weight:600;font-size:12.5px;white-space:nowrap;}
+.profile-t th{width:84px;color:#6E6E73;font-weight:600;font-size:12.5px;white-space:nowrap;}
+.profile-t tr th:nth-child(3){border-left:1px solid #E8E8ED;padding-left:16px;}
 .profile-t td.none{color:#86868B;}
 .profile-t a{color:#0066CC;text-decoration:none;}
 .profile-t a:hover{text-decoration:underline;}
@@ -317,7 +319,9 @@ table.history a:hover{text-decoration:underline;}
 .res-l{font-weight:700;color:#6E6E73;}
 table.history tr.lose{background:#F5F5F7;}
 table.cal{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px;line-height:1.45;margin:0 0 26px;}
-table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-align:top;text-align:left;}
+table.cal{table-layout:fixed;width:100%;}
+table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word;}
+table.cal .ev-item{display:block;margin-top:2px;overflow-wrap:anywhere;word-break:break-word;}
 table.cal thead th{font-size:11px;color:#6E6E73;font-weight:600;background:#F5F5F7;}
 table.cal td{height:70px;}
 table.cal .d{font-weight:700;font-size:12.5px;}
@@ -392,7 +396,7 @@ table.lb td.name{font-weight:600;}
 .board-note{font-size:12.5px;color:#6E6E73;line-height:1.65;margin:10px 0 0;}
 .board-links .board-note{grid-column:1/-1;margin:0;}
 .sortpills + .sortpills{border-top:1px solid #E8E8ED;padding-top:14px;margin-top:2px;}
-.h1-jp{font-size:16px;color:#6E6E73;font-weight:600;margin-left:10px;}
+.h1-jp{display:block;font-size:15px;color:#6E6E73;font-weight:600;margin:4px 0 0;}
 .sec-div{border-top:1px solid #E8E8ED;padding-top:28px;margin-top:38px;}
 .board-link{display:block;background:#F5F5F7;border-radius:14px;padding:16px 18px;color:#1D1D1F;text-decoration:none;}
 .board-link:hover{background:#ECECF0;}
@@ -423,9 +427,9 @@ table.lb td.name{font-weight:600;}
 <main class="wrap">
 <p><a class="back" href="../rankings.html">‹ Rankingsへ戻る</a></p>
 <h1>Men’s Welterweight<span class="h1-jp">男子ウェルター級ランキング</span></h1>
-<p class="lead">修正Eloレーティング（初期値1500）による男子ウェルター級の強さランキングです。男性と女性は分けて集計しています。KO・一本勝ちにはボーナス、タイトルマッチには重み付けをし、期間が空いた選手のレーティングは時間とともに1500へ減衰します。対象はその階級で直近18か月以内に試合のある選手のうち、その階級で3試合以上戦った選手、または3試合以上戦った選手に勝ったことのある選手で、3試合未満は「暫定」です。チャンピオン（C）は各階級の最新タイトルマッチ勝者で、レーティングに関わらず最上段に表示します。また、過去1年以内に直接対決で勝った相手より下には順位付けしません。</p>
 <p class="sub">対象選手がいません。</p>
-<h2>圏外（参考）</h2><p class="sub">対象期間内に試合はあるものの、その階級での試合が3試合未満で、3試合以上戦った選手への勝利もまだないため、ランキングには入れていない選手です。レーティング順に参考表示します。</p><table class="lb"><thead><tr><th>順位</th><th>選手</th><th>レーティング</th><th>内訳</th></tr></thead><tbody><tr><td class="num">―</td><td class="name"><a href="../fighters/hayashi-yota-rice.html">林RICE陽太</a><span class="prov">暫定</span></td><td class="num">1527.3</td><td>対象1試合／最終試合 2026.07.18</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/noto-takashi.html">能登崇</a><span class="prov">暫定</span></td><td class="num">1525.3</td><td>対象1試合／最終試合 2025.06.14</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/narita-yuuki.html">成田佑希</a><span class="prov">暫定</span></td><td class="num">1474.7</td><td>対象1試合／最終試合 2025.06.14</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/sasaki-shinji.html">佐々木信治</a><span class="prov">暫定</span></td><td class="num">1454.3</td><td>対象2試合／最終試合 2026.07.18</td></tr></tbody></table>
+<p class="lead">修正Eloレーティング（初期値1500）による男子ウェルター級の強さランキングです。男性と女性は分けて集計しています。KO・一本勝ちにはボーナス、タイトルマッチには重み付けをし、期間が空いた選手のレーティングは時間とともに1500へ減衰します。対象はその階級で直近18か月以内に試合のある選手のうち、その階級で3試合以上戦った選手、または3試合以上戦った選手に勝ったことのある選手で、3試合未満は「暫定」です。チャンピオン（C）は各階級の最新タイトルマッチ勝者で、レーティングに関わらず最上段に表示します。また、過去1年以内に直接対決で勝った相手より下には順位付けしません。</p>
+<h2>圏外（参考）</h2><table class="lb"><thead><tr><th>順位</th><th>選手</th><th>レーティング</th><th>内訳</th></tr></thead><tbody><tr><td class="num">―</td><td class="name"><a href="../fighters/hayashi-yota-rice.html">林RICE陽太</a><span class="prov">暫定</span></td><td class="num">1527.3</td><td>対象1試合／最終試合 2026.07.18</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/noto-takashi.html">能登崇</a><span class="prov">暫定</span></td><td class="num">1525.3</td><td>対象1試合／最終試合 2025.06.14</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/narita-yuuki.html">成田佑希</a><span class="prov">暫定</span></td><td class="num">1474.7</td><td>対象1試合／最終試合 2025.06.14</td></tr><tr><td class="num">―</td><td class="name"><a href="../fighters/sasaki-shinji.html">佐々木信治</a><span class="prov">暫定</span></td><td class="num">1454.3</td><td>対象2試合／最終試合 2026.07.18</td></tr></tbody></table><p class="sub">対象期間内に試合はあるものの、その階級での試合が3試合未満で、3試合以上戦った選手への勝利もまだないため、ランキングには入れていない選手です。レーティング順に参考表示します。</p>
 </main>
 <footer class="site">
       <div class="wrap">

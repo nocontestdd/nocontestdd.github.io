@@ -325,6 +325,33 @@ table.cal{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px;
 table.cal{table-layout:fixed;width:100%;}
 table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word;}
 table.cal .ev-item{display:block;margin-top:2px;overflow-wrap:anywhere;word-break:break-word;}
+/* career timeline (batch 7, 2026-11-29): vertical lanes — wins left,
+losses right, newest first; compact spacing and fonts; no legend. */
+.tl{position:relative;padding:2px 0;margin-bottom:8px;}
+.tl:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#D2D2D7;}
+.tl-year{position:relative;text-align:center;margin:8px 0 3px;}
+.tl-year span{position:relative;background:#3A3A3C;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 11px;}
+.tl-row{position:relative;width:50%;padding:3px 26px 3px 0;box-sizing:border-box;}
+.tl-row.r{margin-left:50%;padding:3px 0 3px 26px;}
+.tl-dot{position:absolute;top:16px;right:-6px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;z-index:1;}
+.tl-row.r .tl-dot{right:auto;left:-6px;}
+.tl-card{background:#F5F5F7;border-radius:10px;padding:6px 11px;}
+.tl-card.title{border:2px solid #BF8700;}
+.tl-meta{font-size:10.5px;color:#6E6E73;}
+.tl-meta a{color:#0066CC;text-decoration:none;}
+.tl-opp{font-size:15px;font-weight:700;margin:0;}
+.tl-opp a{color:#1D1D1F;text-decoration:none;}
+.tl-opp a:hover{text-decoration:underline;}
+.tl-fin{font-size:11.5px;color:#3F3F44;}
+.tl-res{color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:0 7px;}
+.tl-crown{color:#BF8700;font-weight:700;font-size:11px;margin-left:5px;}
+.tl-ff{color:#0066CC;text-decoration:none;font-weight:600;font-size:11px;margin-left:7px;white-space:nowrap;}
+@media (max-width:760px){
+  .tl:before{left:9px;}
+  .tl-year{text-align:left;}
+  .tl-row,.tl-row.r{width:auto;margin-left:0;padding:3px 0 3px 26px;}
+  .tl-dot,.tl-row.r .tl-dot{left:3px;right:auto;}
+}
 table.cal thead th{font-size:11px;color:#6E6E73;font-weight:600;background:#F5F5F7;}
 table.cal td{height:70px;}
 table.cal .d{font-weight:700;font-size:12.5px;}
@@ -438,6 +465,8 @@ table.lb td.name{font-weight:600;}
 <tr><th>X</th><td><a href="https://twitter.com/takakenshin97" target="_blank" rel="noopener">@takakenshin97</a></td><th>Instagram</th><td><a href="https://www.instagram.com/takakenshin97/" target="_blank" rel="noopener">takakenshin97</a></td></tr>
 <tr><th>YouTube</th><td class="none">―</td></tr>
 </table>
+<h2>キャリア・タイムライン</h2>
+<div class="tl"><div class="tl-year"><span>2026</span></div><div class="tl-row l"><div class="tl-card"><div class="tl-meta">2026.06.06｜<a href="../rizin-landmark-14.html">RIZIN LANDMARK 14</a></div><div class="tl-opp"><a href="sakai-ryo.html">酒井リョウ</a></div><div class="tl-fin"><span class="tl-res" style="background:#0071E3">○ 勝利</span> 1R 1:16 TKO（右ストレート→パウンド）</div></div><span class="tl-dot" style="background:#0071E3"></span></div><div class="tl-year"><span>2025</span></div><div class="tl-row l"><div class="tl-card"><div class="tl-meta">2025.11.03｜<a href="../rizin-landmark-12-in-kobe.html">RIZIN LANDMARK 12 in KOBE</a></div><div class="tl-opp"><a href="yoshida-max.html">MAX吉田</a></div><div class="tl-fin"><span class="tl-res" style="background:#0071E3">○ 勝利</span> 1R 1:10 TKO（グラウンドパンチ） <a class="tl-ff" href="https://youtu.be/VtM0Itui92o?si=pTZfmYbHOYTUglEi" target="_blank" rel="noopener">▶ Full Fight</a></div></div><span class="tl-dot" style="background:#0071E3"></span></div><div class="tl-row l"><div class="tl-card"><div class="tl-meta">2025.07.27｜<a href="../super-rizin-4.html">超RIZIN.4 真夏の喧嘩祭り</a></div><div class="tl-opp"><a href="inada-masashi.html">稲田将</a></div><div class="tl-fin"><span class="tl-res" style="background:#0071E3">○ 勝利</span> 2R 2:28 TKO（グラウンドでの肘） <a class="tl-ff" href="https://youtu.be/-t2O-NgX8_M?si=Ma5gOD4y8Zw_49sI" target="_blank" rel="noopener">▶ Full Fight</a></div></div><span class="tl-dot" style="background:#0071E3"></span></div><div class="tl-year"><span>2024</span></div><div class="tl-row r"><div class="tl-card"><div class="tl-meta">2024.12.31｜<a href="../rizin-49.html">RIZIN DECADE RIZIN.49</a></div><div class="tl-opp"><a href="edokpolo-king.html">エドポロキング</a></div><div class="tl-fin"><span class="tl-res" style="background:#D13438">敗戦</span> 1R 3:22 TKO（スタンドパンチ連打） <a class="tl-ff" href="https://youtu.be/18SZxxG2ZkA?si=V1BzILwE3YnZhzEW" target="_blank" rel="noopener">▶ Full Fight</a></div></div><span class="tl-dot" style="background:#D13438"></span></div><div class="tl-row l"><div class="tl-card"><div class="tl-meta">2024.03.23｜<a href="../rizin-landmark-9.html">RIZIN LANDMARK 9</a></div><div class="tl-opp"><a href="jerabek-cody.html">コーディー・ジェラベック</a></div><div class="tl-fin"><span class="tl-res" style="background:#0071E3">○ 勝利</span> 1R 2:58 TKO（スタンドパンチ連打）</div></div><span class="tl-dot" style="background:#0071E3"></span></div><div class="tl-year"><span>2023</span></div><div class="tl-row r"><div class="tl-card"><div class="tl-meta">2023.10.01｜<a href="../rizin-landmark-6.html">RIZIN LANDMARK 6</a></div><div class="tl-opp"><a href="killerarato-hidetakakaiju.html">荒東“怪獣キラー”英貴</a></div><div class="tl-fin"><span class="tl-res" style="background:#D13438">敗戦</span> 2R 4:55 TKO（スタンドパンチ）</div></div><span class="tl-dot" style="background:#D13438"></span></div><div class="tl-year"><span>2022</span></div><div class="tl-row r"><div class="tl-card"><div class="tl-meta">2022.11.06｜<a href="../rizin-landmark-4.html">RIZIN LANDMARK 4</a></div><div class="tl-opp"><a href="gibrainn-callyu.html">カルリ・ギブレイン</a></div><div class="tl-fin"><span class="tl-res" style="background:#D13438">敗戦</span> : 1R 4:35 TKO（グラウンドパンチ）</div></div><span class="tl-dot" style="background:#D13438"></span></div><div class="tl-row r"><div class="tl-card"><div class="tl-meta">2022.04.16｜<a href="../rizin-trigger-3rd.html">RIZIN TRIGGER 3rd</a></div><div class="tl-opp"><a href="sekine-hideki-shrek.html">関根“シュレック”秀樹</a></div><div class="tl-fin"><span class="tl-res" style="background:#D13438">敗戦</span> 2R 3:49 TKO（サッカーボールキック→グラウンドパンチ）</div></div><span class="tl-dot" style="background:#D13438"></span></div></div>
 <h2>パフォーマンス（MMA）</h2><div class="stat-grid"><div class="stat-card"><div class="k">MMA試合数</div><div class="v">8</div><div class="s">4勝4敗</div></div><div class="stat-card"><div class="k">勝率</div><div class="v">50.0%</div><div class="s">勝÷（勝＋敗）</div></div><div class="stat-card"><div class="k">総試合時間</div><div class="v">39:33</div><div class="s">集計対象8試合の平均 4:57</div></div><div class="stat-card"><div class="k">最速勝利</div><div class="v">1:10</div><div class="s">RIZIN LANDMARK 12 in KOBE vs MAX吉田</div></div><div class="stat-card"><div class="k">1Rフィニッシュ勝ち</div><div class="v">3</div><div class="s">KO・TKO／一本</div></div><div class="stat-card"><div class="k">フィニッシュ率（勝ち）</div><div class="v">100.0%</div><div class="s">フィニッシュ勝ち4／全4勝</div></div></div><div class="donuts"><div class="donut-card"><div class="donut-top"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-hidden="true"><circle cx="52" cy="52" r="40" fill="none" stroke="#004EA8" stroke-width="13" stroke-dasharray="123.7 127.7" stroke-dashoffset="-0.0" transform="rotate(-90 52 52)"/><circle cx="52" cy="52" r="40" fill="none" stroke="#A4262C" stroke-width="13" stroke-dasharray="123.7 127.7" stroke-dashoffset="-125.7" transform="rotate(-90 52 52)"/></svg><div><h3>勝敗内訳（MMA全8試合）</h3><div class="donut-legend"><div><span class="sw" style="background:#004EA8"></span>KO・TKO勝ち 4（50.0%）</div><div><span class="sw" style="background:#A4262C"></span>KO・TKO負け 4（50.0%）</div></div></div></div><table class="rate-t">
 <tr><th></th><th>KO・TKO</th><th>一本</th><th>判定</th><th>フィニッシュ計</th></tr>
 <tr><th>勝ち（全4勝中）</th><td>4（100.0%）</td><td>0（0.0%）</td><td>0（0.0%）</td><td>4（100.0%）</td></tr>

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<title>ランキング | no contest data design</title>
+<title>Rankings（ランキング） | no contest data design</title>
 <link rel="icon" type="image/png" href="favicon.png" />
 <style>
       :root{
@@ -16,9 +16,9 @@
         --line:#D2D2D7;
         --line-weak:#E8E8ED;
         --link:#0066CC;
-        --btn:#0066CC;
-        --btn-hover:#0055AA;
-        --accent:#0066CC;
+        --btn:#0071E3;
+        --btn-hover:#0077ED;
+        --accent:#0071E3;
       }
       *{box-sizing:border-box;}
       html{scroll-behavior:smooth;}
@@ -91,10 +91,10 @@
       }
       .btn:active{transform:scale(.98);}
       .btn .chev{font-weight:400;font-size:19px;line-height:1;}
-      .btn-primary{background:var(--btn);color:var(--white);border-color:var(--btn);box-shadow:0 2px 8px rgba(0,102,204,.28);}
+      .btn-primary{background:var(--btn);color:var(--white);border-color:var(--btn);box-shadow:0 2px 8px rgba(0,113,227,.28);}
       .btn-primary:hover{background:var(--btn-hover);border-color:var(--btn-hover);}
       .btn-secondary{background:var(--white);color:var(--btn);border-color:var(--btn);}
-      .btn-secondary:hover{background:#EAF3FC;text-decoration:none;}
+      .btn-secondary:hover{background:var(--bg);text-decoration:none;}
       .btn[disabled]{
         background:var(--bg);color:var(--tertiary);border-color:var(--line);cursor:not-allowed;font-weight:400;
       }
@@ -245,6 +245,7 @@
 </style>
 <style>
 /* --- design revision 2026-11-23 --- */
+.h1-jp{font-size:16px;color:#6E6E73;font-weight:600;margin-left:10px;}
 header.site nav.main a{font-size:12px;letter-spacing:.02em;padding:6px 7px;}
 header.site .header-in{gap:12px;}
 .nav-search{display:inline-flex;align-items:center;}
@@ -385,6 +386,14 @@ table.lb td.name{font-weight:600;}
 .seg-panel{display:none;}
 .seg-panel.is-active{display:block;}
 .board-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;}
+/* Batch 4: item 9 — section/board descriptions move below the choices
+   as small ※ notes; item 10(9) — a thin light divider separates the
+   pill groups; item 3 — English H1 with a smaller Japanese sub-label. */
+.board-note{font-size:12.5px;color:#6E6E73;line-height:1.65;margin:10px 0 0;}
+.board-links .board-note{grid-column:1/-1;margin:0;}
+.sortpills + .sortpills{border-top:1px solid #E8E8ED;padding-top:14px;margin-top:2px;}
+.h1-jp{font-size:16px;color:#6E6E73;font-weight:600;margin-left:10px;}
+.sec-div{border-top:1px solid #E8E8ED;padding-top:28px;margin-top:38px;}
 .board-link{display:block;background:#F5F5F7;border-radius:14px;padding:16px 18px;color:#1D1D1F;text-decoration:none;}
 .board-link:hover{background:#ECECF0;}
 .board-link .t{font-weight:700;font-size:15px;}
@@ -398,36 +407,35 @@ table.lb td.name{font-weight:600;}
           <a href="index.html" aria-label="no contest data design">
             <img class="brand-logo" src="logo.png" alt="no contest data design" width="1188" height="419" />
           </a>
-          <span class="brand-sub">RIZINデータベース（非公式）</span>
+          
         </div>
-        <nav class="main" aria-label="メインナビゲーション">
-          <a href="index.html">大会一覧</a>
-          <a href="venues.html">会場</a>
-          <a href="fighters.html">選手</a>
-          <a href="rankings.html" class="current" aria-current="page">ランキング</a>
-          <a href="calendar.html">カレンダー</a>
-          <a href="index.html#merch">グッズ</a>
-          <a href="#" class="next-event">次回大会</a>
-        <a href="search.html" class="nav-search" aria-label="検索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></a></nav>
+        <nav class="main" aria-label="Main navigation">
+          <a href="index.html">Events</a>
+          <a href="venues.html">Venues</a>
+          <a href="fighters.html">Fighters</a>
+          <a href="rankings.html" class="current" aria-current="page">Rankings</a>
+          <a href="calendar.html">Calendar</a>
+          <a href="index.html#merch">Merch</a>
+          <a href="#" class="next-event">Next Event</a>
+        <a href="search.html" class="nav-search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></a></nav>
       </div>
     </header>
 <main class="wrap">
-<h1>ランキング</h1>
-<p class="lead">RIZIN全大会の試合データから集計した記録です。対象はMMAルールの試合のみ（キックボクシング等は除く）。記録のページでは、総合・男性・女性・階級別に切り替えられます。</p>
-<h2>通算記録</h2>
-<p class="sub">勝利数・出場数などの合計記録です。対象はMMA3試合以上の選手（3試合未満でも、3試合以上の選手に勝ったことのある選手を含めます）。</p>
-<div class="board-links"><a class="board-link" href="rankings/wins.html"><span class="t">MMA最多勝</span><span class="d" style="display:block;">RIZINのMMAで最も多く勝った選手</span></a><a class="board-link" href="rankings/bouts.html"><span class="t">MMA最多出場</span><span class="d" style="display:block;">RIZINのMMA出場試合数</span></a><a class="board-link" href="rankings/finishes.html"><span class="t">フィニッシュ勝ち数</span><span class="d" style="display:block;">KO・TKO＋一本勝ちの合計</span></a><a class="board-link" href="rankings/ko-wins.html"><span class="t">KO・TKO勝ち数</span><span class="d" style="display:block;">KO・TKOで勝った回数</span></a><a class="board-link" href="rankings/sub-wins.html"><span class="t">一本勝ち数</span><span class="d" style="display:block;">サブミッションで勝った回数</span></a><a class="board-link" href="rankings/fastest-win.html"><span class="t">最速勝利</span><span class="d" style="display:block;">MMAの勝利試合で最も短い試合時間</span></a><a class="board-link" href="rankings/total-time.html"><span class="t">総試合時間</span><span class="d" style="display:block;">時間の分かるMMA全試合の合計時間</span></a></div>
-<h2>率と平均の記録</h2>
-<p class="sub">勝率・フィニッシュ率・平均試合時間などの記録です。対象はMMA3試合以上の選手（3試合未満でも、3試合以上の選手に勝ったことのある選手を含めます）。</p>
-<div class="board-links"><a class="board-link" href="rankings/win-rate.html"><span class="t">勝率</span><span class="d" style="display:block;">勝ち数 ÷（勝ち＋負け）。引き分け・無効試合は除く</span></a><a class="board-link" href="rankings/finish-rate.html"><span class="t">フィニッシュ率</span><span class="d" style="display:block;">勝利のうちKO・一本で決めた割合</span></a><a class="board-link" href="rankings/ko-rate.html"><span class="t">KO率</span><span class="d" style="display:block;">勝利のうちKO・TKOで決めた割合</span></a><a class="board-link" href="rankings/sub-rate.html"><span class="t">一本率</span><span class="d" style="display:block;">勝利のうち一本で決めた割合</span></a><a class="board-link" href="rankings/avg-time.html"><span class="t">平均試合時間の短さ</span><span class="d" style="display:block;">1試合あたりの平均時間（時間の分かる試合のみ）。短いほど上位</span></a></div>
-<h2>階級別ランキング</h2>
-<p class="sub">修正Eloレーティングによる階級別の強さランキングです。男性と女性は分けて掲載します。各階級の最新タイトルマッチ勝者をチャンピオン（C）として最上段に固定し、その下にレーティング順で1位から並べます。対象はその階級で直近18か月以内に試合のある選手のうち、その階級で3試合以上戦った選手、または3試合以上戦った選手に勝ったことのある選手です（対象外の選手は「圏外」として表の下に参考表示します）。3試合未満の選手は「暫定」と表示します。また、過去1年以内に直接対決で勝った相手より下には順位付けしません。</p>
+<h1>Rankings<span class="h1-jp">ランキング</span></h1>
+<h2>Pound for Pound</h2>
+<div class="board-links"><a class="board-link" href="rankings/p4p-men.html"><span class="t">男性</span><span class="d" style="display:block;">1位： ラジャブアリ・シェイドゥラエフ</span></a><a class="board-link" href="rankings/p4p-women.html"><span class="t">女性</span><span class="d" style="display:block;">1位： 伊澤星花</span></a></div>
+<p class="board-note">※階級を問わない総合ランキングです。修正Eloレーティング順に並べます。対象は直近18か月以内に試合のある選手のうち、MMA3試合以上の選手（3試合未満でも、3試合以上の選手に勝ったことのある選手を含めます）。3試合未満の選手は「暫定」と表示します。また、過去1年以内に直接対決で勝った相手より下には順位付けしません。</p>
+<h2 class="sec-div">Division Rankings</h2>
 <h3>男子</h3>
 <div class="board-links"><a class="board-link" href="rankings/strength-flyweight.html"><span class="t">フライ級</span><span class="d" style="display:block;">チャンピオン： トニー・ララミー</span></a><a class="board-link" href="rankings/strength-bantamweight.html"><span class="t">バンタム級</span><span class="d" style="display:block;">チャンピオン： ダニー・サバテロ</span></a><a class="board-link" href="rankings/strength-featherweight.html"><span class="t">フェザー級</span><span class="d" style="display:block;">チャンピオン： ラジャブアリ・シェイドゥラエフ</span></a><a class="board-link" href="rankings/strength-lightweight.html"><span class="t">ライト級</span><span class="d" style="display:block;">チャンピオン： ルイス・グスタボ</span></a><a class="board-link" href="rankings/strength-welterweight.html"><span class="t">ウェルター級</span><span class="d" style="display:block;">チャンピオン： ―</span></a><a class="board-link" href="rankings/strength-light-heavyweight.html"><span class="t">ライトヘビー級</span><span class="d" style="display:block;">チャンピオン： イリー・プロハースカ</span></a><a class="board-link" href="rankings/strength-heavyweight.html"><span class="t">ヘビー級</span><span class="d" style="display:block;">チャンピオン： ―</span></a></div>
 <h3>女子</h3>
 <div class="board-links"><a class="board-link" href="rankings/strength-women-super-atomweight.html"><span class="t">スーパーアトム級</span><span class="d" style="display:block;">チャンピオン： 伊澤星花</span></a><a class="board-link" href="rankings/strength-women-strawweight.html"><span class="t">ストロー級</span><span class="d" style="display:block;">チャンピオン： ―</span></a></div>
-<h2>パウンド・フォー・パウンド</h2>
-<p class="sub">準備中です。</p>
+<p class="board-note">※修正Eloレーティングによる階級別の強さランキングです。男性と女性は分けて掲載します。各階級の最新タイトルマッチ勝者をチャンピオン（C）として最上段に固定し、その下にレーティング順で1位から並べます。対象はその階級で直近18か月以内に試合のある選手のうち、その階級で3試合以上戦った選手、または3試合以上戦った選手に勝ったことのある選手です（対象外の選手は「圏外」として表の下に参考表示します）。3試合未満の選手は「暫定」と表示します。また、過去1年以内に直接対決で勝った相手より下には順位付けしません。</p>
+<h2 class="sec-div">Fight Breakdown</h2>
+<div class="board-links"><a class="board-link" href="rankings/win-rate.html"><span class="t">勝率</span><span class="d" style="display:block;">勝ち数 ÷（勝ち＋負け）。引き分け・無効試合は除く</span></a><a class="board-link" href="rankings/finish-rate.html"><span class="t">フィニッシュ率</span><span class="d" style="display:block;">勝利のうちKO・一本で決めた割合</span></a><a class="board-link" href="rankings/ko-rate.html"><span class="t">KO率</span><span class="d" style="display:block;">勝利のうちKO・TKOで決めた割合</span></a><a class="board-link" href="rankings/sub-rate.html"><span class="t">一本率</span><span class="d" style="display:block;">勝利のうち一本で決めた割合</span></a><a class="board-link" href="rankings/avg-time.html"><span class="t">平均試合時間の短さ</span><span class="d" style="display:block;">1試合あたりの平均時間（時間の分かる試合のみ）。短いほど上位</span></a></div>
+<p class="board-note">※勝率・フィニッシュ率・平均試合時間などの記録です。対象はMMA3試合以上の選手（3試合未満でも、3試合以上の選手に勝ったことのある選手を含めます）。</p>
+<h2 class="sec-div">All-Time Records</h2>
+<div class="board-links"><a class="board-link" href="rankings/wins.html"><span class="t">最多勝利数</span><span class="d" style="display:block;">RIZINのMMAで最も多く勝った選手</span></a><a class="board-link" href="rankings/bouts.html"><span class="t">MMA最多出場</span><span class="d" style="display:block;">RIZINのMMA出場試合数</span></a><a class="board-link" href="rankings/finishes.html"><span class="t">フィニッシュ勝利数</span><span class="d" style="display:block;">KO・TKO＋一本勝利の合計</span></a><a class="board-link" href="rankings/ko-wins.html"><span class="t">KO・TKO勝ち数</span><span class="d" style="display:block;">KO・TKOで勝った回数</span></a><a class="board-link" href="rankings/sub-wins.html"><span class="t">一本勝利数</span><span class="d" style="display:block;">サブミッションで勝った回数</span></a><p class="board-note">※勝利数・出場数などの合計記録です。対象はMMA3試合以上の選手（3試合未満でも、3試合以上の選手に勝ったことのある選手を含めます）。</p><a class="board-link" href="rankings/fastest-win.html"><span class="t">最速勝利</span><span class="d" style="display:block;">MMAの勝利試合で最も短い試合時間</span></a><a class="board-link" href="rankings/total-time.html"><span class="t">総試合時間</span><span class="d" style="display:block;">時間の分かるMMA全試合の合計時間</span></a></div>
 <p class="note">性別は試合データの「女子」表記と対戦相手からの伝播で判定し、階級はタイトルマッチの明記を最優先に、契約体重（階級リミット＋2.0kgまでのキャッチウェイトはその階級）で判定します。リミット＋2.0kg超〜＋3.0kg以内の境界ゾーンは、両選手の主戦場（最多出場階級）で判定します。試合時間は、フィニッシュ試合は実際の終了時間、判定試合は規定時間満了として集計しています（規定形式の読み取れる試合のみ）。</p>
 </main>
 <footer class="site">
@@ -437,7 +445,7 @@ table.lb td.name{font-weight:600;}
         <p>本サイトは非公式ファンデータベースです。RIZIN FF等の公式団体とは関係ありません。選手写真・公式ロゴ・公式映像は使用していません。</p>
         <p>データ出典：Wikipedia等の公開情報を基に作成したユーザーのデータベース（Google Sheets「RIZIN興行一覧」）。入場者数は主催者発表の数値です。</p>
         <p>未発表情報は掲載していません。掲載内容は公開済みの大会情報・試合結果のみです。</p>
-      </div>
+      <p>各パネルを選ぶと、その大会の詳細（勝敗表）へ移動します。開催地・都道府県の表記は公開用に整えています。</p></div>
     </footer>
 </body>
 </html>

@@ -303,7 +303,10 @@ table.index3 a:hover{text-decoration:underline;}
 .stat-card .v{font-size:24px;font-weight:700;line-height:1.25;margin-top:2px;}
 .stat-card .s{font-size:12px;color:#6E6E73;margin-top:2px;line-height:1.5;}
 .donuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0 4px;}
-.donut-card{background:#F5F5F7;border-radius:14px;padding:16px;display:flex;gap:16px;align-items:center;}
+.donut-card{background:#F5F5F7;border-radius:14px;padding:16px;}
+.donut-top{display:flex;gap:16px;align-items:center;}
+.donut-card .rate-t{width:100%;margin-top:12px;background:transparent;}
+.donut-card .rate-t th,.donut-card .rate-t td{border-bottom:1px solid #E8E8ED;}
 .donut-card h3{font-size:13px;margin:0 0 8px;font-weight:700;}
 .donut-legend{font-size:13px;line-height:1.9;}
 .donut-legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;}
@@ -322,6 +325,33 @@ table.cal{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px;
 table.cal{table-layout:fixed;width:100%;}
 table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word;}
 table.cal .ev-item{display:block;margin-top:2px;overflow-wrap:anywhere;word-break:break-word;}
+/* career timeline (batch 7, 2026-11-29): vertical lanes — wins left,
+losses right, newest first; compact spacing and fonts; no legend. */
+.tl{position:relative;padding:2px 0;margin-bottom:8px;}
+.tl:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#D2D2D7;}
+.tl-year{position:relative;text-align:center;margin:8px 0 3px;}
+.tl-year span{position:relative;background:#3A3A3C;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 11px;}
+.tl-row{position:relative;width:50%;padding:3px 26px 3px 0;box-sizing:border-box;}
+.tl-row.r{margin-left:50%;padding:3px 0 3px 26px;}
+.tl-dot{position:absolute;top:16px;right:-6px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;z-index:1;}
+.tl-row.r .tl-dot{right:auto;left:-6px;}
+.tl-card{background:#F5F5F7;border-radius:10px;padding:6px 11px;}
+.tl-card.title{border:2px solid #BF8700;}
+.tl-meta{font-size:10.5px;color:#6E6E73;}
+.tl-meta a{color:#0066CC;text-decoration:none;}
+.tl-opp{font-size:15px;font-weight:700;margin:0;}
+.tl-opp a{color:#1D1D1F;text-decoration:none;}
+.tl-opp a:hover{text-decoration:underline;}
+.tl-fin{font-size:11.5px;color:#3F3F44;}
+.tl-res{color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:0 7px;}
+.tl-crown{color:#BF8700;font-weight:700;font-size:11px;margin-left:5px;}
+.tl-ff{color:#0066CC;text-decoration:none;font-weight:600;font-size:11px;margin-left:7px;white-space:nowrap;}
+@media (max-width:760px){
+  .tl:before{left:9px;}
+  .tl-year{text-align:left;}
+  .tl-row,.tl-row.r{width:auto;margin-left:0;padding:3px 0 3px 26px;}
+  .tl-dot,.tl-row.r .tl-dot{left:3px;right:auto;}
+}
 table.cal thead th{font-size:11px;color:#6E6E73;font-weight:600;background:#F5F5F7;}
 table.cal td{height:70px;}
 table.cal .d{font-weight:700;font-size:12.5px;}
@@ -427,9 +457,6 @@ table.lb td.name{font-weight:600;}
 <main class="wrap">
 <a class="back-link" href="../fighters.html">‹ Fightersへ戻る</a>
 <h1>アンナ・マリューコヴァ</h1>
-<div class="lead-note">
-<p>RIZIN通算 1試合 ／ 0勝1敗（MMAルールの試合のみ。キックボクシング等の試合は含みません）</p>
-</div>
 <h2>プロフィール</h2>
 <table class="profile-t">
 <tr><th>出身地</th><td>ロシア・ペンザ州</td><th>生年月日</th><td>1989年5月31日</td></tr>
@@ -438,11 +465,13 @@ table.lb td.name{font-weight:600;}
 <tr><th>X</th><td class="none">―</td><th>Instagram</th><td class="none">―</td></tr>
 <tr><th>YouTube</th><td class="none">―</td></tr>
 </table>
-<h2>パフォーマンス（MMA）</h2><p class="def-note">MMA成績： 1試合 0勝1敗（冒頭の通算と同じMMAルールの試合のみが対象です。キックボクシング・スタンディングバウト・グラップリング等の試合は通算にもこの欄にも含めていません）</p><div class="stat-grid"><div class="stat-card"><div class="k">MMA試合数</div><div class="v">1</div><div class="s">0勝1敗</div></div><div class="stat-card"><div class="k">勝率</div><div class="v">0.0%</div><div class="s">勝÷（勝＋敗）</div></div><div class="stat-card"><div class="k">総試合時間</div><div class="v">7:04</div><div class="s">集計対象1試合の平均 7:04</div></div><div class="stat-card"><div class="k">1Rフィニッシュ勝ち</div><div class="v">0</div><div class="s">KO・TKO／一本</div></div><div class="stat-card"><div class="k">フィニッシュ率（勝ち）</div><div class="v">―</div><div class="s">フィニッシュ勝ち0／全0勝</div></div></div><div class="donuts"><div class="donut-card"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-hidden="true"><circle cx="52" cy="52" r="40" fill="none" stroke="#D13438" stroke-width="13" stroke-dasharray="249.3 2.0" stroke-dashoffset="-0.0" transform="rotate(-90 52 52)"/></svg><div><h3>勝敗内訳（MMA全1試合）</h3><div class="donut-legend"><div><span class="sw" style="background:#D13438"></span>一本負け 1（100.0%）</div></div></div></div></div><table class="rate-t">
+<h2>キャリア・タイムライン</h2>
+<div class="tl"><div class="tl-year"><span>2016</span></div><div class="tl-row r"><div class="tl-card"><div class="tl-meta">2016.04.17｜<a href="../rizin-1.html">RIZIN.1</a></div><div class="tl-opp"><a href="garcia-gabi.html">ギャビ・ガルシア</a></div><div class="tl-fin"><span class="tl-res" style="background:#D13438">敗戦</span> 2R 2:04 腕ひしぎ十字固め</div></div><span class="tl-dot" style="background:#D13438"></span></div></div>
+<h2>パフォーマンス（MMA）</h2><div class="stat-grid"><div class="stat-card"><div class="k">MMA試合数</div><div class="v">1</div><div class="s">0勝1敗</div></div><div class="stat-card"><div class="k">勝率</div><div class="v">0.0%</div><div class="s">勝÷（勝＋敗）</div></div><div class="stat-card"><div class="k">総試合時間</div><div class="v">7:04</div><div class="s">集計対象1試合の平均 7:04</div></div><div class="stat-card"><div class="k">1Rフィニッシュ勝ち</div><div class="v">0</div><div class="s">KO・TKO／一本</div></div><div class="stat-card"><div class="k">フィニッシュ率（勝ち）</div><div class="v">―</div><div class="s">フィニッシュ勝ち0／全0勝</div></div></div><div class="donuts"><div class="donut-card"><div class="donut-top"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-hidden="true"><circle cx="52" cy="52" r="40" fill="none" stroke="#D13438" stroke-width="13" stroke-dasharray="249.3 2.0" stroke-dashoffset="-0.0" transform="rotate(-90 52 52)"/></svg><div><h3>勝敗内訳（MMA全1試合）</h3><div class="donut-legend"><div><span class="sw" style="background:#D13438"></span>一本負け 1（100.0%）</div></div></div></div><table class="rate-t">
 <tr><th></th><th>KO・TKO</th><th>一本</th><th>判定</th><th>フィニッシュ計</th></tr>
 <tr><th>勝ち（全0勝中）</th><td>0（―）</td><td>0（―）</td><td>0（―）</td><td>0（―）</td></tr>
 <tr><th>負け（全1敗中）</th><td>0（0.0%）</td><td>1（100.0%）</td><td>0（0.0%）</td><td>1（100.0%）</td></tr>
-</table>
+</table></div></div>
 <h2>RIZIN全戦績</h2>
 <div class="table-scroll">
 <table class="history">
@@ -452,6 +481,7 @@ table.lb td.name{font-weight:600;}
 </tbody>
 </table>
 </div>
+<p class="def-note">MMA成績： 1試合 0勝1敗（MMAルールの試合のみを対象に集計しています。キックボクシング・スタンディングバウト・グラップリング等の試合は含めていません）</p>
 <p class="def-note">集計の定義： パフォーマンスはMMAルールの試合のみを対象にしています（キックボクシング等は戦績表にのみ掲載）。勝率は 勝÷（勝＋敗） で、引き分け・ノーコンテストは分母に入りません。試合時間は、フィニッシュ試合は決着までの時間、判定試合は規定時間の合計で計算し、規定時間が記録から読み取れる試合だけを対象にしています（対象外の試合は総試合時間・平均に含みません）。Full FightリンクはRIZIN公式YouTubeの動画です。</p>
 </main>
 <footer class="site">

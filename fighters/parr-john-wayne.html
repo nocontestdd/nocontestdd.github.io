@@ -325,6 +325,46 @@ table.cal{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px;
 table.cal{table-layout:fixed;width:100%;}
 table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word;}
 table.cal .ev-item{display:block;margin-top:2px;overflow-wrap:anywhere;word-break:break-word;}
+/* callout maps v3.2 (batch 12) */
+.jm-fig{max-width:660px;margin:0 auto;}
+.jm-pin{fill:#1D1D1F;fill-opacity:.78;stroke:#fff;stroke-width:1;}
+.jm-leader{stroke:#86868B;stroke-width:.8;fill:none;}
+.jm-callout{fill:#1D1D1F;}
+a .jm-callout{cursor:pointer;}
+a:hover .jm-callout{fill:#0066CC;text-decoration:underline;}
+text.jm-callout[data-pref]{cursor:pointer;}
+/* infographic maps (batch 10): venue dot map + birthplace choropleth */
+.jm-map{width:100%;height:auto;display:block;}
+.jm-vwrap{max-width:600px;margin:0 auto;}
+.jm-vwrap .jm-label{font-size:10.5px;}
+@media (min-width:761px){ .jm-vwrap .jm-label{font-size:9px;} }
+a .jm-label{cursor:pointer;}
+a:hover .jm-label{fill:#0066CC;text-decoration:underline;}
+.jm-land path{fill:#E8E8ED;stroke:#fff;stroke-width:.6;}
+.jm-pins circle{fill:#1D1D1F;fill-opacity:.72;stroke:#fff;stroke-width:1;cursor:pointer;}
+.jm-pins a:hover circle{fill-opacity:.95;}
+.jm-leaders line{stroke:#86868B;stroke-width:.8;}
+.jm-label{font-size:10.5px;fill:#1D1D1F;font-weight:600;}
+.jm-inset rect{fill:#F5F5F7;stroke:#D2D2D7;}
+.jm-inset circle{fill:#1D1D1F;fill-opacity:.72;stroke:#fff;cursor:pointer;}
+.jm-cap{font-size:9.5px;fill:#6E6E73;}
+.jm-lg{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:8px 0 4px;font-size:12px;color:#3A3A3C;}
+.jm-lg .li{display:inline-flex;align-items:center;gap:5px;}
+.jm-lg circle{fill:#1D1D1F;fill-opacity:.72;}
+.jm-dot{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #D2D2D7;}
+.jm-pref{stroke:#fff;stroke-width:.6;cursor:pointer;}
+.jm-pref:hover{stroke:#1D1D1F;stroke-width:1.4;}
+.jm-pref.b0{fill:#F5F5F7;} .jm-pref.b1{fill:#E4E4EA;} .jm-pref.b2{fill:#C6C6CE;}
+.jm-pref.b3{fill:#9A9AA3;} .jm-pref.b4{fill:#55555C;} .jm-pref.b5{fill:#1D1D1F;}
+.jm-num{font-size:10px;font-weight:700;fill:#1D1D1F;text-anchor:middle;pointer-events:none;}
+.jm-num.light{fill:#fff;}
+.jm-chip{font:inherit;font-size:12.5px;background:#F5F5F7;border:1px solid #D2D2D7;border-radius:999px;padding:3px 12px;margin:0 6px 6px 0;cursor:pointer;}
+.jm-chip:hover{background:#E8E8ED;}
+.jm-panel{border:1px solid #D2D2D7;border-radius:12px;padding:12px 16px;margin-top:14px;}
+.jm-panel h3{margin:0 0 6px;font-size:15px;}
+.jm-panel .fl{line-height:2;}
+.jm-panel a{color:#0066CC;text-decoration:none;margin-right:10px;white-space:nowrap;}
+.jm-subh{font-weight:700;font-size:13px;color:#3A3A3C;margin-top:6px;}
 /* career timeline (batch 7, 2026-11-29): vertical lanes — wins left,
 losses right, newest first; compact spacing and fonts; no legend. */
 .tl{position:relative;padding:2px 0;margin-bottom:8px;}
@@ -435,6 +475,14 @@ table.lb td.name{font-weight:600;}
 .board-link .t{font-weight:700;font-size:15px;}
 .board-link .d{font-size:12.5px;color:#6E6E73;margin-top:3px;line-height:1.6;}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C2GC7K3Q5D"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-C2GC7K3Q5D');
+</script>
 </head>
 <body>
 <header class="site">

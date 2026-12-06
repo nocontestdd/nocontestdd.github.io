@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Champions（歴代王者） | no contest data design</title>
+<link rel="icon" type="image/png" href="favicon.png" />
+<style>
+      :root{
+        --white:#FFFFFF;
+        --ink:#1D1D1F;
+        --bg:#F5F5F7;
+        --sub:#6E6E73;
+        --tertiary:#86868B;
+        --line:#D2D2D7;
+        --line-weak:#E8E8ED;
+        --link:#0066CC;
+        --btn:#0071E3;
+        --btn-hover:#0077ED;
+        --accent:#0071E3;
+      }
+      *{box-sizing:border-box;}
+      html{scroll-behavior:smooth;}
+      body{
+        margin:0;
+        font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"メイリオ",sans-serif;
+        color:var(--ink);
+        background:var(--white);
+        font-size:17px;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+      }
+      a{color:var(--link);}
+      a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid var(--btn);outline-offset:2px;}
+      .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+      @media (max-width:640px){.wrap{padding:0 16px;}}
+
+      /* Header */
+      header.site{
+        background:var(--white);
+        border-bottom:1px solid var(--line);
+        position:sticky;top:0;z-index:20;
+      }
+      .header-in{
+        display:flex;align-items:center;justify-content:space-between;gap:24px;
+        min-height:64px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap;
+      }
+      .brand{display:flex;flex-direction:column;line-height:1.3;gap:2px;}
+      .brand a{display:inline-flex;text-decoration:none;}
+      .brand-logo{display:block;height:44px;width:auto;max-width:180px;object-fit:contain;}
+      @media (max-width:640px){.brand-logo{height:36px;max-width:148px;}}
+      .brand-sub{font-size:13px;color:var(--sub);}
+      nav.main{display:flex;gap:2px;flex-wrap:wrap;align-items:center;}
+      nav.main a{
+        display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;
+        color:var(--ink);text-decoration:none;font-size:14px;border-radius:980px;white-space:nowrap;
+      }
+      nav.main a:hover{background:var(--bg);text-decoration:none;}
+      nav.main a.current{color:var(--link);font-weight:700;}
+      nav.main a.next-event{border:1px solid var(--btn);color:var(--btn);font-weight:600;margin-left:6px;}
+      nav.main a.next-event:hover{background:var(--btn);color:var(--white);}
+      @media (max-width:640px){
+        .header-in{gap:8px;}
+        nav.main a{padding:6px 9px;font-size:13px;min-height:34px;}
+      }
+
+      main{padding:32px 0 48px;}
+      h1{font-size:32px;font-weight:600;line-height:1.25;margin:0 0 16px;}
+      h2{font-size:24px;font-weight:600;line-height:1.3;margin:0 0 24px;}
+      h3{font-size:18px;font-weight:600;line-height:1.35;margin:0;}
+      .note{font-size:13px;color:var(--tertiary);line-height:1.5;}
+      .lead-note{
+        background:var(--bg);border-radius:12px;padding:16px 24px;margin:0 0 32px;
+      }
+      .lead-note p{margin:0 0 8px;font-size:13px;color:var(--ink);}
+      .lead-note p:last-child{margin-bottom:0;color:var(--tertiary);}
+
+      /* Filter */
+      .filter-sec{margin-bottom:32px;}
+      .filter-label{font-size:13px;color:var(--sub);margin:0 0 8px;}
+      .filter-row{display:flex;gap:8px;flex-wrap:wrap;}
+      button{font-family:inherit;cursor:pointer;}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:6px;
+        min-height:44px;padding:10px 24px;border-radius:980px;font-size:17px;line-height:1.2;
+        border:1.5px solid var(--btn);background:var(--white);color:var(--btn);
+        text-decoration:none;font-weight:600;
+        box-shadow:0 1px 2px rgba(0,0,0,.08);
+        transition:background .15s ease,color .15s ease,transform .1s ease;
+      }
+      .btn:active{transform:scale(.98);}
+      .btn .chev{font-weight:400;font-size:19px;line-height:1;}
+      .btn-primary{background:var(--btn);color:var(--white);border-color:var(--btn);box-shadow:0 2px 8px rgba(0,113,227,.28);}
+      .btn-primary:hover{background:var(--btn-hover);border-color:var(--btn-hover);}
+      .btn-secondary{background:var(--white);color:var(--btn);border-color:var(--btn);}
+      .btn-secondary:hover{background:var(--bg);text-decoration:none;}
+      .btn[disabled]{
+        background:var(--bg);color:var(--tertiary);border-color:var(--line);cursor:not-allowed;font-weight:400;
+      }
+      .btn[disabled]:hover{text-decoration:none;}
+      .filter-count{font-size:13px;color:var(--tertiary);margin:16px 0 0;}
+
+      /* Event cards */
+      .cards{
+        display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px;
+      }
+      @media (max-width:760px){.cards{grid-template-columns:1fr;}}
+      .card{
+        background:var(--white);border:1px solid var(--line);border-radius:12px;
+        padding:24px;display:flex;flex-direction:column;gap:16px;
+      }
+      .card-head{display:flex;flex-direction:column;gap:8px;}
+      .card-head h3 a{color:var(--ink);text-decoration:none;}
+      .card-head h3 a:hover{color:var(--link);text-decoration:underline;}
+
+      /* Top typography gallery */
+      .top-gallery{margin:0 0 40px;}
+      .top-gallery-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px;}
+      .top-gallery-head h2{margin:0;}
+      .top-gallery .note{margin:0 0 20px;}
+      .typo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+      @media (max-width:900px){.typo-grid{grid-template-columns:repeat(2,1fr);}}
+      @media (max-width:520px){.typo-grid{grid-template-columns:1fr;}}
+      .typo-item{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white);}
+      .typo-item img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--white);}
+      .typo-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line-weak);font-size:15px;font-weight:600;}
+      .typo-cap .go{color:var(--link);font-weight:600;white-space:nowrap;font-size:14px;}
+      .typo-item:hover{border-color:var(--btn);}
+      .typo-item:hover .typo-cap .go{text-decoration:underline;}
+      .hidden-typo{display:none !important;}
+
+      /* Merch carousel */
+      .merch-sec{border-top:1px solid var(--line);padding-top:32px;margin-top:48px;}
+      .merch-view{background:var(--bg);border-radius:12px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;}
+      @media (max-width:760px){.merch-view{grid-template-columns:1fr;}}
+      .merch-art{background:var(--white);border:1px solid var(--line-weak);border-radius:12px;padding:16px;text-align:center;}
+      .merch-art svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto;}
+      .merch-name{font-size:20px;font-weight:600;margin:0 0 8px;}
+      .merch-desc{font-size:15px;color:var(--sub);margin:0 0 16px;}
+      .color-label{font-size:15px;margin:0 0 8px;}
+      .color-dots{display:flex;gap:12px;align-items:center;margin:0 0 20px;}
+      .color-dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer;}
+      .color-dot[aria-pressed="true"]{border-color:var(--btn);outline:2px solid var(--btn);outline-offset:2px;}
+      .merch-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+      .merch-count{font-size:13px;color:var(--tertiary);margin-left:4px;}
+      dl.meta{margin:0;display:grid;grid-template-columns:88px 1fr;row-gap:8px;column-gap:16px;}
+      dl.meta dt{font-size:13px;color:var(--sub);padding-top:2px;}
+      dl.meta dd{margin:0;font-size:17px;}
+      .num{text-align:right;font-variant-numeric:tabular-nums;}
+      .main-event{
+        background:var(--bg);border-radius:12px;padding:16px;font-size:17px;margin:0;
+      }
+      .main-event .me-label{font-size:13px;color:var(--sub);display:block;margin-bottom:8px;}
+      .card-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;align-items:flex-start;border-top:1px solid var(--line-weak);padding-top:16px;}
+      .prep-note{font-size:13px;color:var(--tertiary);margin:0;}
+
+      /* Results */
+      .results-sec{border-top:1px solid var(--line);padding-top:32px;}
+      .result-block{margin-bottom:48px;}
+      .result-block:last-child{margin-bottom:0;}
+      .result-overview{
+        background:var(--bg);border-radius:12px;padding:24px;margin:16px 0 24px;
+      }
+      .result-overview dl{margin:0;display:grid;grid-template-columns:88px 1fr;row-gap:8px;column-gap:16px;}
+      .result-overview dt{font-size:13px;color:var(--sub);padding-top:2px;}
+      .result-overview dd{margin:0;font-size:17px;}
+      .highlight{outline:2px solid var(--btn);outline-offset:4px;border-radius:12px;}
+
+      table.bouts{width:100%;border-collapse:collapse;font-size:17px;}
+      table.bouts caption{text-align:left;font-size:13px;color:var(--tertiary);padding:0 0 8px;}
+      table.bouts th, table.bouts td{
+        border-bottom:1px solid var(--line);padding:12px 8px;vertical-align:top;text-align:left;
+      }
+      table.bouts thead th{background:var(--bg);font-weight:600;border-top:1px solid var(--line);}
+      table.bouts th.no, table.bouts td.no{width:40px;text-align:right;color:var(--sub);}
+      .winner{font-weight:700;color:var(--ink);}
+      .loser{font-weight:400;color:var(--sub);}
+      .vs{color:var(--sub);font-size:13px;padding:0 4px;}
+      .finish{font-size:16px;}
+      .bout-note{display:block;font-size:13px;color:var(--tertiary);margin-top:4px;}
+      @media (max-width:640px){
+        table.bouts{font-size:15px;}
+        table.bouts th, table.bouts td{padding:10px 6px;}
+        .finish{font-size:14px;}
+        table.bouts th.no, table.bouts td.no{width:28px;}
+      }
+
+      footer.site{
+        background:var(--bg);border-top:1px solid var(--line);padding:32px 0 48px;margin-top:48px;
+      }
+      footer.site p{font-size:13px;color:var(--tertiary);margin:0 0 8px;line-height:1.7;}
+      footer.site p strong{color:var(--ink);}
+      .hidden-card{display:none !important;}
+    
+      /* Top typography gallery — all 86 events */
+      .top-gallery{margin:0 0 40px;}
+      .typo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
+      @media (max-width:820px){.typo-grid{grid-template-columns:1fr;}}
+      .typo-item{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white);}
+      .typo-item:hover{border-color:var(--btn);}
+      .tp-art{display:block;padding:20px 20px 16px;}
+      .tp-roof{display:block;}
+      .tp-roof svg{width:100%;height:44px;display:block;}
+      .tp-venue{display:block;text-align:center;font-size:11px;letter-spacing:2px;color:var(--sub);margin:6px 0 10px;text-transform:uppercase;}
+      .tp-name{display:block;font-size:21px;font-weight:700;line-height:1.35;margin:0 0 6px;overflow-wrap:anywhere;}
+      .tp-meta{display:block;font-size:13px;color:var(--sub);line-height:1.55;}
+      .tp-rule{display:block;border-top:2px solid var(--line);margin:12px 0 10px;}
+      .tp-sec{display:block;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--sub);margin:10px 0 4px;}
+      .tp-bout{display:block;font-size:13.5px;line-height:1.6;padding:3px 0;border-bottom:1px solid var(--line-weak);}
+      .tp-no{color:var(--sub);font-variant-numeric:tabular-nums;}
+      .tp-bout .bw{font-weight:700;}
+      .tp-fin{color:var(--sub);font-size:12.5px;}
+      .tp-foot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--tertiary);margin-top:12px;flex-wrap:wrap;}
+      .typo-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line-weak);font-size:15px;font-weight:600;}
+      .typo-cap .go{color:var(--link);font-weight:600;white-space:nowrap;font-size:14px;}
+      .typo-item:hover .typo-cap .go{text-decoration:underline;}
+      .hidden-typo{display:none !important;}
+      tr.sec-row td{background:var(--bg);font-weight:700;font-size:14px;color:var(--sub);}
+
+      /* Top typography gallery — all 86 events */
+      .top-gallery{margin:0 0 40px;}
+      .typo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
+      @media (max-width:820px){.typo-grid{grid-template-columns:1fr;}}
+      .typo-item{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white);}
+      .typo-item:hover{border-color:var(--btn);}
+      .tp-art{display:block;padding:20px 20px 16px;}
+      .tp-roof{display:block;}
+      .tp-roof svg{width:100%;height:44px;display:block;}
+      .tp-venue{display:block;text-align:center;font-size:11px;letter-spacing:2px;color:var(--sub);margin:6px 0 10px;text-transform:uppercase;}
+      .tp-name{display:block;font-size:21px;font-weight:700;line-height:1.35;margin:0 0 6px;overflow-wrap:anywhere;}
+      .tp-meta{display:block;font-size:13px;color:var(--sub);line-height:1.55;}
+      .tp-rule{display:block;border-top:2px solid var(--line);margin:12px 0 10px;}
+      .tp-sec{display:block;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--sub);margin:10px 0 4px;}
+      .tp-bout{display:block;font-size:13.5px;line-height:1.6;padding:3px 0;border-bottom:1px solid var(--line-weak);}
+      .tp-no{color:var(--sub);font-variant-numeric:tabular-nums;}
+      .tp-bout .bw{font-weight:700;}
+      .tp-fin{color:var(--sub);font-size:12.5px;}
+      .tp-foot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--tertiary);margin-top:12px;flex-wrap:wrap;}
+      .typo-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line-weak);font-size:15px;font-weight:600;}
+      .typo-cap .go{color:var(--link);font-weight:600;white-space:nowrap;font-size:14px;}
+      .typo-item:hover .typo-cap .go{text-decoration:underline;}
+      .hidden-typo{display:none !important;}
+      tr.sec-row td{background:var(--bg);font-weight:700;font-size:14px;color:var(--sub);}
+</style>
+<style>
+/* --- design revision 2026-11-23 --- */
+.h1-jp{display:block;font-size:15px;color:#6E6E73;font-weight:600;margin:4px 0 0;}
+.header-note{font-size:12.5px;color:#6E6E73;line-height:1.65;margin:0;padding:2px 0 12px;}
+header.site nav.main a{font-size:12px;letter-spacing:.02em;padding:6px 7px;}
+header.site .header-in{gap:12px;}
+.nav-search{display:inline-flex;align-items:center;}
+.nav-search svg{width:15px;height:15px;fill:#1D1D1F;}
+.seg{display:inline-flex;background:#E8E8ED;border-radius:980px;padding:4px;gap:2px;flex-wrap:wrap;}
+.seg-btn{border:0;background:transparent;padding:8px 14px;border-radius:980px;font-size:13.5px;font-family:inherit;color:#1D1D1F;cursor:pointer;line-height:1.2;}
+.seg-btn.is-active{background:#1D1D1F;color:#FFFFFF;font-weight:600;}
+.search-row{margin:16px 0 4px;display:flex;align-items:center;gap:8px;background:#F5F5F7;border:1px solid #E8E8ED;border-radius:980px;padding:10px 18px;max-width:560px;}
+.search-row svg{width:16px;height:16px;fill:#6E6E73;flex:none;}
+.search-row input{border:0;background:transparent;font-size:15px;font-family:inherit;width:100%;outline:none;color:#1D1D1F;}
+.chev-link{color:#0066CC;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;gap:2px;}
+.chev-link:hover{text-decoration:underline;}
+.merch-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;-webkit-overflow-scrolling:touch;}
+.merch-card{flex:0 0 300px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #E8E8ED;border-radius:18px;padding:20px;box-sizing:border-box;}
+.merch-card .merch-art{background:#F5F5F7;border-radius:12px;padding:8px;margin-bottom:14px;}
+.merch-card .color-dots{display:flex;gap:8px;margin:0 0 12px;}
+.merch-card .color-dot{width:22px;height:22px;border-radius:50%;border:1px solid #D2D2D7;cursor:pointer;padding:0;}
+.merch-card .color-dot[aria-pressed="true"]{outline:2px solid #0071E3;outline-offset:2px;}
+.merch-card .merch-name{font-weight:700;font-size:16px;margin:0 0 6px;}
+.merch-card .merch-desc{font-size:13.5px;color:#6E6E73;margin:0 0 10px;line-height:1.6;}
+.merch-card .merch-price{font-size:14px;margin:0 0 14px;}
+.merch-buy{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 22px;border-radius:980px;border:1px solid #0071E3;background:#0071E3;color:#FFFFFF;font-size:14.5px;font-family:inherit;cursor:pointer;}
+.merch-buy:disabled{background:#FFFFFF;color:#86868B;border-color:#D2D2D7;cursor:default;}
+/* --- fixes 2026-11-28 --- */
+table.bouts td a{color:#0066CC;text-decoration:none;}
+table.bouts td a:hover{text-decoration:underline;}
+.result-overview dd a{color:#0066CC;text-decoration:none;}
+.result-overview dd a:hover{text-decoration:underline;}
+.event-notes{margin:28px 0 8px;background:#F5F5F7;border-radius:14px;padding:16px 18px;}
+.event-notes h3{font-size:14px;margin:0 0 8px;font-weight:700;}
+.event-notes ul{margin:0;padding-left:20px;font-size:13.5px;line-height:1.7;color:#1D1D1F;}
+.tp-name a{color:inherit;text-decoration:none;}
+a.typo-cap{text-decoration:none;color:inherit;}
+.tp-bout a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
+</style>
+<style>
+table.index3{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5;}
+table.index3 th,table.index3 td{padding:11px 12px;border-bottom:1px solid #E8E8ED;text-align:left;vertical-align:top;}
+table.index3 thead th{font-size:12.5px;color:#6E6E73;font-weight:600;border-bottom:1px solid #D2D2D7;white-space:nowrap;}
+table.index3 td.name{font-weight:700;white-space:nowrap;}
+table.index3 a{color:#0066CC;text-decoration:none;}
+table.index3 a:hover{text-decoration:underline;}
+.sort-row{margin:0 0 14px;}
+.profile-t{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6;margin:0 0 8px;}
+.profile-t th,.profile-t td{padding:9px 12px;border-bottom:1px solid #E8E8ED;text-align:left;vertical-align:top;}
+.profile-t th{width:84px;color:#6E6E73;font-weight:600;font-size:12.5px;white-space:nowrap;}
+.profile-t tr th:nth-child(3){border-left:1px solid #E8E8ED;padding-left:16px;}
+.profile-t td.none{color:#86868B;}
+.profile-t a{color:#0066CC;text-decoration:none;}
+.profile-t a:hover{text-decoration:underline;}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 6px;}
+.stat-card{background:#F5F5F7;border-radius:14px;padding:14px 16px;}
+.stat-card .k{font-size:12px;color:#6E6E73;font-weight:600;}
+.stat-card .v{font-size:24px;font-weight:700;line-height:1.25;margin-top:2px;}
+.stat-card .s{font-size:12px;color:#6E6E73;margin-top:2px;line-height:1.5;}
+.donuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0 4px;}
+.donut-card{background:#F5F5F7;border-radius:14px;padding:16px;}
+.donut-top{display:flex;gap:16px;align-items:center;}
+.donut-card .rate-t{width:100%;margin-top:12px;background:transparent;}
+.donut-card .rate-t th,.donut-card .rate-t td{border-bottom:1px solid #E8E8ED;}
+.donut-card h3{font-size:13px;margin:0 0 8px;font-weight:700;}
+.donut-legend{font-size:13px;line-height:1.9;}
+.donut-legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;}
+.rate-t{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;margin:8px 0 4px;}
+.rate-t th,.rate-t td{padding:8px 12px;border-bottom:1px solid #E8E8ED;text-align:left;}
+.rate-t th{color:#6E6E73;font-weight:600;font-size:12.5px;}
+table.history{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55;}
+table.history th,table.history td{padding:9px 10px;border-bottom:1px solid #E8E8ED;text-align:left;vertical-align:top;}
+table.history thead th{font-size:12.5px;color:#6E6E73;font-weight:600;border-bottom:1px solid #D2D2D7;white-space:nowrap;}
+table.history a{color:#0066CC;text-decoration:none;}
+table.history a:hover{text-decoration:underline;}
+.res-w{font-weight:700;}
+.res-l{font-weight:700;color:#6E6E73;}
+table.history tr.lose{background:#F5F5F7;}
+table.cal{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px;line-height:1.45;margin:0 0 26px;}
+table.cal{table-layout:fixed;width:100%;}
+table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-align:top;text-align:left;overflow-wrap:anywhere;word-break:break-word;}
+table.cal .ev-item{display:block;margin-top:2px;overflow-wrap:anywhere;word-break:break-word;}
+/* callout maps v3.2 (batch 12) */
+.jm-fig{max-width:660px;margin:0 auto;}
+.nx-ev{font-size:21px;font-weight:700;margin:2px 0 6px;}
+.nx-meta{font-size:14.5px;color:#3A3A3C;line-height:1.7;margin:0 0 6px;}
+.nx-sec{font-size:17px;font-weight:700;margin:26px 0 10px;padding:0 0 6px;border-bottom:2px solid #1D1D1F;}
+.nx-card{border:1px solid #E8E8ED;border-radius:14px;padding:14px 16px;margin:0 0 14px;}
+.nx-rule{font-size:12.5px;color:#6E6E73;font-weight:600;margin:0 0 2px;}
+.nx-note{font-size:14px;font-weight:700;color:#BF8700;margin:0 0 10px;}
+.nx-note:empty{display:none;}
+.nx-vs-row{display:flex;align-items:flex-start;gap:10px;}
+.nx-f{flex:1;min-width:0;}
+.nx-vs{font-weight:700;color:#86868B;font-size:13px;padding-top:8px;}
+.nx-name{font-size:17px;font-weight:700;line-height:1.45;}
+.nx-name a{color:#0066CC;text-decoration:none;}
+.nx-name a:hover{text-decoration:underline;}
+.nx-rec{font-size:13px;color:#3A3A3C;line-height:1.65;margin-top:3px;}
+.nx-rec .debut{font-weight:700;color:#0071E3;}
+.nx-ff{font-size:12px;line-height:1.7;margin-top:4px;}
+.nx-ff a{color:#0066CC;text-decoration:none;}
+.nx-ff a:hover{text-decoration:underline;}
+.nx-foot{font-size:12.5px;color:#6E6E73;line-height:1.7;}
+.art-banner{margin:0 0 18px;}
+.art-banner svg{display:block;width:100%;height:auto;}
+.sub{color:#6E6E73;font-size:12.5px;}
+.reigning{color:#C8102E;font-weight:700;}
+.champ-strip{margin:4px 0 10px;}
+.champ-strip svg{display:block;width:100%;height:auto;}
+.title-records{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 8px;}
+.title-record{border:2px solid #1D1D1F;padding:14px 16px;}
+.tr-label{font-size:12.5px;font-weight:700;color:#6E6E73;margin:0 0 6px;letter-spacing:.04em;}
+.tr-name{font-size:22px;font-weight:700;margin:0 0 4px;}
+.tr-name a{color:#0066CC;text-decoration:none;}
+.tr-sub{font-size:13px;color:#6E6E73;margin:0;}
+.jm-pin{fill:#1D1D1F;fill-opacity:.78;stroke:#fff;stroke-width:1;}
+.jm-leader{stroke:#86868B;stroke-width:.8;fill:none;}
+.jm-callout{fill:#1D1D1F;}
+a .jm-callout{cursor:pointer;}
+a:hover .jm-callout{fill:#0066CC;text-decoration:underline;}
+text.jm-callout[data-pref]{cursor:pointer;}
+/* infographic maps (batch 10): venue dot map + birthplace choropleth */
+.jm-map{width:100%;height:auto;display:block;}
+.jm-vwrap{max-width:600px;margin:0 auto;}
+.jm-vwrap .jm-label{font-size:10.5px;}
+@media (min-width:761px){ .jm-vwrap .jm-label{font-size:9px;} }
+a .jm-label{cursor:pointer;}
+a:hover .jm-label{fill:#0066CC;text-decoration:underline;}
+.jm-land path{fill:#E8E8ED;stroke:#fff;stroke-width:.6;}
+.jm-pins circle{fill:#1D1D1F;fill-opacity:.72;stroke:#fff;stroke-width:1;cursor:pointer;}
+.jm-pins a:hover circle{fill-opacity:.95;}
+.jm-leaders line{stroke:#86868B;stroke-width:.8;}
+.jm-label{font-size:10.5px;fill:#1D1D1F;font-weight:600;}
+.jm-inset rect{fill:#F5F5F7;stroke:#D2D2D7;}
+.jm-inset circle{fill:#1D1D1F;fill-opacity:.72;stroke:#fff;cursor:pointer;}
+.jm-cap{font-size:9.5px;fill:#6E6E73;}
+.jm-lg{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:8px 0 4px;font-size:12px;color:#3A3A3C;}
+.jm-lg .li{display:inline-flex;align-items:center;gap:5px;}
+.jm-lg circle{fill:#1D1D1F;fill-opacity:.72;}
+.jm-dot{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #D2D2D7;}
+.jm-pref{stroke:#fff;stroke-width:.6;cursor:pointer;}
+.jm-pref:hover{stroke:#1D1D1F;stroke-width:1.4;}
+.jm-pref.b0{fill:#F5F5F7;} .jm-pref.b1{fill:#E4E4EA;} .jm-pref.b2{fill:#C6C6CE;}
+.jm-pref.b3{fill:#9A9AA3;} .jm-pref.b4{fill:#55555C;} .jm-pref.b5{fill:#1D1D1F;}
+.jm-num{font-size:10px;font-weight:700;fill:#1D1D1F;text-anchor:middle;pointer-events:none;}
+.jm-num.light{fill:#fff;}
+.jm-chip{font:inherit;font-size:12.5px;background:#F5F5F7;border:1px solid #D2D2D7;border-radius:999px;padding:3px 12px;margin:0 6px 6px 0;cursor:pointer;}
+.jm-chip:hover{background:#E8E8ED;}
+.jm-panel{border:1px solid #D2D2D7;border-radius:12px;padding:12px 16px;margin-top:14px;}
+.jm-panel h3{margin:0 0 6px;font-size:15px;}
+.jm-panel .fl{line-height:2;}
+.jm-panel a{color:#0066CC;text-decoration:none;margin-right:10px;white-space:nowrap;}
+.jm-subh{font-weight:700;font-size:13px;color:#3A3A3C;margin-top:6px;}
+/* career timeline (batch 7, 2026-11-29): vertical lanes — wins left,
+losses right, newest first; compact spacing and fonts; no legend. */
+.tl{position:relative;padding:2px 0;margin-bottom:8px;}
+.tl:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#D2D2D7;}
+.tl-year{position:relative;text-align:center;margin:8px 0 3px;}
+.tl-year span{position:relative;background:#3A3A3C;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 11px;}
+.tl-row{position:relative;width:50%;padding:3px 26px 3px 0;box-sizing:border-box;}
+.tl-row.r{margin-left:50%;padding:3px 0 3px 26px;}
+.tl-dot{position:absolute;top:16px;right:-6px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;z-index:1;}
+.tl-row.r .tl-dot{right:auto;left:-6px;}
+.tl-card{background:#F5F5F7;border-radius:10px;padding:6px 11px;}
+.tl-card.title{border:2px solid #BF8700;}
+.tl-card.chal{border:2px solid #AEAEB2;}
+.tl-chal{color:#6E6E73;font-weight:700;font-size:11px;margin-left:5px;}
+.tl-meta{font-size:10.5px;color:#6E6E73;}
+.tl-meta a{color:#0066CC;text-decoration:none;}
+.tl-opp{font-size:15px;font-weight:700;margin:0;}
+.tl-opp a{color:#1D1D1F;text-decoration:none;}
+.tl-opp a:hover{text-decoration:underline;}
+.tl-fin{font-size:11.5px;color:#3F3F44;}
+.tl-res{color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:0 7px;}
+.tl-crown{color:#BF8700;font-weight:700;font-size:11px;margin-left:5px;}
+.tl-ff{color:#0066CC;text-decoration:none;font-weight:600;font-size:11px;margin-left:7px;white-space:nowrap;}
+@media (max-width:760px){
+  .tl:before{left:9px;}
+  .tl-year{text-align:left;}
+  .tl-row,.tl-row.r{width:auto;margin-left:0;padding:3px 0 3px 26px;}
+  .tl-dot,.tl-row.r .tl-dot{left:3px;right:auto;}
+}
+table.cal thead th{font-size:11px;color:#6E6E73;font-weight:600;background:#F5F5F7;}
+table.cal td{height:70px;}
+table.cal .d{font-weight:700;font-size:12.5px;}
+table.cal a{color:#0066CC;text-decoration:none;display:block;margin-top:2px;}
+table.cal a:hover{text-decoration:underline;}
+table.cal td.empty{background:#FAFAFA;}
+.yr-sec{display:none;}
+.yr-sec.on{display:block;}
+table.cal .future-ev{display:block;margin-top:2px;color:#6E6E73;font-weight:600;}
+.venue-links{margin:0 0 18px;font-size:14.5px;line-height:1.9;}
+.venue-links a{color:#0066CC;text-decoration:none;}
+.venue-links a:hover{text-decoration:underline;}
+.lodging-list{margin:0 0 18px;padding-left:20px;font-size:14.5px;line-height:1.9;}
+.lodging-list a{color:#0066CC;text-decoration:none;}
+.lodging-list a:hover{text-decoration:underline;}
+.map-wrap{border:1px solid #E8E8ED;border-radius:14px;overflow:hidden;margin:0 0 10px;background:#F5F5F7;}
+.map-wrap iframe{width:100%;height:320px;border:0;display:block;}
+table.cal td .yr{font-weight:700;color:#1D1D1F;}
+table.cal .ev-item{display:block;margin-top:3px;line-height:1.5;}
+table.cal .ev-item a{display:inline;margin-top:0;}
+.search-results{margin:14px 0 8px;}
+.search-results a{display:block;padding:10px 12px;border-bottom:1px solid #E8E8ED;color:#1D1D1F;text-decoration:none;}
+.search-results a:hover{background:#F5F5F7;}
+.search-results .kind{font-size:11.5px;color:#6E6E73;border:1px solid #D2D2D7;border-radius:980px;padding:0 7px;margin-right:8px;white-space:nowrap;}
+.search-results .sub{color:#6E6E73;font-size:12.5px;margin-left:8px;}
+.prov{display:inline-block;font-size:11px;color:#6E6E73;border:1px solid #D2D2D7;border-radius:980px;padding:0 7px;margin-left:6px;white-space:nowrap;}
+.champ{font-weight:700;color:#1D1D1F;}
+.rule-tag{display:inline-block;font-size:11px;color:#6E6E73;border:1px solid #D2D2D7;border-radius:980px;padding:1px 8px;margin-left:6px;white-space:nowrap;}
+.lb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;}
+.lb-card{background:#F5F5F7;border-radius:14px;padding:16px 18px;}
+.lb-card h3{font-size:14px;margin:0 0 10px;font-weight:700;}
+.lb-card table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.5;}
+.lb-card td{padding:5px 4px;border-bottom:1px solid #E8E8ED;}
+.lb-card td.rk{color:#6E6E73;width:26px;}
+.lb-card td.val{text-align:right;font-weight:700;white-space:nowrap;}
+.lb-card a{color:#0066CC;text-decoration:none;}
+.lb-card a:hover{text-decoration:underline;}
+.back-link{display:inline-block;margin:0 0 14px;color:#0066CC;text-decoration:none;font-size:14px;}
+.back-link:hover{text-decoration:underline;}
+.def-note{font-size:12.5px;color:#6E6E73;line-height:1.7;}
+
+/* --- mobile: no horizontal scroll, stacked history rows --- */
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible;margin:0;padding:0;}
+  table.history thead{display:none;}
+  table.history tr{display:block;padding:9px 2px;border-bottom:1px solid #D2D2D7;}
+  table.history td{display:block;padding:1px 2px;border-bottom:none;}
+  table.history td.num{font-size:12px;color:#6E6E73;font-weight:600;}
+  table.history td.opp{font-weight:700;font-size:15px;}
+  .rate-t{font-size:12px;}
+  .rate-t th,.rate-t td{padding:6px 5px;}
+  table.index3 td.name{white-space:normal;}
+  .profile-t th{width:84px;}
+  .donut-card{flex-direction:column;align-items:flex-start;gap:8px;}
+  .stat-card .v{font-size:21px;}
+}
+
+table.lb{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;}
+table.lb th{text-align:left;font-size:12px;color:#6E6E73;font-weight:600;padding:6px 6px;border-bottom:1px solid #D2D2D7;}
+table.lb td{padding:7px 6px;border-bottom:1px solid #E8E8ED;vertical-align:top;}
+table.lb td.num,table.lb th.num{text-align:right;font-variant-numeric:tabular-nums;}
+table.lb td.name{font-weight:600;}
+.sortpills{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px;}
+.sortpills .pill{appearance:none;border:1px solid #D2D2D7;background:#fff;color:#1D1D1F;border-radius:980px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit;}
+.sortpills .pill.is-active{background:#1D1D1F;color:#fff;border-color:#1D1D1F;}
+.seg-panel{display:none;}
+.seg-panel.is-active{display:block;}
+.board-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;}
+/* Batch 4: item 9 — section/board descriptions move below the choices
+   as small ※ notes; item 10(9) — a thin light divider separates the
+   pill groups; item 3 — English H1 with a smaller Japanese sub-label. */
+.board-note{font-size:12.5px;color:#6E6E73;line-height:1.65;margin:10px 0 0;}
+.board-links .board-note{grid-column:1/-1;margin:0;}
+.sortpills + .sortpills{border-top:1px solid #E8E8ED;padding-top:14px;margin-top:2px;}
+.h1-jp{display:block;font-size:15px;color:#6E6E73;font-weight:600;margin:4px 0 0;}
+.sec-div{border-top:1px solid #E8E8ED;padding-top:28px;margin-top:38px;}
+.board-link{display:block;background:#F5F5F7;border-radius:14px;padding:16px 18px;color:#1D1D1F;text-decoration:none;}
+.board-link:hover{background:#ECECF0;}
+.board-link .t{font-weight:700;font-size:15px;}
+.board-link .d{font-size:12.5px;color:#6E6E73;margin-top:3px;line-height:1.6;}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C2GC7K3Q5D"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-C2GC7K3Q5D');
+</script>
+</head>
+<body>
+<header class="site">
+      <div class="wrap header-in">
+        <div class="brand">
+          <a href="index.html" aria-label="no contest data design">
+            <img class="brand-logo" src="logo.png" alt="no contest data design" width="1188" height="419" />
+          </a>
+          
+        </div>
+        <nav class="main" aria-label="Main navigation">
+          <a href="index.html">Events</a>
+          <a href="venues.html">Venues</a>
+          <a href="fighters.html">Fighters</a><a href="birthdays.html">Birthdays</a>
+          <a href="rankings.html">Rankings</a><a href="champions.html" class="current" aria-current="page">Champions</a>
+          <a href="calendar.html">Calendar</a>
+          <a href="index.html#merch">Merch</a>
+          <a href="next-event.html" class="next-event">Next Event</a>
+        <a href="search.html" class="nav-search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></a></nav>
+      </div>
+    </header>
+<main class="wrap">
+<h1>Champions<span class="h1-jp">歴代王者</span></h1>
+<div class="art-banner" role="img" aria-label="Title lineage across all divisions"><svg viewBox="0 0 1600 480" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="1600" height="420" fill="#FFFFFF"/><text x="28" y="30" font-size="14.5" fill="#6E6E73">LINE = DIVISION&nbsp;&nbsp;/&nbsp;&nbsp;STATION = CHAMPION (EQUALLY SPACED)&nbsp;&nbsp;/&nbsp;&nbsp;STATION HEIGHT = STRENGTH RATING (MODIFIED ELO)</text><text x="28" y="54" font-size="14.5" fill="#6E6E73">DOTS UNDER STATION = TITLE DEFENSES&nbsp;&nbsp;/&nbsp;&nbsp;DOUBLE RING = REIGNING CHAMPION&nbsp;&nbsp;/&nbsp;&nbsp;DIAMOND = VACANT</text><text x="28" y="110" font-size="19" font-weight="700" fill="#1D1D1F">LIGHT HEAVYWEIGHT</text><g transform="translate(0 78)"><polyline points="392,26" fill="none" stroke="#8C2B39" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="358" cy="26" r="17" fill="#8C2B39"/><text x="358" y="26" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">LH</text><a href="fighters/prochazka-jiri.html"><circle cx="392" cy="26" r="10" fill="#FFFFFF" stroke="#8C2B39" stroke-width="4"/><circle cx="392" cy="26" r="16" fill="none" stroke="#8C2B39" stroke-width="3"/><circle cx="392" cy="46" r="3" fill="#8C2B39"/><text x="392" y="-8" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">JIRI PROCHAZKA</text><text x="392" y="7" font-size="10.5" fill="#6E6E73" text-anchor="middle">2019–</text></a></g><text x="28" y="162" font-size="19" font-weight="700" fill="#1D1D1F">LIGHTWEIGHT</text><g transform="translate(0 130)"><polyline points="392,11 914,41 1436,17" fill="none" stroke="#E4572E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="358" cy="26" r="17" fill="#E4572E"/><text x="358" y="26" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">LW</text><a href="fighters/souza-roberto-satoshi.html"><circle cx="392" cy="11" r="10" fill="#FFFFFF" stroke="#E4572E" stroke-width="4"/><circle cx="370" cy="31" r="3" fill="#E4572E"/><circle cx="381" cy="31" r="3" fill="#E4572E"/><circle cx="392" cy="31" r="3" fill="#E4572E"/><circle cx="403" cy="31" r="3" fill="#E4572E"/><circle cx="414" cy="31" r="3" fill="#E4572E"/><text x="392" y="-23" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">ROBERTO SATOSHI SOUZA</text><text x="392" y="-8" font-size="10.5" fill="#6E6E73" text-anchor="middle">2021–2025</text></a><a href="fighters/nozimov-ilkhom.html"><circle cx="914" cy="41" r="10" fill="#FFFFFF" stroke="#E4572E" stroke-width="4"/><text x="914" y="85" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">ILKHOM NOZIMOV</text><text x="914" y="101" font-size="10.5" fill="#6E6E73" text-anchor="middle">2025–2026</text></a><a href="fighters/gustavo-luiz.html"><circle cx="1436" cy="17" r="10" fill="#FFFFFF" stroke="#E4572E" stroke-width="4"/><circle cx="1436" cy="17" r="16" fill="none" stroke="#E4572E" stroke-width="3"/><text x="1436" y="-17" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">LUIZ GUSTAVO</text><text x="1436" y="-2" font-size="10.5" fill="#6E6E73" text-anchor="middle">2026–</text></a></g><text x="28" y="214" font-size="19" font-weight="700" fill="#1D1D1F">FEATHERWEIGHT</text><g transform="translate(0 182)"><polyline points="392,41 541,33 690,32 839,26 989,28 1138,31 1287,32 1436,11" fill="none" stroke="#F2A007" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="358" cy="26" r="17" fill="#F2A007"/><text x="358" y="26" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">FW</text><a href="fighters/saito-yutaka.html"><circle cx="392" cy="41" r="10" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><text x="392" y="7" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">YUTAKA SAITO</text><text x="392" y="22" font-size="10.5" fill="#6E6E73" text-anchor="middle">2020–2021</text></a><a href="fighters/ushiku-juntaro.html"><circle cx="541" cy="33" r="10" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><circle cx="541" cy="53" r="3" fill="#F2A007"/><text x="541" y="91" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">JUNTARO USHIKU</text><text x="541" y="107" font-size="10.5" fill="#6E6E73" text-anchor="middle">2021–2022</text></a><a href="fighters/koike-kleber.html"><circle cx="690" cy="32" r="10" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><text x="690" y="-2" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">KLEBER KOIKE</text><text x="690" y="13" font-size="10.5" fill="#6E6E73" text-anchor="middle">2022–2023</text></a><g transform="rotate(45 839 26)"><rect x="832" y="19" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="839" y="52" font-size="10.5" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/karamov-vugar.html"><circle cx="989" cy="28" r="10" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><text x="989" y="-6" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">VUGAR KARAMOV</text><text x="989" y="9" font-size="10.5" fill="#6E6E73" text-anchor="middle">2023–2023</text></a><a href="fighters/suzuki-chihiro.html"><circle cx="1138" cy="31" r="10" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><circle cx="1138" cy="51" r="3" fill="#F2A007"/><text x="1138" y="89" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">CHIHIRO SUZUKI</text><text x="1138" y="105" font-size="10.5" fill="#6E6E73" text-anchor="middle">2023–2024</text></a><a href="fighters/koike-kleber.html"><circle cx="1287" cy="32" r="10" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><text x="1287" y="-2" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">KLEBER KOIKE</text><text x="1287" y="13" font-size="10.5" fill="#6E6E73" text-anchor="middle">2024–2025</text></a><a href="fighters/shaidulloev-razhabali.html"><circle cx="1436" cy="11" r="10" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><circle cx="1436" cy="11" r="16" fill="none" stroke="#F2A007" stroke-width="3"/><circle cx="1425" cy="31" r="3" fill="#F2A007"/><circle cx="1436" cy="31" r="3" fill="#F2A007"/><circle cx="1447" cy="31" r="3" fill="#F2A007"/><text x="1436" y="69" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">RAZHABALI SHAIDULLOEV</text><text x="1436" y="85" font-size="10.5" fill="#6E6E73" text-anchor="middle">2025–</text></a></g><text x="28" y="266" font-size="19" font-weight="700" fill="#1D1D1F">BANTAMWEIGHT</text><g transform="translate(0 234)"><polyline points="392,18 479,26 566,24 653,26 740,11 827,18 914,26 1001,41 1088,11 1175,26 1262,24 1349,26 1436,20" fill="none" stroke="#1D6FB8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="358" cy="26" r="17" fill="#1D6FB8"/><text x="358" y="26" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">BW</text><a href="fighters/horiguchi-kyoji.html"><circle cx="392" cy="18" r="10" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><text x="392" y="-16" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">KYOJI HORIGUCHI</text><text x="392" y="-1" font-size="10.5" fill="#6E6E73" text-anchor="middle">2018–</text></a><g transform="rotate(45 479 26)"><rect x="472" y="19" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="479" y="52" font-size="10.5" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/kape-manel.html"><circle cx="566" cy="24" r="10" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><text x="566" y="-10" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">MANEL KAPE</text><text x="566" y="5" font-size="10.5" fill="#6E6E73" text-anchor="middle">2019–</text></a><g transform="rotate(45 653 26)"><rect x="646" y="19" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="653" y="52" font-size="10.5" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/asakura-kai.html"><circle cx="740" cy="11" r="10" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><text x="740" y="-23" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">KAI ASAKURA</text><text x="740" y="-8" font-size="10.5" fill="#6E6E73" text-anchor="middle">2020–2020</text></a><a href="fighters/horiguchi-kyoji.html"><circle cx="827" cy="18" r="10" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><text x="827" y="62" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">KYOJI HORIGUCHI</text><text x="827" y="78" font-size="10.5" fill="#6E6E73" text-anchor="middle">2020–</text></a><g transform="rotate(45 914 26)"><rect x="907" y="19" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="914" y="52" font-size="10.5" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/archuleta-juan.html"><circle cx="1001" cy="41" r="10" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><text x="1001" y="85" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">JUAN ARCHULETA</text><text x="1001" y="101" font-size="10.5" fill="#6E6E73" text-anchor="middle">2023–2023</text></a><a href="fighters/asakura-kai.html"><circle cx="1088" cy="11" r="10" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><text x="1088" y="-23" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">KAI ASAKURA</text><text x="1088" y="-8" font-size="10.5" fill="#6E6E73" text-anchor="middle">2023–</text></a><g transform="rotate(45 1175 26)"><rect x="1168" y="19" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="1175" y="52" font-size="10.5" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/inoue-naoki.html"><circle cx="1262" cy="24" r="10" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><circle cx="1256" cy="44" r="3" fill="#1D6FB8"/><circle cx="1268" cy="44" r="3" fill="#1D6FB8"/><text x="1262" y="-10" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">NAOKI INOUE</text><text x="1262" y="5" font-size="10.5" fill="#6E6E73" text-anchor="middle">2024–</text></a><g transform="rotate(45 1349 26)"><rect x="1342" y="19" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="1349" y="52" font-size="10.5" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/sabatello-danny.html"><circle cx="1436" cy="20" r="10" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><circle cx="1436" cy="20" r="16" fill="none" stroke="#1D6FB8" stroke-width="3"/><circle cx="1436" cy="40" r="3" fill="#1D6FB8"/><text x="1436" y="-14" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">DANNY SABATELLO</text><text x="1436" y="1" font-size="10.5" fill="#6E6E73" text-anchor="middle">2026–</text></a></g><text x="28" y="318" font-size="19" font-weight="700" fill="#1D1D1F">FLYWEIGHT</text><g transform="translate(0 286)"><polyline points="392,11 653,26 914,29 1175,41 1436,17" fill="none" stroke="#2E8B57" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="358" cy="26" r="17" fill="#2E8B57"/><text x="358" y="26" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">FL</text><a href="fighters/horiguchi-kyoji.html"><circle cx="392" cy="11" r="10" fill="#FFFFFF" stroke="#2E8B57" stroke-width="4"/><circle cx="392" cy="31" r="3" fill="#2E8B57"/><text x="392" y="-23" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">KYOJI HORIGUCHI</text><text x="392" y="-8" font-size="10.5" fill="#6E6E73" text-anchor="middle">2023–</text></a><g transform="rotate(45 653 26)"><rect x="646" y="19" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="653" y="52" font-size="10.5" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/ougikubo-hiromasa.html"><circle cx="914" cy="29" r="10" fill="#FFFFFF" stroke="#2E8B57" stroke-width="4"/><text x="914" y="-5" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">HIROMASA OUGIKUBO</text><text x="914" y="10" font-size="10.5" fill="#6E6E73" text-anchor="middle">2025–2026</text></a><a href="fighters/shinryu-makoto.html"><circle cx="1175" cy="41" r="10" fill="#FFFFFF" stroke="#2E8B57" stroke-width="4"/><text x="1175" y="85" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">MAKOTO SHINRYU</text><text x="1175" y="101" font-size="10.5" fill="#6E6E73" text-anchor="middle">2026–2026</text></a><a href="fighters/laramie-tony.html"><circle cx="1436" cy="17" r="10" fill="#FFFFFF" stroke="#2E8B57" stroke-width="4"/><circle cx="1436" cy="17" r="16" fill="none" stroke="#2E8B57" stroke-width="3"/><text x="1436" y="-17" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">TONY LARAMIE</text><text x="1436" y="-2" font-size="10.5" fill="#6E6E73" text-anchor="middle">2026–</text></a></g><text x="28" y="370" font-size="17" font-weight="700" fill="#1D1D1F">WOMEN&#x27;S SUPER ATOMWEIGHT</text><g transform="translate(0 338)"><polyline points="392,41 601,28 810,26 1018,41 1227,11 1436,26" fill="none" stroke="#A23B8E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="358" cy="26" r="17" fill="#A23B8E"/><text x="358" y="26" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">SA</text><a href="fighters/hamasaki-ayaka.html"><circle cx="392" cy="41" r="10" fill="#FFFFFF" stroke="#A23B8E" stroke-width="4"/><circle cx="392" cy="61" r="3" fill="#A23B8E"/><text x="392" y="7" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">AYAKA HAMASAKI</text><text x="392" y="22" font-size="10.5" fill="#6E6E73" text-anchor="middle">2018–2019</text></a><a href="fighters/ham-seo-hee.html"><circle cx="601" cy="28" r="10" fill="#FFFFFF" stroke="#A23B8E" stroke-width="4"/><text x="601" y="72" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">SEO HEE HAM</text><text x="601" y="88" font-size="10.5" fill="#6E6E73" text-anchor="middle">2019–</text></a><g transform="rotate(45 810 26)"><rect x="803" y="19" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="810" y="52" font-size="10.5" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/hamasaki-ayaka.html"><circle cx="1018" cy="41" r="10" fill="#FFFFFF" stroke="#A23B8E" stroke-width="4"/><circle cx="1018" cy="61" r="3" fill="#A23B8E"/><text x="1018" y="99" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">AYAKA HAMASAKI</text><text x="1018" y="115" font-size="10.5" fill="#6E6E73" text-anchor="middle">2020–2022</text></a><a href="fighters/izawa-seika.html"><circle cx="1227" cy="11" r="10" fill="#FFFFFF" stroke="#A23B8E" stroke-width="4"/><circle cx="1216" cy="31" r="3" fill="#A23B8E"/><circle cx="1227" cy="31" r="3" fill="#A23B8E"/><circle cx="1238" cy="31" r="3" fill="#A23B8E"/><text x="1227" y="-23" font-size="14" font-weight="700" fill="#1D1D1F" text-anchor="middle">SEIKA IZAWA</text><text x="1227" y="-8" font-size="10.5" fill="#6E6E73" text-anchor="middle">2022–</text></a><g transform="rotate(45 1436 26)"><rect x="1429" y="19" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="1436" y="52" font-size="10.5" fill="#86868B" text-anchor="middle">VACANT</text></g><rect x="0" y="420" width="1600" height="60" fill="#FFFFFF"/><line x1="0" y1="420" x2="1600" y2="420" stroke="#1D1D1F" stroke-width="3"/><text x="28" y="451" font-size="21" font-weight="700" fill="#1D1D1F" dominant-baseline="central">CHAMPIONS</text><text x="155" y="451" font-size="21" fill="#6E6E73" dominant-baseline="central">  —  </text><text x="193" y="451" font-size="21" fill="#6E6E73" dominant-baseline="central">TITLE LINEAGE ACROSS ALL DIVISIONS</text><text x="1572" y="451" font-size="15" fill="#6E6E73" text-anchor="end" dominant-baseline="central">NO CONTEST DATA DESIGN</text></svg></div>
+<h2>Reigning Champions<span class="h2-jp">現王者一覧</span></h2>
+<table class="index3"><thead><tr><th>階級</th><th>王者</th><th>防衛</th><th>獲得大会</th></tr></thead><tbody>
+<tr><td>LIGHT HEAVYWEIGHT<br><span class="sub">ライトヘビー級</span></td><td class="name"><a href="fighters/prochazka-jiri.html">JIRI PROCHAZKA</a></td><td>DEF 1</td><td><a href="rizin-15.html">RIZIN.15</a> — 2019.04.21</td></tr>
+<tr><td>LIGHTWEIGHT<br><span class="sub">ライト級</span></td><td class="name"><a href="fighters/gustavo-luiz.html">LUIZ GUSTAVO</a></td><td>DEF 0</td><td><a href="rizin-53.html">RIZIN.53</a> — 2026.05.10</td></tr>
+<tr><td>FEATHERWEIGHT<br><span class="sub">フェザー級</span></td><td class="name"><a href="fighters/shaidulloev-razhabali.html">RAZHABALI SHAIDULLOEV</a></td><td>DEF 3</td><td><a href="rizin-otokomatsuri.html">RIZIN男祭り</a> — 2025.05.04</td></tr>
+<tr><td>BANTAMWEIGHT<br><span class="sub">バンタム級</span></td><td class="name"><a href="fighters/sabatello-danny.html">DANNY SABATELLO</a></td><td>DEF 1</td><td><a href="rizin-landmark-13.html">RIZIN LANDMARK 13</a> — 2026.04.12</td></tr>
+<tr><td>FLYWEIGHT<br><span class="sub">フライ級</span></td><td class="name"><a href="fighters/laramie-tony.html">TONY LARAMIE</a></td><td>DEF 0</td><td><a href="rizin-55.html">RIZIN.55</a> — 2026.11.08</td></tr>
+<tr><td>WOMEN&#x27;S SUPER ATOMWEIGHT<br><span class="sub">女子スーパーアトム級</span></td><td class="name">— VACANT —</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<h2 id="ライトヘビー級">LIGHT HEAVYWEIGHT<span class="h2-jp">ライトヘビー級</span></h2>
+<div class="champ-strip" role="img" aria-label="LIGHT HEAVYWEIGHT title lineage"><svg viewBox="0 0 1160 118" width="100%" xmlns="http://www.w3.org/2000/svg"><polyline points="56,59" fill="none" stroke="#8C2B39" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="59" r="19" fill="#8C2B39"/><text x="22" y="59" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">LH</text><a href="fighters/prochazka-jiri.html"><circle cx="56" cy="59" r="11" fill="#FFFFFF" stroke="#8C2B39" stroke-width="4"/><circle cx="56" cy="59" r="17" fill="none" stroke="#8C2B39" stroke-width="3"/><circle cx="56" cy="80" r="3.6" fill="#8C2B39"/><text x="56" y="24" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">JIRI PROCHAZKA</text><text x="56" y="39" font-size="12" fill="#6E6E73" text-anchor="middle">2019–</text></a></svg></div>
+<table class="index3 champ-table"><thead><tr><th>代</th><th>王者</th><th>獲得大会</th><th>防衛</th><th>陥落大会</th><th>在位日数</th></tr></thead><tbody>
+<tr><td>1</td><td class="name"><a href="fighters/prochazka-jiri.html">JIRI PROCHAZKA</a><br><span class="sub">イリー・プロハースカ</span></td><td><a href="rizin-15.html">RIZIN.15</a> — 2019.04.21</td><td>1</td><td><span class="reigning">— REIGNING —</span></td><td>2786</td></tr>
+</tbody></table>
+<h2 id="ライト級">LIGHTWEIGHT<span class="h2-jp">ライト級</span></h2>
+<div class="champ-strip" role="img" aria-label="LIGHTWEIGHT title lineage"><svg viewBox="0 0 1160 118" width="100%" xmlns="http://www.w3.org/2000/svg"><polyline points="56,35 590,83 1124,45" fill="none" stroke="#E4572E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="59" r="19" fill="#E4572E"/><text x="22" y="59" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">LW</text><a href="fighters/souza-roberto-satoshi.html"><circle cx="56" cy="35" r="11" fill="#FFFFFF" stroke="#E4572E" stroke-width="4"/><circle cx="34" cy="56" r="3.6" fill="#E4572E"/><circle cx="45" cy="56" r="3.6" fill="#E4572E"/><circle cx="56" cy="56" r="3.6" fill="#E4572E"/><circle cx="67" cy="56" r="3.6" fill="#E4572E"/><circle cx="78" cy="56" r="3.6" fill="#E4572E"/><text x="56" y="0" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">ROBERTO SATOSHI SOUZA</text><text x="56" y="15" font-size="12" fill="#6E6E73" text-anchor="middle">2021–2025</text></a><a href="fighters/nozimov-ilkhom.html"><circle cx="590" cy="83" r="11" fill="#FFFFFF" stroke="#E4572E" stroke-width="4"/><text x="590" y="128" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">ILKHOM NOZIMOV</text><text x="590" y="144" font-size="12" fill="#6E6E73" text-anchor="middle">2025–2026</text></a><a href="fighters/gustavo-luiz.html"><circle cx="1124" cy="45" r="11" fill="#FFFFFF" stroke="#E4572E" stroke-width="4"/><circle cx="1124" cy="45" r="17" fill="none" stroke="#E4572E" stroke-width="3"/><text x="1124" y="10" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">LUIZ GUSTAVO</text><text x="1124" y="25" font-size="12" fill="#6E6E73" text-anchor="middle">2026–</text></a></svg></div>
+<table class="index3 champ-table"><thead><tr><th>代</th><th>王者</th><th>獲得大会</th><th>防衛</th><th>陥落大会</th><th>在位日数</th></tr></thead><tbody>
+<tr><td>1</td><td class="name"><a href="fighters/souza-roberto-satoshi.html">ROBERTO SATOSHI SOUZA</a><br><span class="sub">ホベルト・サトシ・ソウザ</span></td><td><a href="rizin-28.html">RIZIN.28</a> — 2021.06.13</td><td>5</td><td><a href="rizin-shiwasu-no-chokyosha-matsuri.html">RIZIN 師走の超強者祭り</a> — 2025.12.31</td><td>1662</td></tr>
+<tr><td>2</td><td class="name"><a href="fighters/nozimov-ilkhom.html">ILKHOM NOZIMOV</a><br><span class="sub">イルホム・ノジモフ</span></td><td><a href="rizin-shiwasu-no-chokyosha-matsuri.html">RIZIN 師走の超強者祭り</a> — 2025.12.31</td><td>0</td><td><a href="rizin-53.html">RIZIN.53</a> — 2026.05.10</td><td>130</td></tr>
+<tr><td>3</td><td class="name"><a href="fighters/gustavo-luiz.html">LUIZ GUSTAVO</a><br><span class="sub">ルイス・グスタボ</span></td><td><a href="rizin-53.html">RIZIN.53</a> — 2026.05.10</td><td>0</td><td><span class="reigning">— REIGNING —</span></td><td>210</td></tr>
+</tbody></table>
+<h2 id="フェザー級">FEATHERWEIGHT<span class="h2-jp">フェザー級</span></h2>
+<div class="champ-strip" role="img" aria-label="FEATHERWEIGHT title lineage"><svg viewBox="0 0 1160 118" width="100%" xmlns="http://www.w3.org/2000/svg"><polyline points="56,83 209,70 361,69 514,59 666,62 819,67 971,69 1124,35" fill="none" stroke="#F2A007" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="59" r="19" fill="#F2A007"/><text x="22" y="59" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">FW</text><a href="fighters/saito-yutaka.html"><circle cx="56" cy="83" r="11" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><text x="56" y="48" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">YUTAKA SAITO</text><text x="56" y="63" font-size="12" fill="#6E6E73" text-anchor="middle">2020–2021</text></a><a href="fighters/ushiku-juntaro.html"><circle cx="209" cy="70" r="11" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><circle cx="209" cy="91" r="3.6" fill="#F2A007"/><text x="209" y="129" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">JUNTARO USHIKU</text><text x="209" y="145" font-size="12" fill="#6E6E73" text-anchor="middle">2021–2022</text></a><a href="fighters/koike-kleber.html"><circle cx="361" cy="69" r="11" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><text x="361" y="34" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">KLEBER KOIKE</text><text x="361" y="49" font-size="12" fill="#6E6E73" text-anchor="middle">2022–2023</text></a><g transform="rotate(45 514 59)"><rect x="507" y="52" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="514" y="85" font-size="12" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/karamov-vugar.html"><circle cx="666" cy="62" r="11" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><text x="666" y="27" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">VUGAR KARAMOV</text><text x="666" y="42" font-size="12" fill="#6E6E73" text-anchor="middle">2023–2023</text></a><a href="fighters/suzuki-chihiro.html"><circle cx="819" cy="67" r="11" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><circle cx="819" cy="88" r="3.6" fill="#F2A007"/><text x="819" y="126" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">CHIHIRO SUZUKI</text><text x="819" y="142" font-size="12" fill="#6E6E73" text-anchor="middle">2023–2024</text></a><a href="fighters/koike-kleber.html"><circle cx="971" cy="69" r="11" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><text x="971" y="34" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">KLEBER KOIKE</text><text x="971" y="49" font-size="12" fill="#6E6E73" text-anchor="middle">2024–2025</text></a><a href="fighters/shaidulloev-razhabali.html"><circle cx="1124" cy="35" r="11" fill="#FFFFFF" stroke="#F2A007" stroke-width="4"/><circle cx="1124" cy="35" r="17" fill="none" stroke="#F2A007" stroke-width="3"/><circle cx="1113" cy="56" r="3.6" fill="#F2A007"/><circle cx="1124" cy="56" r="3.6" fill="#F2A007"/><circle cx="1135" cy="56" r="3.6" fill="#F2A007"/><text x="1124" y="94" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">RAZHABALI SHAIDULLOEV</text><text x="1124" y="110" font-size="12" fill="#6E6E73" text-anchor="middle">2025–</text></a></svg></div>
+<table class="index3 champ-table"><thead><tr><th>代</th><th>王者</th><th>獲得大会</th><th>防衛</th><th>陥落大会</th><th>在位日数</th></tr></thead><tbody>
+<tr><td>1</td><td class="name"><a href="fighters/saito-yutaka.html">YUTAKA SAITO</a><br><span class="sub">斎藤裕</span></td><td><a href="rizin-25.html">RIZIN.25</a> — 2020.11.21</td><td>0</td><td><a href="rizin-31.html">RIZIN.31</a> — 2021.10.24</td><td>337</td></tr>
+<tr><td>2</td><td class="name"><a href="fighters/ushiku-juntaro.html">JUNTARO USHIKU</a><br><span class="sub">牛久絢太郎</span></td><td><a href="rizin-31.html">RIZIN.31</a> — 2021.10.24</td><td>1</td><td><a href="rizin-39.html">RIZIN.39</a> — 2022.10.23</td><td>364</td></tr>
+<tr><td>3</td><td class="name"><a href="fighters/koike-kleber.html">KLEBER KOIKE</a><br><span class="sub">クレベル・コイケ</span></td><td><a href="rizin-39.html">RIZIN.39</a> — 2022.10.23</td><td>0</td><td><a href="rizin-43.html">RIZIN.43</a> — 2023.06.24（王座空位）</td><td>244</td></tr>
+<tr><td>4</td><td class="name"><a href="fighters/karamov-vugar.html">VUGAR KARAMOV</a><br><span class="sub">ヴガール・ケラモフ</span></td><td><a href="super-rizin-2.html">超RIZIN.2</a> — 2023.07.30</td><td>0</td><td><a href="rizin-landmark-7.html">RIZIN LANDMARK 7</a> — 2023.11.04</td><td>97</td></tr>
+<tr><td>5</td><td class="name"><a href="fighters/suzuki-chihiro.html">CHIHIRO SUZUKI</a><br><span class="sub">鈴木千裕</span></td><td><a href="rizin-landmark-7.html">RIZIN LANDMARK 7</a> — 2023.11.04</td><td>1</td><td><a href="rizin-49.html">RIZIN DECADE RIZIN.49</a> — 2024.12.31</td><td>423</td></tr>
+<tr><td>6</td><td class="name"><a href="fighters/koike-kleber.html">KLEBER KOIKE</a><br><span class="sub">クレベル・コイケ</span></td><td><a href="rizin-49.html">RIZIN DECADE RIZIN.49</a> — 2024.12.31</td><td>0</td><td><a href="rizin-otokomatsuri.html">RIZIN男祭り</a> — 2025.05.04</td><td>124</td></tr>
+<tr><td>7</td><td class="name"><a href="fighters/shaidulloev-razhabali.html">RAZHABALI SHAIDULLOEV</a><br><span class="sub">ラジャブアリ・シェイドゥラエフ</span></td><td><a href="rizin-otokomatsuri.html">RIZIN男祭り</a> — 2025.05.04</td><td>3</td><td><span class="reigning">— REIGNING —</span></td><td>581</td></tr>
+</tbody></table>
+<p class="note">※ クレベル・コイケは2023年6月24日の鈴木千裕戦で体重超過によりノーコンテストとなり、王座は空位となった（次代は王座決定戦で決定）。</p>
+<h2 id="バンタム級">BANTAMWEIGHT<span class="h2-jp">バンタム級</span></h2>
+<div class="champ-strip" role="img" aria-label="BANTAMWEIGHT title lineage"><svg viewBox="0 0 1160 118" width="100%" xmlns="http://www.w3.org/2000/svg"><polyline points="56,47 145,59 234,55 323,59 412,35 501,47 590,59 679,83 768,35 857,59 946,55 1035,59 1124,49" fill="none" stroke="#1D6FB8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="59" r="19" fill="#1D6FB8"/><text x="22" y="59" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">BW</text><a href="fighters/horiguchi-kyoji.html"><circle cx="56" cy="47" r="11" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><text x="56" y="12" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">KYOJI HORIGUCHI</text><text x="56" y="27" font-size="12" fill="#6E6E73" text-anchor="middle">2018–</text></a><g transform="rotate(45 145 59)"><rect x="138" y="52" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="145" y="85" font-size="12" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/kape-manel.html"><circle cx="234" cy="55" r="11" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><text x="234" y="20" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">MANEL KAPE</text><text x="234" y="35" font-size="12" fill="#6E6E73" text-anchor="middle">2019–</text></a><g transform="rotate(45 323 59)"><rect x="316" y="52" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="323" y="85" font-size="12" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/asakura-kai.html"><circle cx="412" cy="35" r="11" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><text x="412" y="0" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">KAI ASAKURA</text><text x="412" y="15" font-size="12" fill="#6E6E73" text-anchor="middle">2020–2020</text></a><a href="fighters/horiguchi-kyoji.html"><circle cx="501" cy="47" r="11" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><text x="501" y="92" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">KYOJI HORIGUCHI</text><text x="501" y="108" font-size="12" fill="#6E6E73" text-anchor="middle">2020–</text></a><g transform="rotate(45 590 59)"><rect x="583" y="52" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="590" y="85" font-size="12" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/archuleta-juan.html"><circle cx="679" cy="83" r="11" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><text x="679" y="128" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">JUAN ARCHULETA</text><text x="679" y="144" font-size="12" fill="#6E6E73" text-anchor="middle">2023–2023</text></a><a href="fighters/asakura-kai.html"><circle cx="768" cy="35" r="11" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><text x="768" y="0" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">KAI ASAKURA</text><text x="768" y="15" font-size="12" fill="#6E6E73" text-anchor="middle">2023–</text></a><g transform="rotate(45 857 59)"><rect x="850" y="52" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="857" y="85" font-size="12" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/inoue-naoki.html"><circle cx="946" cy="55" r="11" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><circle cx="940" cy="76" r="3.6" fill="#1D6FB8"/><circle cx="952" cy="76" r="3.6" fill="#1D6FB8"/><text x="946" y="20" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">NAOKI INOUE</text><text x="946" y="35" font-size="12" fill="#6E6E73" text-anchor="middle">2024–</text></a><g transform="rotate(45 1035 59)"><rect x="1028" y="52" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="1035" y="85" font-size="12" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/sabatello-danny.html"><circle cx="1124" cy="49" r="11" fill="#FFFFFF" stroke="#1D6FB8" stroke-width="4"/><circle cx="1124" cy="49" r="17" fill="none" stroke="#1D6FB8" stroke-width="3"/><circle cx="1124" cy="70" r="3.6" fill="#1D6FB8"/><text x="1124" y="14" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">DANNY SABATELLO</text><text x="1124" y="29" font-size="12" fill="#6E6E73" text-anchor="middle">2026–</text></a></svg></div>
+<table class="index3 champ-table"><thead><tr><th>代</th><th>王者</th><th>獲得大会</th><th>防衛</th><th>陥落大会</th><th>在位日数</th></tr></thead><tbody>
+<tr><td>1</td><td class="name"><a href="fighters/horiguchi-kyoji.html">KYOJI HORIGUCHI</a><br><span class="sub">堀口恭司</span></td><td><a href="rizin-14.html">RIZIN.14</a> — 2018.12.31</td><td>0</td><td><span class="sub">— VACANT —</span></td><td>—</td></tr>
+<tr><td>2</td><td class="name"><a href="fighters/kape-manel.html">MANEL KAPE</a><br><span class="sub">マネル・ケイプ</span></td><td><a href="rizin-20.html">RIZIN.20</a> — 2019.12.31</td><td>0</td><td><span class="sub">— VACANT —</span></td><td>—</td></tr>
+<tr><td>3</td><td class="name"><a href="fighters/asakura-kai.html">KAI ASAKURA</a><br><span class="sub">朝倉海</span></td><td><a href="rizin-23-calling-over.html">RIZIN.23 - CALLING OVER -</a> — 2020.08.10</td><td>0</td><td><a href="rizin-26.html">RIZIN.26</a> — 2020.12.31</td><td>143</td></tr>
+<tr><td>4</td><td class="name"><a href="fighters/horiguchi-kyoji.html">KYOJI HORIGUCHI</a><br><span class="sub">堀口恭司</span></td><td><a href="rizin-26.html">RIZIN.26</a> — 2020.12.31</td><td>0</td><td><span class="sub">— VACANT —</span></td><td>—</td></tr>
+<tr><td>5</td><td class="name"><a href="fighters/archuleta-juan.html">JUAN ARCHULETA</a><br><span class="sub">フアン・アーチュレッタ</span></td><td><a href="super-rizin-2.html">超RIZIN.2</a> — 2023.07.30</td><td>0</td><td><a href="rizin-45.html">RIZIN.45</a> — 2023.12.31</td><td>154</td></tr>
+<tr><td>6</td><td class="name"><a href="fighters/asakura-kai.html">KAI ASAKURA</a><br><span class="sub">朝倉海</span></td><td><a href="rizin-45.html">RIZIN.45</a> — 2023.12.31</td><td>0</td><td><span class="sub">— VACANT —</span></td><td>—</td></tr>
+<tr><td>7</td><td class="name"><a href="fighters/inoue-naoki.html">NAOKI INOUE</a><br><span class="sub">井上直樹</span></td><td><a href="rizin-48.html">RIZIN.48</a> — 2024.09.29</td><td>2</td><td><span class="sub">— VACANT —</span></td><td>—</td></tr>
+<tr><td>8</td><td class="name"><a href="fighters/sabatello-danny.html">DANNY SABATELLO</a><br><span class="sub">ダニー・サバテロ</span></td><td><a href="rizin-landmark-13.html">RIZIN LANDMARK 13</a> — 2026.04.12</td><td>1</td><td><span class="reigning">— REIGNING —</span></td><td>238</td></tr>
+</tbody></table>
+<p class="note">※ 「— VACANT —」は返上・離脱など試合以外で王座が空位となったことを示す（在位日数は不明のため「—」）。</p>
+<h2 id="フライ級">FLYWEIGHT<span class="h2-jp">フライ級</span></h2>
+<div class="champ-strip" role="img" aria-label="FLYWEIGHT title lineage"><svg viewBox="0 0 1160 118" width="100%" xmlns="http://www.w3.org/2000/svg"><polyline points="56,35 323,59 590,63 857,83 1124,45" fill="none" stroke="#2E8B57" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="59" r="19" fill="#2E8B57"/><text x="22" y="59" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">FL</text><a href="fighters/horiguchi-kyoji.html"><circle cx="56" cy="35" r="11" fill="#FFFFFF" stroke="#2E8B57" stroke-width="4"/><circle cx="56" cy="56" r="3.6" fill="#2E8B57"/><text x="56" y="0" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">KYOJI HORIGUCHI</text><text x="56" y="15" font-size="12" fill="#6E6E73" text-anchor="middle">2023–</text></a><g transform="rotate(45 323 59)"><rect x="316" y="52" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="323" y="85" font-size="12" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/ougikubo-hiromasa.html"><circle cx="590" cy="63" r="11" fill="#FFFFFF" stroke="#2E8B57" stroke-width="4"/><text x="590" y="28" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">HIROMASA OUGIKUBO</text><text x="590" y="43" font-size="12" fill="#6E6E73" text-anchor="middle">2025–2026</text></a><a href="fighters/shinryu-makoto.html"><circle cx="857" cy="83" r="11" fill="#FFFFFF" stroke="#2E8B57" stroke-width="4"/><text x="857" y="128" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">MAKOTO SHINRYU</text><text x="857" y="144" font-size="12" fill="#6E6E73" text-anchor="middle">2026–2026</text></a><a href="fighters/laramie-tony.html"><circle cx="1124" cy="45" r="11" fill="#FFFFFF" stroke="#2E8B57" stroke-width="4"/><circle cx="1124" cy="45" r="17" fill="none" stroke="#2E8B57" stroke-width="3"/><text x="1124" y="10" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">TONY LARAMIE</text><text x="1124" y="25" font-size="12" fill="#6E6E73" text-anchor="middle">2026–</text></a></svg></div>
+<table class="index3 champ-table"><thead><tr><th>代</th><th>王者</th><th>獲得大会</th><th>防衛</th><th>陥落大会</th><th>在位日数</th></tr></thead><tbody>
+<tr><td>1</td><td class="name"><a href="fighters/horiguchi-kyoji.html">KYOJI HORIGUCHI</a><br><span class="sub">堀口恭司</span></td><td><a href="rizin-45.html">RIZIN.45</a> — 2023.12.31</td><td>1</td><td><span class="sub">— VACANT —</span></td><td>—</td></tr>
+<tr><td>2</td><td class="name"><a href="fighters/ougikubo-hiromasa.html">HIROMASA OUGIKUBO</a><br><span class="sub">扇久保博正</span></td><td><a href="rizin-shiwasu-no-chokyosha-matsuri.html">RIZIN 師走の超強者祭り</a> — 2025.12.31</td><td>0</td><td><a href="rizin-landmark-14.html">RIZIN LANDMARK 14</a> — 2026.06.06</td><td>157</td></tr>
+<tr><td>3</td><td class="name"><a href="fighters/shinryu-makoto.html">MAKOTO SHINRYU</a><br><span class="sub">神龍誠</span></td><td><a href="rizin-landmark-14.html">RIZIN LANDMARK 14</a> — 2026.06.06</td><td>0</td><td><a href="rizin-55.html">RIZIN.55</a> — 2026.11.08</td><td>155</td></tr>
+<tr><td>4</td><td class="name"><a href="fighters/laramie-tony.html">TONY LARAMIE</a><br><span class="sub">トニー・ララミー</span></td><td><a href="rizin-55.html">RIZIN.55</a> — 2026.11.08</td><td>0</td><td><span class="reigning">— REIGNING —</span></td><td>28</td></tr>
+</tbody></table>
+<p class="note">※ 「— VACANT —」は返上・離脱など試合以外で王座が空位となったことを示す（在位日数は不明のため「—」）。</p>
+<h2 id="スーパーアトム級">WOMEN&#x27;S SUPER ATOMWEIGHT<span class="h2-jp">女子スーパーアトム級</span></h2>
+<div class="champ-strip" role="img" aria-label="WOMEN&#x27;S SUPER ATOMWEIGHT title lineage"><svg viewBox="0 0 1160 118" width="100%" xmlns="http://www.w3.org/2000/svg"><polyline points="56,83 270,62 483,59 697,83 910,35 1124,59" fill="none" stroke="#A23B8E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="59" r="19" fill="#A23B8E"/><text x="22" y="59" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">SA</text><a href="fighters/hamasaki-ayaka.html"><circle cx="56" cy="83" r="11" fill="#FFFFFF" stroke="#A23B8E" stroke-width="4"/><circle cx="56" cy="104" r="3.6" fill="#A23B8E"/><text x="56" y="48" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">AYAKA HAMASAKI</text><text x="56" y="63" font-size="12" fill="#6E6E73" text-anchor="middle">2018–2019</text></a><a href="fighters/ham-seo-hee.html"><circle cx="270" cy="62" r="11" fill="#FFFFFF" stroke="#A23B8E" stroke-width="4"/><text x="270" y="107" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">SEO HEE HAM</text><text x="270" y="123" font-size="12" fill="#6E6E73" text-anchor="middle">2019–</text></a><g transform="rotate(45 483 59)"><rect x="476" y="52" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="483" y="85" font-size="12" fill="#86868B" text-anchor="middle">VACANT</text><a href="fighters/hamasaki-ayaka.html"><circle cx="697" cy="83" r="11" fill="#FFFFFF" stroke="#A23B8E" stroke-width="4"/><circle cx="697" cy="104" r="3.6" fill="#A23B8E"/><text x="697" y="142" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">AYAKA HAMASAKI</text><text x="697" y="158" font-size="12" fill="#6E6E73" text-anchor="middle">2020–2022</text></a><a href="fighters/izawa-seika.html"><circle cx="910" cy="35" r="11" fill="#FFFFFF" stroke="#A23B8E" stroke-width="4"/><circle cx="899" cy="56" r="3.6" fill="#A23B8E"/><circle cx="910" cy="56" r="3.6" fill="#A23B8E"/><circle cx="921" cy="56" r="3.6" fill="#A23B8E"/><text x="910" y="0" font-size="16" font-weight="700" fill="#1D1D1F" text-anchor="middle">SEIKA IZAWA</text><text x="910" y="15" font-size="12" fill="#6E6E73" text-anchor="middle">2022–</text></a><g transform="rotate(45 1124 59)"><rect x="1117" y="52" width="14" height="14" fill="#FFFFFF" stroke="#86868B" stroke-width="2.5"/></g><text x="1124" y="85" font-size="12" fill="#86868B" text-anchor="middle">VACANT</text></svg></div>
+<table class="index3 champ-table"><thead><tr><th>代</th><th>王者</th><th>獲得大会</th><th>防衛</th><th>陥落大会</th><th>在位日数</th></tr></thead><tbody>
+<tr><td>1</td><td class="name"><a href="fighters/hamasaki-ayaka.html">AYAKA HAMASAKI</a><br><span class="sub">浜崎朱加</span></td><td><a href="rizin-14.html">RIZIN.14</a> — 2018.12.31</td><td>1</td><td><a href="rizin-20.html">RIZIN.20</a> — 2019.12.31</td><td>365</td></tr>
+<tr><td>2</td><td class="name"><a href="fighters/ham-seo-hee.html">SEO HEE HAM</a><br><span class="sub">ハム・ソヒ</span></td><td><a href="rizin-20.html">RIZIN.20</a> — 2019.12.31</td><td>0</td><td><span class="sub">— VACANT —</span></td><td>—</td></tr>
+<tr><td>3</td><td class="name"><a href="fighters/hamasaki-ayaka.html">AYAKA HAMASAKI</a><br><span class="sub">浜崎朱加</span></td><td><a href="rizin-26.html">RIZIN.26</a> — 2020.12.31</td><td>1</td><td><a href="rizin-35.html">RIZIN.35</a> — 2022.04.17</td><td>472</td></tr>
+<tr><td>4</td><td class="name"><a href="fighters/izawa-seika.html">SEIKA IZAWA</a><br><span class="sub">伊澤星花</span></td><td><a href="rizin-35.html">RIZIN.35</a> — 2022.04.17</td><td>3</td><td><span class="sub">— VACANT —</span></td><td>—</td></tr>
+</tbody></table>
+<p class="note">※ 伊澤星花は王座を返上。第5代王座は<a href="next-event.html">超RIZIN.6</a>（2026年12月31日）の王座決定戦で決まる。</p>
+<h2>Title Records<span class="h2-jp">王座記録</span></h2>
+<div class="title-records"><div class="title-record"><p class="tr-label">MOST DEFENSES</p><p class="tr-name"><a href="fighters/souza-roberto-satoshi.html">ROBERTO SATOSHI SOUZA</a></p><p class="tr-sub">5 — LIGHTWEIGHT</p></div><div class="title-record"><p class="tr-label">MOST REIGNS</p><p class="tr-name"><a href="fighters/horiguchi-kyoji.html">KYOJI HORIGUCHI</a></p><p class="tr-sub">3× CHAMPION</p></div><div class="title-record"><p class="tr-label">LONGEST REIGN</p><p class="tr-name"><a href="fighters/souza-roberto-satoshi.html">ROBERTO SATOSHI SOUZA</a></p><p class="tr-sub">1,662 DAYS — LIGHTWEIGHT</p></div></div>
+<p class="note">駅の高さは各階級の修正Eloレーティング（全期間）にもとづく。在位日数は獲得大会から陥落大会までの日数（現王者は本日時点）。</p>
+</main>
+<footer class="site">
+      <div class="wrap">
+        <p><strong>no contest data design — RIZINデータベース（非公式）</strong></p>
+        <p>© 2026 no contest data design. All Rights Reserved.</p>
+        <p>本サイトは非公式ファンデータベースです。RIZIN FF等の公式団体とは関係ありません。選手写真・公式ロゴ・公式映像は使用していません。</p>
+        <p>データ出典：Wikipedia等の公開情報を基に作成したユーザーのデータベース。入場者数は主催者発表の数値です。</p>
+        <p>未発表情報は掲載していません。掲載内容は公開済みの大会情報・試合結果のみです。</p>
+      <p>各パネルを選ぶと、その大会の詳細（勝敗表）へ移動します。開催地・都道府県の表記は公開用に整えています。</p></div>
+    </footer>
+</body>
+</html>

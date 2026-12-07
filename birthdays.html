@@ -291,32 +291,34 @@ a.typo-cap{text-decoration:none;color:inherit;}
 .tp-bout a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
 
 
-.daynav{display:flex;gap:18px;align-items:center;margin:0 0 16px;font-size:15px;}
-.daynav a{color:#0066CC;text-decoration:none;font-weight:600;}
+.daynav{display:flex;gap:26px;align-items:center;justify-content:center;margin:0 0 16px;font-size:15px;}
+.daynav a{color:#0066CC;text-decoration:none;font-weight:600;white-space:nowrap;}
 .daynav a:hover{text-decoration:underline;}
-.daynav .sp{flex:1;}
 .today-box{margin:0 0 28px;}
 .today-box h2{font-size:22px;margin:0 0 14px;font-weight:600;}
 .next-note{color:#6E6E73;margin:0 0 10px;}
-.bcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;}
-.bcard{background:#F5F5F7;border-radius:14px;padding:18px 20px;}
+.bcards{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+.bcard{flex:0 1 560px;max-width:100%;}
+.bcard{background:#F5F5F7;border-radius:14px;padding:16px 14px;}
 .bcard>h3{font-size:19px;margin:0 0 12px;font-weight:700;}
 .bcard>h3 a{color:#0066CC;text-decoration:none;}
 .bcard>h3 a:hover{text-decoration:underline;}
 .bmd{font-size:13px;color:#6E6E73;font-weight:600;margin-left:10px;}
-.donut-card{background:#fff;border-radius:12px;padding:14px 16px;}
+.donut-card{background:#fff;border-radius:12px;padding:14px 12px;}
 .donut-top{display:flex;gap:16px;align-items:center;}
 .donut-card h3{font-size:13px;margin:0 0 8px;font-weight:700;}
 .donut-legend{font-size:13px;line-height:1.9;}
 .donut-legend .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;}
 .rate-t{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.5;margin:10px 0 2px;}
-.rate-t th,.rate-t td{padding:7px 8px;border-bottom:1px solid #E8E8ED;text-align:left;}
+.rate-t th,.rate-t td{padding:8px 8px;border-bottom:1px solid #E8E8ED;text-align:left;white-space:nowrap;}
 .rate-t th{color:#6E6E73;font-weight:600;font-size:12px;}
 .def-note{font-size:14px;color:#6E6E73;line-height:1.7;margin:0;}
 .bev{font-size:13px;margin:10px 0 0;color:#6E6E73;}
 .bev a{color:#0066CC;text-decoration:none;}
 .bev a:hover{text-decoration:underline;}
-@media (max-width:560px){.donut-top{flex-direction:column;align-items:flex-start;gap:8px;}}
+@media (max-width:560px){.donut-top{flex-direction:column;align-items:flex-start;gap:8px;}
+.rate-t{font-size:12.5px;}
+.rate-t th,.rate-t td{padding:6px 6px;white-space:normal;}}
 </style>
 </head>
 <body>
@@ -344,19 +346,11 @@ a.typo-cap{text-decoration:none;color:inherit;}
 <main>
 <section class="section">
 <h1>Birthdays</h1>
-<div class="daynav"><a href="#" id="prevDay">‹ Yesterday</a><a href="#" id="todayLink" style="display:none">Today</a><span class="sp"></span><a href="#" id="nextDay">Tomorrow ›</a></div>
-<div class="today-box" id="todayBox"><h2>今日の誕生日（12月6日）</h2><div class="bcards"><article class="bcard"><h3><a href="fighters/suzuki-hiroaki.html">鈴木博昭</a><span class="bmd">12月6日</span></h3><div class="donut-card"><div class="donut-top"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-hidden="true"><circle cx="52" cy="52" r="40" fill="none" stroke="#004EA8" stroke-width="13" stroke-dasharray="94.7 156.7" stroke-dashoffset="-0.0" transform="rotate(-90 52 52)"/><circle cx="52" cy="52" r="40" fill="none" stroke="#7FB8F0" stroke-width="13" stroke-dasharray="36.7 214.7" stroke-dashoffset="-96.7" transform="rotate(-90 52 52)"/><circle cx="52" cy="52" r="40" fill="none" stroke="#A4262C" stroke-width="13" stroke-dasharray="36.7 214.7" stroke-dashoffset="-135.3" transform="rotate(-90 52 52)"/><circle cx="52" cy="52" r="40" fill="none" stroke="#F3B8B3" stroke-width="13" stroke-dasharray="75.3 176.0" stroke-dashoffset="-174.0" transform="rotate(-90 52 52)"/></svg><div><h3>勝敗内訳（MMA全13試合）</h3><div class="donut-legend"><div><span class="sw" style="background:#004EA8"></span>KO・TKO勝ち 5（38.5%）</div><div><span class="sw" style="background:#7FB8F0"></span>判定勝ち 2（15.4%）</div><div><span class="sw" style="background:#A4262C"></span>KO・TKO負け 2（15.4%）</div><div><span class="sw" style="background:#F3B8B3"></span>判定負け 4（30.8%）</div></div></div></div><table class="rate-t">
+<div class="daynav"><a href="#" id="prevDay">‹ Yesterday</a><a href="#" id="todayLink" style="display:none">Today</a><a href="#" id="nextDay">Tomorrow ›</a></div>
+<div class="today-box" id="todayBox"><h2>今日の誕生日（12月7日）</h2><div class="bcards"><article class="bcard"><h3><a href="fighters/dautbek-karshyga.html">カルシャガ・ダウトベック</a><span class="bmd">12月7日</span></h3><div class="donut-card"><div class="donut-top"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-hidden="true"><circle cx="52" cy="52" r="40" fill="none" stroke="#004EA8" stroke-width="13" stroke-dasharray="92.2 159.1" stroke-dashoffset="-0.0" transform="rotate(-90 52 52)"/><circle cx="52" cy="52" r="40" fill="none" stroke="#7FB8F0" stroke-width="13" stroke-dasharray="60.8 190.5" stroke-dashoffset="-94.2" transform="rotate(-90 52 52)"/><circle cx="52" cy="52" r="40" fill="none" stroke="#F3B8B3" stroke-width="13" stroke-dasharray="60.8 190.5" stroke-dashoffset="-157.1" transform="rotate(-90 52 52)"/><circle cx="52" cy="52" r="40" fill="none" stroke="#D2D2D7" stroke-width="13" stroke-dasharray="29.4 221.9" stroke-dashoffset="-219.9" transform="rotate(-90 52 52)"/></svg><div><h3>勝敗内訳（MMA全8試合）</h3><div class="donut-legend"><div><span class="sw" style="background:#004EA8"></span>KO・TKO勝ち 3（37.5%）</div><div><span class="sw" style="background:#7FB8F0"></span>判定勝ち 2（25.0%）</div><div><span class="sw" style="background:#F3B8B3"></span>判定負け 2（25.0%）</div><div><span class="sw" style="background:#D2D2D7"></span>その他（反則・引分・NC等） 1（12.5%）</div></div></div></div><table class="rate-t">
 <tr><th></th><th>KO・TKO</th><th>一本</th><th>判定</th><th>フィニッシュ計</th></tr>
-<tr><th>勝ち（全7勝中）</th><td>5（71.4%）</td><td>0（0.0%）</td><td>2（28.6%）</td><td>5（71.4%）</td></tr>
-<tr><th>負け（全6敗中）</th><td>2（33.3%）</td><td>0（0.0%）</td><td>4（66.7%）</td><td>2（33.3%）</td></tr>
-</table></div></article><article class="bcard"><h3><a href="fighters/nakaizumi-sho.html">中泉翔</a><span class="bmd">12月6日</span></h3><p class="def-note">RIZIN戦績 0勝0敗（RIZINでのMMA試合はありません。キックボクシング等の試合のみ）</p></article><article class="bcard"><h3><a href="fighters/kumagai-marina.html">熊谷麻理奈</a><span class="bmd">12月6日</span></h3><div class="donut-card"><div class="donut-top"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-hidden="true"><circle cx="52" cy="52" r="40" fill="none" stroke="#A4262C" stroke-width="13" stroke-dasharray="249.3 2.0" stroke-dashoffset="-0.0" transform="rotate(-90 52 52)"/></svg><div><h3>勝敗内訳（MMA全1試合）</h3><div class="donut-legend"><div><span class="sw" style="background:#A4262C"></span>KO・TKO負け 1（100.0%）</div></div></div></div><table class="rate-t">
-<tr><th></th><th>KO・TKO</th><th>一本</th><th>判定</th><th>フィニッシュ計</th></tr>
-<tr><th>勝ち（全0勝中）</th><td>0（―）</td><td>0（―）</td><td>0（―）</td><td>0（―）</td></tr>
-<tr><th>負け（全1敗中）</th><td>1（100.0%）</td><td>0（0.0%）</td><td>0（0.0%）</td><td>1（100.0%）</td></tr>
-</table></div></article><article class="bcard"><h3><a href="fighters/nishikawa-yamato.html">西川大和</a><span class="bmd">12月6日</span></h3><div class="donut-card"><div class="donut-top"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-hidden="true"><circle cx="52" cy="52" r="40" fill="none" stroke="#A4262C" stroke-width="13" stroke-dasharray="249.3 2.0" stroke-dashoffset="-0.0" transform="rotate(-90 52 52)"/></svg><div><h3>勝敗内訳（MMA全1試合）</h3><div class="donut-legend"><div><span class="sw" style="background:#A4262C"></span>KO・TKO負け 1（100.0%）</div></div></div></div><table class="rate-t">
-<tr><th></th><th>KO・TKO</th><th>一本</th><th>判定</th><th>フィニッシュ計</th></tr>
-<tr><th>勝ち（全0勝中）</th><td>0（―）</td><td>0（―）</td><td>0（―）</td><td>0（―）</td></tr>
-<tr><th>負け（全1敗中）</th><td>1（100.0%）</td><td>0（0.0%）</td><td>0（0.0%）</td><td>1（100.0%）</td></tr>
+<tr><th>勝ち（全5勝中）</th><td>3（60.0%）</td><td>0（0.0%）</td><td>2（40.0%）</td><td>3（60.0%）</td></tr>
+<tr><th>負け（全2敗中）</th><td>0（0.0%）</td><td>0（0.0%）</td><td>2（100.0%）</td><td>0（0.0%）</td></tr>
 </table></div></article></div></div>
 </section>
 </main>

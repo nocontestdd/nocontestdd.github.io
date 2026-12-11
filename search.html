@@ -537,6 +537,25 @@ gtag('config', 'G-C2GC7K3Q5D');
       </div>
     </header>
 <main class="wrap">
+<style>
+/* Rakuten Travel lodging cards (2026-12-11): shown only when the
+   query matches venue entries, max 3. Mobile: compact cards under
+   the search box. PC (>=900px): right-hand column. */
+.lodging-cards{display:none;}
+.lodging-cards.has-cards{display:block;margin:14px 0;}
+.lodging-card{border:1px solid #E8E8ED;border-radius:14px;padding:14px 16px;margin:0 0 12px;background:#FFFFFF;}
+.lodging-card .pr{display:inline-block;font-size:11px;font-weight:700;color:#6E6E73;border:1px solid #D2D2D7;border-radius:4px;padding:1px 5px;margin-right:8px;vertical-align:2px;}
+.lodging-card .vn{font-weight:700;font-size:16px;}
+.lodging-card .vl{color:#6E6E73;font-size:13px;margin:2px 0 10px;}
+.lodging-card a.rak{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:980px;background:#0071E3;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:600;}
+.lodging-card a.vp{display:inline-block;margin-left:14px;color:#0066CC;text-decoration:none;font-size:14px;}
+@media (min-width:900px){
+.search-layout{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start;}
+#searchResults{grid-column:1;grid-row:1;}
+.lodging-cards{grid-column:2;grid-row:1;}
+.lodging-cards.has-cards{margin:0;}
+}
+</style>
 <h1>Search<span class="h1-jp">サーチ</span></h1>
 <p class="lead">選手・大会・会場・ページを検索できます。入力するとその場で絞り込まれます。</p>
 <div class="search-row" id="searchBox">
@@ -544,13 +563,17 @@ gtag('config', 'G-C2GC7K3Q5D');
 <input type="search" id="siteSearch" placeholder="選手名・大会名・会場名で検索" aria-label="選手名・大会名・会場名で検索" />
 </div>
 <p class="sub" id="searchCount"></p>
+<div class="search-layout">
+<div class="lodging-cards" id="lodgingCards"></div>
 <div class="search-results" id="searchResults"></div>
+</div>
 </main>
 <script src="search-index.js"></script>
 <script>
 (function(){
   var input = document.getElementById('siteSearch');
   var box = document.getElementById('searchResults');
+  var cards = document.getElementById('lodgingCards');
   var countEl = document.getElementById('searchCount');
   var idx = window.SEARCH_INDEX || [];
   function norm(s){ return (s || '').toLowerCase().replace(/[\s・]/g, ''); }
@@ -558,9 +581,18 @@ gtag('config', 'G-C2GC7K3Q5D');
   function esc(s){ return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function render(){
     var q = norm(input.value.trim());
-    if(!q){ box.innerHTML = ''; countEl.textContent = '全' + idx.length + '件から検索できます。'; return; }
+    if(!q){ box.innerHTML = ''; cards.innerHTML = ''; cards.className = 'lodging-cards';
+            countEl.textContent = '全' + idx.length + '件から検索できます。'; return; }
     var hits = idx.filter(function(e){ return e._t.indexOf(q) !== -1; });
     countEl.textContent = '「' + input.value.trim() + '」で ' + hits.length + '件見つかりました。';
+    var vh = hits.filter(function(e){ return e.k === '会場' && e.r; }).slice(0, 3);
+    cards.className = 'lodging-cards' + (vh.length ? ' has-cards' : '');
+    cards.innerHTML = vh.map(function(e){
+      return '<div class="lodging-card"><span class="pr">PR</span><span class="vn">' + esc(e.n) + '</span>' +
+        '<div class="vl">' + esc(e.l || '') + ' 周辺の宿泊先</div>' +
+        '<a class="rak" href="' + esc(e.r) + '" target="_blank" rel="nofollow sponsored noopener">楽天トラベルで探す</a>' +
+        '<a class="vp" href="' + e.u + '">会場ページ</a></div>';
+    }).join('');
     box.innerHTML = hits.slice(0, 60).map(function(e){
       return '<a href="' + e.u + '"><span class="kind">' + esc(e.k) + '</span>' + esc(e.n) +
              '<span class="sub">' + esc(e.s) + '</span></a>';

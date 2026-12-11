@@ -2468,20 +2468,23 @@ gtag('config', 'G-C2GC7K3Q5D');
   var countEl = document.getElementById('filterCount');
   var searchEl = document.getElementById('panelSearch');
   var q = '';
+  var raw = '';
+  function norm(s){ return (s || '').toLowerCase().replace(/[\s・]/g, ''); }
+  items.forEach(function(item){ item._t = norm(item.textContent); });
   function apply(){
     var shown = 0;
     items.forEach(function(item){
-      var match = (!q || item.textContent.indexOf(q) !== -1);
+      var match = (!q || item._t.indexOf(q) !== -1);
       item.style.display = match ? '' : 'none';
       if(match) shown++;
     });
     if(q){
-      countEl.textContent = '「' + q + '」で ' + shown + '大会が見つかりました。';
+      countEl.textContent = '「' + raw + '」で ' + shown + '大会が見つかりました。';
     } else {
       countEl.textContent = '全86大会を表示しています。';
     }
   }
-  searchEl.addEventListener('input', function(){ q = searchEl.value.trim(); apply(); });
+  searchEl.addEventListener('input', function(){ raw = searchEl.value.trim(); q = norm(raw); apply(); });
   document.querySelectorAll('.merch-card').forEach(function(card){
     var garmentPaths = card.querySelectorAll('.garment path');
     var titleEl = card.querySelector('.m-title');

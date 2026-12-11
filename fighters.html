@@ -1396,6 +1396,8 @@ Fight Center メキシコ"><td class="name"><a href="fighters/orozco-saray.html"
   var searchEl = document.getElementById('fighterSearch');
   var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
   var total = rows.length;
+  function norm(s){ return (s || '').toLowerCase().replace(/[\s・]/g, ''); }
+  rows.forEach(function(tr){ tr._t = norm(tr.getAttribute('data-search') || ''); });
   function num(tr, key){ return parseInt(tr.getAttribute('data-' + key), 10) || 0; }
   var comparators = {
     bouts: function(a, b){ return num(b, 'bouts') - num(a, 'bouts') || num(b, 'last') - num(a, 'last') || num(a, 'kana') - num(b, 'kana'); },
@@ -1415,14 +1417,15 @@ Fight Center メキシコ"><td class="name"><a href="fighters/orozco-saray.html"
     });
   });
   searchEl.addEventListener('input', function(){
-    var q = searchEl.value.trim();
+    var raw = searchEl.value.trim();
+    var q = norm(raw);
     var shown = 0;
     rows.forEach(function(tr){
-      var match = !q || (tr.getAttribute('data-search') || '').indexOf(q) !== -1;
+      var match = !q || tr._t.indexOf(q) !== -1;
       tr.style.display = match ? '' : 'none';
       if(match) shown++;
     });
-    countEl.textContent = q ? '「' + q + '」で ' + shown + '人が見つかりました。' : '';
+    countEl.textContent = q ? '「' + raw + '」で ' + shown + '人が見つかりました。' : '';
   });
 })();
 </script>

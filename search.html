@@ -577,13 +577,42 @@ gtag('config', 'G-C2GC7K3Q5D');
   var countEl = document.getElementById('searchCount');
   var idx = window.SEARCH_INDEX || [];
   function norm(s){ return (s || '').toLowerCase().replace(/[\s・]/g, ''); }
-  idx.forEach(function(e){ e._t = norm(e.n + ' ' + e.s); });
+  idx.forEach(function(e, i){ e._t = norm(e.n + ' ' + e.s); e._nn = norm(e.n); e._rn = norm(e.rn || ''); e._i = i; });
+  /* Relevance order (2026-12-12): match tier exact name > name
+     prefix > name partial > supplement (Japanese + romaji names);
+     within a tier venues first, fighters by upcoming-event flag >
+     last bout date > bout count, events newest first, the rest in
+     index order. */
+  var KIND = {'会場': 0, '選手': 1, '大会': 2, 'ページ': 3, 'ランキング': 4};
+  function tier(e, q){
+    if (e._nn === q || e._rn === q) return 0;
+    if (e._nn.indexOf(q) === 0 || (e._rn && e._rn.indexOf(q) === 0)) return 1;
+    if (e._nn.indexOf(q) !== -1 || (e._rn && e._rn.indexOf(q) !== -1)) return 2;
+    return 3;
+  }
+  function rankHits(hits, q){
+    hits.forEach(function(e){ e._tier = tier(e, q); });
+    hits.sort(function(a, b){
+      if (a._tier !== b._tier) return a._tier - b._tier;
+      var ka = KIND[a.k], kb = KIND[b.k];
+      if (ka !== kb) return ka - kb;
+      if (a.k === '選手') {
+        if ((b.up || 0) !== (a.up || 0)) return (b.up || 0) - (a.up || 0);
+        if ((b.last || 0) !== (a.last || 0)) return (b.last || 0) - (a.last || 0);
+        if ((b.nb || 0) !== (a.nb || 0)) return (b.nb || 0) - (a.nb || 0);
+      } else if (a.k === '大会') {
+        if ((b.dt || 0) !== (a.dt || 0)) return (b.dt || 0) - (a.dt || 0);
+      }
+      return a._i - b._i;
+    });
+    return hits;
+  }
   function esc(s){ return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function render(){
     var q = norm(input.value.trim());
     if(!q){ box.innerHTML = ''; cards.innerHTML = ''; cards.className = 'lodging-cards';
             countEl.textContent = '全' + idx.length + '件から検索できます。'; return; }
-    var hits = idx.filter(function(e){ return e._t.indexOf(q) !== -1; });
+    var hits = rankHits(idx.filter(function(e){ return e._t.indexOf(q) !== -1; }), q);
     countEl.textContent = '「' + input.value.trim() + '」で ' + hits.length + '件見つかりました。';
     var vh = hits.filter(function(e){ return e.k === '会場' && e.r; }).slice(0, 3);
     cards.className = 'lodging-cards' + (vh.length ? ' has-cards' : '');

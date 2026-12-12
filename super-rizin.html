@@ -273,6 +273,15 @@ header.site .header-in{gap:12px;}
 /* --- fixes 2026-11-28 --- */
 table.bouts td a{color:#0066CC;text-decoration:none;}
 table.bouts td a:hover{text-decoration:underline;}
+.event-art{margin:16px 0 24px;}
+.event-art svg{width:100%;height:auto;display:block;border-radius:12px;}
+.event-art .art-sp{display:none;}
+@media (max-width:699px){.event-art .art-pc{display:none;}
+.event-art .art-sp{display:block;}}
+.result-overview.has-art{display:flex;gap:24px;align-items:center;}
+.result-overview.has-art img{width:180px;height:180px;object-fit:contain;flex:none;background:#FFFFFF;border-radius:8px;}
+@media (max-width:699px){.result-overview.has-art{flex-direction:column;align-items:stretch;}
+.result-overview.has-art img{width:150px;height:150px;margin:0 auto;}}
 .result-overview dd a{color:#0066CC;text-decoration:none;}
 .result-overview dd a:hover{text-decoration:underline;}
 .event-notes{margin:28px 0 8px;background:#F5F5F7;border-radius:14px;padding:16px 18px;}
@@ -316,7 +325,7 @@ gtag('config', 'G-C2GC7K3Q5D');
 <p style="margin:0 0 32px;"><a class="chev-link" href="index.html">‹ 大会一覧へ戻る</a></p>
 <article class="result-block" id="detail-ev47">
   <h3>超RIZIN</h3>
-  <div class="result-overview"><dl>
+  <div class="event-art"><div class="art-pc"><svg viewBox="0 0 960 960" role="img" aria-label="超RIZIN 大会データアート"><rect width="960" height="960" fill="#000"/><rect x="40" y="40" width="880" height="425" fill="#202523"/><text x="54" y="100" font-size="46" font-weight="700" fill="#fffefa">MIKURU ASAKURA</text><text x="54" y="162" font-size="46" font-weight="700" fill="#fffefa">VS. FLOYD MAYWEATHER</text><rect x="54" y="168" width="534" height="4" fill="#fffefa"/><text x="54" y="451" font-size="25" fill="#fffefa">KO / R2 3:15</text><rect x="40" y="471" width="289" height="373" fill="#ba4b36"/><text x="54" y="510" font-size="30" font-weight="700" fill="#fffefa">JIZZY</text><text x="54" y="551" font-size="30" font-weight="700" fill="#fffefa">VS. KOUZI</text><rect x="54" y="557" width="157" height="4" fill="#fffefa"/><text x="54" y="830" font-size="16" fill="#fffefa">KO / R3 0:50</text><rect x="335" y="471" width="289" height="373" fill="#ba4b36"/><text x="349" y="499" font-size="21" font-weight="700" fill="#fffefa">BANDASAK SO TRAKUNPET</text><text x="349" y="528" font-size="21" font-weight="700" fill="#fffefa">VS. NADAKA YOSHINARI</text><rect x="349" y="534" width="249" height="4" fill="#fffefa"/><text x="349" y="830" font-size="12" fill="#fffefa">KO / R1 2:24</text><rect x="631" y="471" width="289" height="373" fill="#2f4f68"/><text x="645" y="499" font-size="21" font-weight="700" fill="#fffefa">BUNCHUAI PHONSUNGNOEN</text><text x="645" y="528" font-size="21" font-weight="700" fill="#fffefa">VS. KOTA MIURA</text><rect x="645" y="534" width="174" height="4" fill="#fffefa"/><text x="645" y="830" font-size="12" fill="#fffefa">SUB / R1 1:54</text><text x="40" y="930" font-size="20" fill="#3a3d3a">超RIZIN / 4 BOUTS</text></svg></div><div class="art-sp"><svg viewBox="0 0 1600 560" role="img" aria-label="超RIZIN 大会データアート"><rect width="1600" height="560" fill="#000"/><rect x="24" y="24" width="560" height="512" fill="#202523"/><text x="38" y="84" font-size="46" font-weight="700" fill="#fffefa">MIKURU ASAKURA</text><text x="38" y="146" font-size="46" font-weight="700" fill="#fffefa">VS. FLOYD MAYWEATHER</text><rect x="38" y="152" width="532" height="4" fill="#fffefa"/><text x="38" y="522" font-size="25" fill="#fffefa">KO / R2 3:15</text><rect x="600" y="24" width="485" height="253" fill="#ba4b36"/><text x="614" y="63" font-size="30" font-weight="700" fill="#fffefa">JIZZY</text><text x="614" y="104" font-size="30" font-weight="700" fill="#fffefa">VS. KOUZI</text><rect x="614" y="110" width="157" height="4" fill="#fffefa"/><text x="614" y="263" font-size="16" fill="#fffefa">KO / R3 0:50</text><rect x="1091" y="24" width="485" height="253" fill="#ba4b36"/><text x="1105" y="63" font-size="30" font-weight="700" fill="#fffefa">BANDASAK SO TRAKUNPET</text><text x="1105" y="104" font-size="30" font-weight="700" fill="#fffefa">VS. NADAKA YOSHINARI</text><rect x="1105" y="110" width="348" height="4" fill="#fffefa"/><text x="1105" y="263" font-size="16" fill="#fffefa">KO / R1 2:24</text><rect x="600" y="283" width="485" height="253" fill="#2f4f68"/><text x="614" y="322" font-size="30" font-weight="700" fill="#fffefa">BUNCHUAI PHONSUNGNOEN</text><text x="614" y="362" font-size="30" font-weight="700" fill="#fffefa">VS. KOTA MIURA</text><rect x="614" y="368" width="244" height="4" fill="#fffefa"/><text x="614" y="522" font-size="16" fill="#fffefa">SUB / R1 1:54</text></svg></div></div><div class="result-overview"><dl>
     <dt>開催日</dt><dd>2022年9月25日（日）</dd>
     <dt>開催地</dt><dd>埼玉県さいたま市</dd>
     <dt>会場</dt><dd><a href="venues/saitama-super-arena.html">さいたまスーパーアリーナ</a></dd>

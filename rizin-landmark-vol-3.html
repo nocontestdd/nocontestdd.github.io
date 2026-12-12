@@ -273,13 +273,15 @@ header.site .header-in{gap:12px;}
 /* --- fixes 2026-11-28 --- */
 table.bouts td a{color:#0066CC;text-decoration:none;}
 table.bouts td a:hover{text-decoration:underline;}
-.event-art{margin:16px 0 24px;}
-.event-art svg{width:100%;height:auto;display:block;border-radius:12px;}
-.event-art .art-sp{display:none;}
-.event-art .art-poster{display:none;}
-@media (max-width:699px){.event-art .art-banner{display:none;}
-.event-art .art-poster{display:block;width:100%;max-width:300px;
-height:auto;margin:0 auto;border-radius:12px;}}
+.event-art{display:grid;grid-template-columns:340px 1fr;gap:32px;
+align-items:start;margin:16px 0 24px;}
+.event-art.no-poster{grid-template-columns:1fr;}
+.event-art .art-poster{display:block;width:100%;height:auto;border-radius:12px;}
+.event-art .art-winners svg{width:100%;height:auto;display:block;
+border-radius:12px;background:#fffefa;}
+@media (max-width:699px){.event-art{grid-template-columns:1fr;}
+.event-art .art-winners{display:none;}
+.event-art .art-poster{max-width:300px;margin:0 auto;}}
 .result-overview.has-art{display:flex;gap:24px;align-items:center;}
 .result-overview.has-art img{width:180px;height:180px;object-fit:contain;flex:none;background:#FFFFFF;border-radius:8px;}
 @media (max-width:699px){.result-overview.has-art{flex-direction:column;align-items:stretch;}
@@ -327,7 +329,7 @@ gtag('config', 'G-C2GC7K3Q5D');
 <p style="margin:0 0 32px;"><a class="chev-link" href="index.html">‹ 大会一覧へ戻る</a></p>
 <article class="result-block" id="detail-ev44">
   <h3>RIZIN LANDMARK vol.3</h3>
-  <div class="event-art"><div class="art-banner"><svg viewBox="0 0 1600 560" role="img" aria-label="RIZIN LANDMARK vol.3 大会データアート"><rect width="1600" height="560" fill="#000"/><rect x="24" y="24" width="560" height="512" fill="#202523"/><a href="fighters/hagiwara-kyohei.html"><text x="38" y="84" font-size="46" font-weight="700" fill="#fffefa">KYOHEI HAGIWARA</text></a><a href="fighters/koike-kleber.html"><text x="38" y="146" font-size="46" font-weight="700" fill="#fffefa">VS. KLEBER KOIKE</text></a><rect x="38" y="152" width="427" height="4" fill="#fffefa"/><text x="38" y="522" font-size="25" fill="#fffefa">SUB / R1 1:37</text><rect x="600" y="24" width="485" height="253" fill="#767a72"/><a href="fighters/fullswing-uoi.html"><text x="614" y="63" font-size="30" font-weight="700" fill="#fffefa">UOI FULLSWING</text></a><a href="fighters/kuramoto-kazuma.html"><text x="614" y="104" font-size="30" font-weight="700" fill="#fffefa">VS. KAZUMA KURAMOTO</text></a><rect x="614" y="110" width="331" height="4" fill="#fffefa"/><text x="614" y="263" font-size="16" fill="#fffefa">DEC / R3</text><rect x="1091" y="24" width="485" height="253" fill="#658773"/><text x="1105" y="63" font-size="30" font-weight="700" fill="#fffefa">中村大介 &amp; 日本 太田忍</text><text x="1105" y="104" font-size="30" font-weight="700" fill="#fffefa">VS. 所英男 &amp; 日本 金原正徳</text><text x="1105" y="263" font-size="16" fill="#fffefa">DRAW</text><rect x="600" y="283" width="485" height="253" fill="#767a72"/><a href="fighters/haraguchi-akira.html"><text x="614" y="322" font-size="30" font-weight="700" fill="#fffefa">AKIRA HARAGUCHI</text></a><a href="fighters/seki-tetusya.html"><text x="614" y="362" font-size="30" font-weight="700" fill="#fffefa">VS. TETUSYA SEKI</text></a><rect x="614" y="368" width="278" height="4" fill="#fffefa"/><text x="614" y="522" font-size="16" fill="#fffefa">DEC / R3</text><rect x="1091" y="283" width="485" height="253" fill="#ba4b36"/><a href="fighters/zenki.html"><text x="1105" y="322" font-size="30" font-weight="700" fill="#fffefa">ZENKI</text></a><a href="fighters/yushi.html"><text x="1105" y="362" font-size="30" font-weight="700" fill="#fffefa">VS. YUSHI</text></a><rect x="1105" y="368" width="157" height="4" fill="#fffefa"/><text x="1105" y="522" font-size="16" fill="#fffefa">KO / R2 2:21</text></svg></div><img class="art-poster" src="posters/rizin-landmark-vol-3.webp" alt="RIZIN LANDMARK vol.3 大会ポスター" loading="lazy"></div><div class="result-overview"><dl>
+  <div class="event-art"><img class="art-poster" src="posters/rizin-landmark-vol-3.webp" alt="RIZIN LANDMARK vol.3 大会ポスター" loading="lazy"><div class="art-winners"><svg viewBox="0 0 1200 660" role="img" aria-label="RIZIN LANDMARK vol.3 勝者一覧"><rect width="1200" height="660" fill="#fffefa"/><rect x="48" y="40" width="10" height="104" fill="#ba4b36"/><text x="76" y="92" font-size="44" font-weight="700" fill="#1d1d1f">WINNERS</text><text x="76" y="132" font-size="23" letter-spacing="3" fill="#6E6E73">RIZIN / MAY 5, 2022</text><a href="fighters/koike-kleber.html"><text x="48" y="212" font-size="31" font-weight="700" fill="#1d1d1f">KLEBER KOIKE</text></a><text x="1128" y="212" text-anchor="end" font-size="20" fill="#6E6E73">SUB / R1 1:37</text><a href="fighters/kuramoto-kazuma.html"><text x="48" y="268" font-size="31" font-weight="700" fill="#1d1d1f">KAZUMA KURAMOTO</text></a><text x="1128" y="268" text-anchor="end" font-size="20" fill="#6E6E73">DEC / R3</text><a href="fighters/seki-tetusya.html"><text x="48" y="324" font-size="31" font-weight="700" fill="#1d1d1f">TETUSYA SEKI</text></a><text x="1128" y="324" text-anchor="end" font-size="20" fill="#6E6E73">DEC / R3</text><a href="fighters/yushi.html"><text x="48" y="380" font-size="31" font-weight="700" fill="#1d1d1f">YUSHI</text></a><text x="1128" y="380" text-anchor="end" font-size="20" fill="#6E6E73">KO / R2 2:21</text></svg></div></div><div class="result-overview"><dl>
     <dt>開催日</dt><dd>2022年5月5日（木）</dd>
     <dt>開催地</dt><dd>東京都某所</dd>
     <dt>会場</dt><dd>未発表</dd>

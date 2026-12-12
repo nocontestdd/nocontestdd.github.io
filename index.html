@@ -273,6 +273,15 @@ header.site .header-in{gap:12px;}
 /* --- fixes 2026-11-28 --- */
 table.bouts td a{color:#0066CC;text-decoration:none;}
 table.bouts td a:hover{text-decoration:underline;}
+.event-art{margin:16px 0 24px;}
+.event-art svg{width:100%;height:auto;display:block;border-radius:12px;}
+.event-art .art-sp{display:none;}
+@media (max-width:699px){.event-art .art-pc{display:none;}
+.event-art .art-sp{display:block;}}
+.result-overview.has-art{display:flex;gap:24px;align-items:center;}
+.result-overview.has-art img{width:180px;height:180px;object-fit:contain;flex:none;background:#FFFFFF;border-radius:8px;}
+@media (max-width:699px){.result-overview.has-art{flex-direction:column;align-items:stretch;}
+.result-overview.has-art img{width:150px;height:150px;margin:0 auto;}}
 .result-overview dd a{color:#0066CC;text-decoration:none;}
 .result-overview dd a:hover{text-decoration:underline;}
 .event-notes{margin:28px 0 8px;background:#F5F5F7;border-radius:14px;padding:16px 18px;}
@@ -317,6 +326,12 @@ gtag('config', 'G-C2GC7K3Q5D');
 .typo-item.has-poster .tp-poster{display:block;background:#FFFFFF;}
 .typo-item.has-poster .tp-art{display:none;}
 .tp-poster img{display:block;width:100%;height:auto;}
+/* 2026-12-12 user decision: PC 3-column poster wall (venue-art baselines
+   differ per event; smaller cards make the offset unnoticeable).
+   Text cards stay top-aligned (align-items:start in base CSS). */
+.typo-grid{grid-template-columns:repeat(3,1fr);}
+@media (max-width:900px){.typo-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.typo-grid{grid-template-columns:1fr;}}
 </style>
 
       <h1>Events<span class="h1-jp">大会一覧</span></h1>

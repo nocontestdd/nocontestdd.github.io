@@ -273,11 +273,15 @@ header.site .header-in{gap:12px;}
 /* --- fixes 2026-11-28 --- */
 table.bouts td a{color:#0066CC;text-decoration:none;}
 table.bouts td a:hover{text-decoration:underline;}
-.event-art{margin:16px 0 24px;}
-.event-art svg{width:100%;height:auto;display:block;border-radius:12px;}
-.event-art .art-sp{display:none;}
-@media (max-width:699px){.event-art .art-pc{display:none;}
-.event-art .art-sp{display:block;}}
+.event-art{display:grid;grid-template-columns:340px 1fr;gap:32px;
+align-items:start;margin:16px 0 24px;}
+.event-art.no-poster{grid-template-columns:1fr;}
+.event-art .art-poster{display:block;width:100%;height:auto;border-radius:12px;}
+.event-art .art-winners svg{width:100%;height:auto;display:block;
+border-radius:12px;background:#fffefa;}
+@media (max-width:699px){.event-art{grid-template-columns:1fr;}
+.event-art .art-winners{display:none;}
+.event-art .art-poster{max-width:300px;margin:0 auto;}}
 .result-overview.has-art{display:flex;gap:24px;align-items:center;}
 .result-overview.has-art img{width:180px;height:180px;object-fit:contain;flex:none;background:#FFFFFF;border-radius:8px;}
 @media (max-width:699px){.result-overview.has-art{flex-direction:column;align-items:stretch;}
@@ -336,6 +340,22 @@ table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-alig
 table.cal .ev-item{display:block;margin-top:2px;overflow-wrap:anywhere;word-break:break-word;}
 /* callout maps v3.2 (batch 12) */
 .jm-fig{max-width:660px;margin:0 auto;}
+.nx-art{display:grid;grid-template-columns:400px 1fr;gap:36px;background:#fffefa;
+border:1px solid #E8E8ED;border-radius:16px;padding:28px;margin:14px 0 26px;}
+.nx-art-venue{width:100%;height:auto;display:block;}
+.nx-art-title{font-size:44px;font-weight:700;line-height:1.08;margin:14px 0 8px;}
+.nx-art-meta{font-size:14px;letter-spacing:2px;color:#6E6E73;line-height:1.8;}
+.nx-count{display:flex;align-items:center;gap:14px;margin-top:18px;}
+.nx-count-num{font-size:96px;font-weight:700;line-height:1;}
+.nx-count-lab{font-size:26px;font-weight:700;line-height:1.15;letter-spacing:2px;}
+.nx-art-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;align-content:start;}
+.nx-art-card{font-size:15px;font-weight:700;line-height:1.5;}
+.nx-art-card.title{border-left:4px solid #D9AE36;padding-left:10px;}
+.nx-art-card a{color:#1D1D1F;text-decoration:none;}
+.nx-art-card a:hover{text-decoration:underline;}
+@media (max-width:899px){.nx-art{grid-template-columns:1fr;padding:20px;}
+.nx-art-cards{grid-template-columns:1fr 1fr;gap:14px 18px;}
+.nx-art-card{font-size:13px;}.nx-count-num{font-size:72px;}}
 .nx-ev{font-size:21px;font-weight:700;margin:2px 0 6px;}
 .nx-meta{font-size:14.5px;color:#3A3A3C;line-height:1.7;margin:0 0 6px;}
 .nx-sec{font-size:17px;font-weight:700;margin:26px 0 10px;padding:0 0 6px;border-bottom:2px solid #1D1D1F;}
@@ -564,7 +584,7 @@ gtag('config', 'G-C2GC7K3Q5D');
 <a class="back-link" href="../fighters.html">‹ Fightersへ戻る</a>
 <h1>岩城悠介</h1>
 <div class="fighter-head">
-<div class="fighter-art"><div class="art-pc"><svg viewBox="0 0 240 360" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Yusuke Iwaki  fighter art"><rect width="240" height="360" fill="#F1EFE8"/><text x="16" y="23" font-size="8" letter-spacing="1.5" fill="#20211F">JAPAN</text><text x="13" y="66" font-size="43" font-weight="700" letter-spacing="-2.5" fill="#20211F">YUSUKE</text><text x="13" y="108" font-size="43" font-weight="700" letter-spacing="-2.5" fill="#20211F">IWAKI</text><rect x="16" y="140" width="208" height="143" fill="none" stroke="#20211F" stroke-width="0.8"/><text x="120" y="228" text-anchor="middle" font-size="64" font-weight="700" letter-spacing="-2" fill="#20211F">00</text><text x="120" y="258" text-anchor="middle" font-size="9" letter-spacing="3" fill="#20211F">AWAITING DEBUT</text><text x="16" y="300" font-size="9" font-weight="700" letter-spacing="0.5" fill="#20211F">0 W / 0 L / 0 NC</text><text x="224" y="300" text-anchor="end" font-size="9" letter-spacing="0.5" fill="#20211F">0 FIGHTS</text><line x1="16" y1="309" x2="224" y2="309" stroke="#20211F" stroke-width="0.6"/><text x="16" y="322" font-size="8" letter-spacing="1" fill="#20211F">FINISHES 0</text><text x="224" y="322" text-anchor="end" font-size="8" letter-spacing="1" fill="#20211F">FINISH RATE —</text><text x="16" y="344" font-size="7.5" fill="#20211F">@iwakiyusuke24  @iwaki_yusuke</text><image href="../ncdd-logo.png" x="170" y="332" width="54" height="19.4"/></svg></div><div class="art-sp"><svg viewBox="0 0 1600 560" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Yusuke Iwaki  fighter art"><rect width="1600" height="560" fill="#F1EFE8"/><text x="48" y="72" font-size="26" letter-spacing="5" fill="#20211F">JAPAN</text><text x="44" y="190" font-size="118" font-weight="700" letter-spacing="-3" fill="#20211F">YUSUKE</text><text x="44" y="308" font-size="118" font-weight="700" letter-spacing="-3" fill="#20211F">IWAKI</text><rect x="680" y="48" width="872" height="380" fill="none" stroke="#20211F" stroke-width="2"/><text x="1116" y="268" text-anchor="middle" font-size="150" font-weight="700" letter-spacing="-4" fill="#20211F">00</text><text x="1116" y="333" text-anchor="middle" font-size="26" letter-spacing="9" fill="#20211F">AWAITING DEBUT</text><text x="48" y="500" font-size="30" font-weight="700" letter-spacing="1" fill="#20211F">0 W / 0 L / 0 NC</text><text x="680" y="500" font-size="26" letter-spacing="2" fill="#20211F">0 FIGHTS</text><text x="980" y="500" font-size="26" letter-spacing="2" fill="#20211F">FINISHES 0</text><text x="1552" y="500" text-anchor="end" font-size="26" letter-spacing="2" fill="#20211F">FINISH RATE —</text><line x1="48" y1="462" x2="1552" y2="462" stroke="#20211F" stroke-width="1.6"/><image href="../ncdd-logo.png" x="1408" y="505" width="144" height="51.7"/></svg></div></div>
+<div class="fighter-art"><div class="art-pc"><svg viewBox="0 0 240 360" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Yusuke Iwaki fighter art"><rect width="240" height="360" fill="#F1EFE8"/><text x="16" y="23" font-size="8" letter-spacing="1.5" fill="#20211F">JAPAN</text><text x="13" y="66" font-size="43" font-weight="700" letter-spacing="-2.5" fill="#20211F">YUSUKE</text><text x="13" y="108" font-size="43" font-weight="700" letter-spacing="-2.5" fill="#20211F">IWAKI</text><rect x="16" y="140" width="208" height="143" fill="none" stroke="#20211F" stroke-width="0.8"/><text x="120" y="228" text-anchor="middle" font-size="64" font-weight="700" letter-spacing="-2" fill="#20211F">00</text><text x="120" y="258" text-anchor="middle" font-size="9" letter-spacing="3" fill="#20211F">AWAITING DEBUT</text><text x="16" y="300" font-size="9" font-weight="700" letter-spacing="0.5" fill="#20211F">0 W / 0 L / 0 NC</text><text x="224" y="300" text-anchor="end" font-size="9" letter-spacing="0.5" fill="#20211F">0 FIGHTS</text><line x1="16" y1="309" x2="224" y2="309" stroke="#20211F" stroke-width="0.6"/><text x="16" y="322" font-size="8" letter-spacing="1" fill="#20211F">FINISHES 0</text><text x="224" y="322" text-anchor="end" font-size="8" letter-spacing="1" fill="#20211F">FINISH RATE —</text><text x="16" y="344" font-size="7.5" fill="#20211F">@iwakiyusuke24  @iwaki_yusuke</text><image href="../ncdd-logo.png" x="170" y="332" width="54" height="19.4"/></svg></div><div class="art-sp"><svg viewBox="0 0 1600 560" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Yusuke Iwaki fighter art"><rect width="1600" height="560" fill="#F1EFE8"/><text x="48" y="72" font-size="26" letter-spacing="5" fill="#20211F">JAPAN</text><text x="44" y="190" font-size="118" font-weight="700" letter-spacing="-3" fill="#20211F">YUSUKE</text><text x="44" y="308" font-size="118" font-weight="700" letter-spacing="-3" fill="#20211F">IWAKI</text><rect x="680" y="48" width="872" height="380" fill="none" stroke="#20211F" stroke-width="2"/><text x="1116" y="268" text-anchor="middle" font-size="150" font-weight="700" letter-spacing="-4" fill="#20211F">00</text><text x="1116" y="333" text-anchor="middle" font-size="26" letter-spacing="9" fill="#20211F">AWAITING DEBUT</text><text x="48" y="500" font-size="30" font-weight="700" letter-spacing="1" fill="#20211F">0 W / 0 L / 0 NC</text><text x="680" y="500" font-size="26" letter-spacing="2" fill="#20211F">0 FIGHTS</text><text x="980" y="500" font-size="26" letter-spacing="2" fill="#20211F">FINISHES 0</text><text x="1552" y="500" text-anchor="end" font-size="26" letter-spacing="2" fill="#20211F">FINISH RATE —</text><line x1="48" y1="462" x2="1552" y2="462" stroke="#20211F" stroke-width="1.6"/><image href="../ncdd-logo.png" x="1408" y="505" width="144" height="51.7"/></svg></div></div>
 <div class="fighter-profile">
 <h2>プロフィール</h2>
 <table class="profile-t">

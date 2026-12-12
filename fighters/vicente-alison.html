@@ -273,11 +273,15 @@ header.site .header-in{gap:12px;}
 /* --- fixes 2026-11-28 --- */
 table.bouts td a{color:#0066CC;text-decoration:none;}
 table.bouts td a:hover{text-decoration:underline;}
-.event-art{margin:16px 0 24px;}
-.event-art svg{width:100%;height:auto;display:block;border-radius:12px;}
-.event-art .art-sp{display:none;}
-@media (max-width:699px){.event-art .art-pc{display:none;}
-.event-art .art-sp{display:block;}}
+.event-art{display:grid;grid-template-columns:340px 1fr;gap:32px;
+align-items:start;margin:16px 0 24px;}
+.event-art.no-poster{grid-template-columns:1fr;}
+.event-art .art-poster{display:block;width:100%;height:auto;border-radius:12px;}
+.event-art .art-winners svg{width:100%;height:auto;display:block;
+border-radius:12px;background:#fffefa;}
+@media (max-width:699px){.event-art{grid-template-columns:1fr;}
+.event-art .art-winners{display:none;}
+.event-art .art-poster{max-width:300px;margin:0 auto;}}
 .result-overview.has-art{display:flex;gap:24px;align-items:center;}
 .result-overview.has-art img{width:180px;height:180px;object-fit:contain;flex:none;background:#FFFFFF;border-radius:8px;}
 @media (max-width:699px){.result-overview.has-art{flex-direction:column;align-items:stretch;}
@@ -336,6 +340,22 @@ table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-alig
 table.cal .ev-item{display:block;margin-top:2px;overflow-wrap:anywhere;word-break:break-word;}
 /* callout maps v3.2 (batch 12) */
 .jm-fig{max-width:660px;margin:0 auto;}
+.nx-art{display:grid;grid-template-columns:400px 1fr;gap:36px;background:#fffefa;
+border:1px solid #E8E8ED;border-radius:16px;padding:28px;margin:14px 0 26px;}
+.nx-art-venue{width:100%;height:auto;display:block;}
+.nx-art-title{font-size:44px;font-weight:700;line-height:1.08;margin:14px 0 8px;}
+.nx-art-meta{font-size:14px;letter-spacing:2px;color:#6E6E73;line-height:1.8;}
+.nx-count{display:flex;align-items:center;gap:14px;margin-top:18px;}
+.nx-count-num{font-size:96px;font-weight:700;line-height:1;}
+.nx-count-lab{font-size:26px;font-weight:700;line-height:1.15;letter-spacing:2px;}
+.nx-art-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;align-content:start;}
+.nx-art-card{font-size:15px;font-weight:700;line-height:1.5;}
+.nx-art-card.title{border-left:4px solid #D9AE36;padding-left:10px;}
+.nx-art-card a{color:#1D1D1F;text-decoration:none;}
+.nx-art-card a:hover{text-decoration:underline;}
+@media (max-width:899px){.nx-art{grid-template-columns:1fr;padding:20px;}
+.nx-art-cards{grid-template-columns:1fr 1fr;gap:14px 18px;}
+.nx-art-card{font-size:13px;}.nx-count-num{font-size:72px;}}
 .nx-ev{font-size:21px;font-weight:700;margin:2px 0 6px;}
 .nx-meta{font-size:14.5px;color:#3A3A3C;line-height:1.7;margin:0 0 6px;}
 .nx-sec{font-size:17px;font-weight:700;margin:26px 0 10px;padding:0 0 6px;border-bottom:2px solid #1D1D1F;}
@@ -568,7 +588,7 @@ gtag('config', 'G-C2GC7K3Q5D');
 <div class="fighter-profile">
 <h2>プロフィール</h2>
 <table class="profile-t">
-<tr><th>出身地</th><td>ブラジル出身</td><th>生年月日</th><td>1987年3月6日生</td></tr>
+<tr><th>出身地</th><td>ブラジル出身</td><th>生年月日</th><td>1987年3月6日</td></tr>
 <tr><th>身長</th><td>191cm</td><th>リーチ</th><td class="none">―</td></tr>
 <tr><th>体重</th><td>107.0kg</td><th>所属</th><td>Chute Boxe Academy</td></tr>
 <tr><th>X</th><td class="none">―</td><th>Instagram</th><td class="none">―</td></tr>

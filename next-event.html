@@ -273,6 +273,19 @@ header.site .header-in{gap:12px;}
 /* --- fixes 2026-11-28 --- */
 table.bouts td a{color:#0066CC;text-decoration:none;}
 table.bouts td a:hover{text-decoration:underline;}
+.event-art{display:grid;grid-template-columns:340px 1fr;gap:32px;
+align-items:start;margin:16px 0 24px;}
+.event-art.no-poster{grid-template-columns:1fr;}
+.event-art .art-poster{display:block;width:100%;height:auto;border-radius:12px;}
+.event-art .art-winners svg{width:100%;height:auto;display:block;
+border-radius:12px;background:#fffefa;}
+@media (max-width:699px){.event-art{grid-template-columns:1fr;}
+.event-art .art-winners{display:none;}
+.event-art .art-poster{max-width:300px;margin:0 auto;}}
+.result-overview.has-art{display:flex;gap:24px;align-items:center;}
+.result-overview.has-art img{width:180px;height:180px;object-fit:contain;flex:none;background:#FFFFFF;border-radius:8px;}
+@media (max-width:699px){.result-overview.has-art{flex-direction:column;align-items:stretch;}
+.result-overview.has-art img{width:150px;height:150px;margin:0 auto;}}
 .result-overview dd a{color:#0066CC;text-decoration:none;}
 .result-overview dd a:hover{text-decoration:underline;}
 .event-notes{margin:28px 0 8px;background:#F5F5F7;border-radius:14px;padding:16px 18px;}
@@ -327,6 +340,22 @@ table.cal th,table.cal td{border:1px solid #E8E8ED;padding:5px 6px;vertical-alig
 table.cal .ev-item{display:block;margin-top:2px;overflow-wrap:anywhere;word-break:break-word;}
 /* callout maps v3.2 (batch 12) */
 .jm-fig{max-width:660px;margin:0 auto;}
+.nx-art{display:grid;grid-template-columns:400px 1fr;gap:36px;background:#fffefa;
+border:1px solid #E8E8ED;border-radius:16px;padding:28px;margin:14px 0 26px;}
+.nx-art-venue{width:100%;height:auto;display:block;}
+.nx-art-title{font-size:44px;font-weight:700;line-height:1.08;margin:14px 0 8px;}
+.nx-art-meta{font-size:14px;letter-spacing:2px;color:#6E6E73;line-height:1.8;}
+.nx-count{display:flex;align-items:center;gap:14px;margin-top:18px;}
+.nx-count-num{font-size:96px;font-weight:700;line-height:1;}
+.nx-count-lab{font-size:26px;font-weight:700;line-height:1.15;letter-spacing:2px;}
+.nx-art-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;align-content:start;}
+.nx-art-card{font-size:15px;font-weight:700;line-height:1.5;}
+.nx-art-card.title{border-left:4px solid #D9AE36;padding-left:10px;}
+.nx-art-card a{color:#1D1D1F;text-decoration:none;}
+.nx-art-card a:hover{text-decoration:underline;}
+@media (max-width:899px){.nx-art{grid-template-columns:1fr;padding:20px;}
+.nx-art-cards{grid-template-columns:1fr 1fr;gap:14px 18px;}
+.nx-art-card{font-size:13px;}.nx-count-num{font-size:72px;}}
 .nx-ev{font-size:21px;font-weight:700;margin:2px 0 6px;}
 .nx-meta{font-size:14.5px;color:#3A3A3C;line-height:1.7;margin:0 0 6px;}
 .nx-sec{font-size:17px;font-weight:700;margin:26px 0 10px;padding:0 0 6px;border-bottom:2px solid #1D1D1F;}
@@ -538,6 +567,7 @@ gtag('config', 'G-C2GC7K3Q5D');
     </header>
 <main class="wrap">
 <h1>Next Event<span class="h1-jp">次回大会</span></h1>
+<div class="nx-art"><div><img class="nx-art-venue" src="venue-art/vantelin-dome-nagoya.webp" alt="バンテリンドーム ナゴヤ"><div class="nx-art-title">SUPER RIZIN.6</div><div class="nx-art-meta">DEC 31, 2026<br>バンテリンドーム ナゴヤ</div><div class="nx-count"><span class="nx-count-num" id="nx-count-num">–</span><span class="nx-count-lab">DAYS<br>TO GO</span></div></div><div class="nx-art-cards"><div class="nx-art-card title"><a href="fighters/shaidulloev-razhabali.html">RAZHABALI SHAIDULLOEV</a><br>VS. <a href="fighters/akimoto-kyoma.html">KYOMA AKIMOTO</a></div><div class="nx-art-card"><a href="fighters/gustavo-luiz.html">LUIZ GUSTAVO</a><br>VS. <a href="fighters/asakura-mikuru.html">MIKURU ASAKURA</a></div><div class="nx-art-card"><a href="fighters/aoki-shinya.html">SHINYA AOKI</a><br>VS. <a href="fighters/sakuraba-taisei.html">TAISEI SAKURABA</a></div><div class="nx-art-card title"><a href="fighters/sabatello-danny.html">DANNY SABATELLO</a><br>VS. <a href="fighters/tilenov-yrysbek.html">YRYSBEK TILENOV</a></div><div class="nx-art-card"><a href="fighters/suzuki-chihiro.html">CHIHIRO SUZUKI</a><br>VS. <a href="fighters/man-ya.html">YA-MAN</a></div><div class="nx-art-card title"><a href="fighters/oshima-saori.html">SAORI OSHIMA</a><br>VS. <a href="fighters/kuziutina-natalia.html">NATALIA KUZIUTINA</a></div><div class="nx-art-card"><a href="fighters/koike-kleber.html">KLEBER KOIKE</a><br>VS. <a href="fighters/yasui-hyuma.html">HYUMA YASUI</a></div><div class="nx-art-card"><a href="fighters/torres-jose.html">JOSE TORRES</a><br>VS. <a href="fighters/iamazato-enzo-massami.html">ENZO MASSAMI IAMAZATO </a></div><div class="nx-art-card"><a href="fighters/sudario-tsuyoshi.html">TSUYOSHI SUDARIO</a><br>VS. <a href="fighters/edokpolo-king.html">KING EDOKPOLO</a></div><div class="nx-art-card"><a href="fighters/hiroya.html">HIROYA</a><br>VS. <a href="fighters/hiramoto-joe.html">JOE HIRAMOTO</a></div><div class="nx-art-card"><a href="fighters/hinotori.html">HINOTORI</a><br>VS. <a href="fighters/shinotsuka-tatsuki.html">TATSUKI SHINOTSUKA</a></div><div class="nx-art-card"><a href="fighters/muramoto-yutaro.html">YUTARO MURAMOTO</a><br>VS. <a href="fighters/yamamoto-erson.html">ERSON YAMAMOTO</a></div><div class="nx-art-card"><a href="fighters/tomizawa-daichi.html">DAICHI TOMIZAWA</a><br>VS. DON&#x27;T MIND KAWABATA</div><div class="nx-art-card"><a href="fighters/alanhiroyamaniha.html">ALAN“HIRO”YAMANIHA</a><br>VS. ARIHITO YAMAMOTO</div><div class="nx-art-card"><a href="fighters/hamaguchi-soul.html">SOUL HAMAGUCHI</a><br>VS. <a href="fighters/kobayashi-daisuke.html">DAISUKE KOBAYASHI</a></div><div class="nx-art-card"><a href="fighters/inada-masashi.html">MASASHI INADA</a><br>VS. <a href="fighters/kindaichi-kosuke.html">KOSUKE KINDAICHI</a></div><div class="nx-art-card">CHRISTIAN AKIRA MATSUO<br>VS. SORA KANEKO</div><div class="nx-art-card"><a href="fighters/izawa-seika.html">SEIKA IZAWA</a><br>VS. TBA</div></div></div><script>(function(){var t=new Date("2026-12-31T00:00:00+09:00");var n=new Date();var d=Math.ceil((t-n)/86400000);var el=document.getElementById("nx-count-num");if(el){el.textContent=d>0?d:0;}})();</script>
 <p class="nx-ev">超RIZIN.6 師走の尾張名古屋下剋上祭り</p>
 <p class="nx-meta">開催日：2026年12月31日（木）<br>会場：<a href="venues/vantelin-dome-nagoya.html">バンテリンドーム ナゴヤ</a><br>11:00開場 / 13:00開始（予定）</p>
 <div class="nx-card"><p class="nx-rule">MMAルール 66.0kg契約 5分3R</p><p class="nx-note">RIZINフェザー級タイトルマッチ</p><div class="nx-vs-row"><div class="nx-f"><div class="nx-name"><a href="fighters/shaidulloev-razhabali.html">ラジャブアリ・シェイドゥラエフ</a></div><div class="nx-rec">RIZIN戦績 8勝0敗<br>勝率 100.0% ・ フィニッシュ率 87.5%</div><div class="nx-ff"><a href="https://youtu.be/hR6WVIFazho?si=4WraMSEhGsdgT3pI" target="_blank" rel="noopener">▶ Full Fight vs AJ・マッキー（超RIZIN.5 浪速の超復活祭り）</a></div><div class="nx-ff"><a href="https://youtu.be/Aijo5bLVhfk?si=g6W4LtRHKuiaKltf" target="_blank" rel="noopener">▶ Full Fight vs 久保優太（RIZIN LANDMARK 13）</a></div></div><div class="nx-vs">vs</div><div class="nx-f"><div class="nx-name"><a href="fighters/akimoto-kyoma.html">秋元強真</a></div><div class="nx-rec">RIZIN戦績 8勝1敗<br>勝率 88.9% ・ フィニッシュ率 62.5%</div><div class="nx-ff"><a href="https://youtu.be/wgHvErGwjzM?si=cZKHmazjfNPipohm" target="_blank" rel="noopener">▶ Full Fight vs パッチー・ミックス（RIZIN.52）</a></div><div class="nx-ff"><a href="https://youtu.be/A6rMvBo3t8g?si=yo7g8qh4qamisgks" target="_blank" rel="noopener">▶ Full Fight vs 新居すぐる（RIZIN 師走の超強者祭り）</a></div></div></div></div>

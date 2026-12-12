@@ -273,6 +273,10 @@ header.site .header-in{gap:12px;}
 /* --- fixes 2026-11-28 --- */
 table.bouts td a{color:#0066CC;text-decoration:none;}
 table.bouts td a:hover{text-decoration:underline;}
+.result-overview.has-art{display:flex;gap:24px;align-items:center;}
+.result-overview.has-art img{width:180px;height:180px;object-fit:contain;flex:none;background:#FFFFFF;border-radius:8px;}
+@media (max-width:699px){.result-overview.has-art{flex-direction:column;align-items:stretch;}
+.result-overview.has-art img{width:150px;height:150px;margin:0 auto;}}
 .result-overview dd a{color:#0066CC;text-decoration:none;}
 .result-overview dd a:hover{text-decoration:underline;}
 .event-notes{margin:28px 0 8px;background:#F5F5F7;border-radius:14px;padding:16px 18px;}
@@ -316,7 +320,7 @@ gtag('config', 'G-C2GC7K3Q5D');
 <p style="margin:0 0 32px;"><a class="chev-link" href="index.html">‹ 大会一覧へ戻る</a></p>
 <article class="result-block" id="result-super5">
           <h3>超RIZIN.5 浪速の超復活祭り</h3>
-          <div class="result-overview">
+          <div class="result-overview has-art"><img src="posters/super-rizin-5-a.webp" alt="超RIZIN.5 浪速の超復活祭り 大会データアート" loading="lazy">
             <dl>
               <dt>開催日</dt><dd>2026年9月10日（木）</dd>
               <dt>会場</dt><dd><a href="venues/kyocera-dome-osaka.html">京セラドーム大阪（大阪府大阪市）</a></dd>

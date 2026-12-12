@@ -273,6 +273,15 @@ header.site .header-in{gap:12px;}
 /* --- fixes 2026-11-28 --- */
 table.bouts td a{color:#0066CC;text-decoration:none;}
 table.bouts td a:hover{text-decoration:underline;}
+.event-art{margin:16px 0 24px;}
+.event-art svg{width:100%;height:auto;display:block;border-radius:12px;}
+.event-art .art-sp{display:none;}
+@media (max-width:699px){.event-art .art-pc{display:none;}
+.event-art .art-sp{display:block;}}
+.result-overview.has-art{display:flex;gap:24px;align-items:center;}
+.result-overview.has-art img{width:180px;height:180px;object-fit:contain;flex:none;background:#FFFFFF;border-radius:8px;}
+@media (max-width:699px){.result-overview.has-art{flex-direction:column;align-items:stretch;}
+.result-overview.has-art img{width:150px;height:150px;margin:0 auto;}}
 .result-overview dd a{color:#0066CC;text-decoration:none;}
 .result-overview dd a:hover{text-decoration:underline;}
 .event-notes{margin:28px 0 8px;background:#F5F5F7;border-radius:14px;padding:16px 18px;}
@@ -512,9 +521,12 @@ table.lb td.name{font-weight:600;}
 .fighter-art svg{display:block;width:100%;height:auto;}
 .fighter-profile{flex:1;min-width:0;}
 .fighter-profile h2{margin-top:0;}
+.fighter-art .art-sp{display:none;}
 @media (max-width:899px){
-.fighter-head{flex-direction:column;align-items:center;}
-.fighter-art{flex:none;width:240px;}
+.fighter-head{flex-direction:column;align-items:stretch;}
+.fighter-art{flex:none;width:100%;}
+.fighter-art .art-pc{display:none;}
+.fighter-art .art-sp{display:block;}
 .fighter-profile{width:100%;}
 }
 </style>
@@ -552,7 +564,7 @@ gtag('config', 'G-C2GC7K3Q5D');
 <a class="back-link" href="../fighters.html">‹ Fightersへ戻る</a>
 <h1>C.B.ダラウェイ</h1>
 <div class="fighter-head">
-<div class="fighter-art"><svg viewBox="0 0 240 360" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="C.B.DOLLAWAY fighter art"><rect width="240" height="360" fill="#F1EFE8"/><text x="16" y="23" font-size="8" letter-spacing="1.5" fill="#20211F">USA</text><text x="13" y="86" font-size="27" font-weight="700" letter-spacing="-2.5" fill="#20211F">C.B.DOLLAWAY</text><rect x="16" y="140.00" width="208" height="143.00" fill="#242523"/><text x="24" y="225.9" font-size="40" font-weight="700" letter-spacing="-1.5" fill="#F1EFE8">01</text><text x="216" y="214.5" text-anchor="end" font-size="8" letter-spacing="1.5" fill="#F1EFE8">LOSS</text><text x="16" y="300" font-size="9" font-weight="700" letter-spacing="0.5" fill="#20211F">0 W / 1 L / 0 NC</text><text x="224" y="300" text-anchor="end" font-size="9" letter-spacing="0.5" fill="#20211F">1 FIGHTS</text><line x1="16" y1="309" x2="224" y2="309" stroke="#20211F" stroke-width="0.6"/><text x="16" y="322" font-size="8" letter-spacing="1" fill="#20211F">FINISHES 0</text><text x="224" y="322" text-anchor="end" font-size="8" letter-spacing="1" fill="#20211F">FINISH RATE —</text><text x="16" y="344" font-size="7.5" fill="#20211F">@cbdollaway  @cbdollaway</text><image href="../ncdd-logo.png" x="170" y="332" width="54" height="19.4"/></svg></div>
+<div class="fighter-art"><div class="art-pc"><svg viewBox="0 0 240 360" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="C.B.DOLLAWAY fighter art"><rect width="240" height="360" fill="#F1EFE8"/><text x="16" y="23" font-size="8" letter-spacing="1.5" fill="#20211F">USA</text><text x="13" y="86" font-size="27" font-weight="700" letter-spacing="-2.5" fill="#20211F">C.B.DOLLAWAY</text><rect x="16" y="140.00" width="208" height="143.00" fill="#242523"/><text x="24" y="225.9" font-size="40" font-weight="700" letter-spacing="-1.5" fill="#F1EFE8">01</text><text x="216" y="214.5" text-anchor="end" font-size="8" letter-spacing="1.5" fill="#F1EFE8">LOSS</text><text x="16" y="300" font-size="9" font-weight="700" letter-spacing="0.5" fill="#20211F">0 W / 1 L / 0 NC</text><text x="224" y="300" text-anchor="end" font-size="9" letter-spacing="0.5" fill="#20211F">1 FIGHTS</text><line x1="16" y1="309" x2="224" y2="309" stroke="#20211F" stroke-width="0.6"/><text x="16" y="322" font-size="8" letter-spacing="1" fill="#20211F">FINISHES 0</text><text x="224" y="322" text-anchor="end" font-size="8" letter-spacing="1" fill="#20211F">FINISH RATE —</text><text x="16" y="344" font-size="7.5" fill="#20211F">@cbdollaway  @cbdollaway</text><image href="../ncdd-logo.png" x="170" y="332" width="54" height="19.4"/></svg></div><div class="art-sp"><svg viewBox="0 0 1600 560" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="C.B.DOLLAWAY fighter art"><rect width="1600" height="560" fill="#F1EFE8"/><text x="48" y="72" font-size="26" letter-spacing="5" fill="#20211F">USA</text><text x="44" y="240" font-size="70" font-weight="700" letter-spacing="-3" fill="#20211F">C.B.DOLLAWAY</text><rect x="680.0" y="48" width="872.0" height="380" fill="#242523"/><text x="1116" y="248" text-anchor="middle" font-size="92" font-weight="700" letter-spacing="-3" fill="#F1EFE8">01</text><text x="1116" y="400" text-anchor="middle" font-size="24" letter-spacing="4" fill="#F1EFE8">LOSS</text><text x="48" y="500" font-size="30" font-weight="700" letter-spacing="1" fill="#20211F">0 W / 1 L / 0 NC</text><text x="680" y="500" font-size="26" letter-spacing="2" fill="#20211F">1 FIGHTS</text><text x="980" y="500" font-size="26" letter-spacing="2" fill="#20211F">FINISHES 0</text><text x="1552" y="500" text-anchor="end" font-size="26" letter-spacing="2" fill="#20211F">FINISH RATE —</text><line x1="48" y1="462" x2="1552" y2="462" stroke="#20211F" stroke-width="1.6"/><image href="../ncdd-logo.png" x="1408" y="505" width="144" height="51.7"/></svg></div></div>
 <div class="fighter-profile">
 <h2>プロフィール</h2>
 <table class="profile-t">

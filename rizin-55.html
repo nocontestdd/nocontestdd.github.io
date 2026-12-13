@@ -352,15 +352,35 @@ gtag('config', 'G-C2GC7K3Q5D');
 <style>
 .gallery-sec{margin:0 0 40px;}
 .gallery-sec h2{font-size:24px;font-weight:600;margin:0 0 14px;}
-.gallery-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
--webkit-overflow-scrolling:touch;padding:2px 2px 14px;margin:0 -2px;}
-.gallery-card{flex:0 0 min(340px,78%);scroll-snap-align:start;display:block;
+.gallery-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+-webkit-overflow-scrolling:touch;padding:2px;margin:0 -2px;}
+.gallery-card{flex:0 0 min(280px,68%);scroll-snap-align:start;display:block;
 border:0;outline:0;text-decoration:none;background:#F5F5F7;border-radius:16px;overflow:hidden;}
 .gallery-card img{width:100%;height:auto;display:block;border:0;}
 .event-gallery{border-top:1px solid #E8E8ED;margin:36px 0 8px;padding-top:24px;}
+
+.nc-carousel{position:relative;}
+.nc-carousel-track{scrollbar-width:none;-ms-overflow-style:none;}
+.nc-carousel-track::-webkit-scrollbar{display:none;width:0;height:0;}
+.nc-carousel-btn{position:absolute;top:50%;z-index:4;width:44px;height:68px;
+padding:0;border:0;background:transparent;cursor:pointer;
+transform:translateY(-50%);-webkit-tap-highlight-color:transparent;}
+.nc-carousel-prev{left:0;}
+.nc-carousel-next{right:0;}
+.nc-carousel-btn svg{display:block;width:34px;height:58px;margin:auto;overflow:visible;}
+.nc-carousel-btn path{fill:rgba(174,174,178,.50);stroke:rgba(174,174,178,.50);
+stroke-width:9px;stroke-linejoin:round;transition:fill .18s ease,stroke .18s ease;}
+.nc-carousel-btn:hover path,.nc-carousel-btn:focus-visible path{
+fill:rgba(142,142,147,.72);stroke:rgba(142,142,147,.72);}
+.nc-carousel-btn:focus-visible{outline:2px solid rgba(0,113,227,.55);outline-offset:-4px;border-radius:999px;}
+.nc-carousel-btn[disabled]{opacity:.18;pointer-events:none;}
+.nc-carousel-btn[hidden]{display:none;}
+@media(max-width:700px){.nc-carousel-btn{width:40px;height:62px;}
+.nc-carousel-btn svg{width:30px;height:52px;}}
 </style>
 <section class="event-gallery" aria-label="Gallery">
-<div class="gallery-track">
+<div class="nc-carousel" data-nc-carousel>
+<div class="gallery-track nc-carousel-track">
 <a class="gallery-card" href="https://suzuri.jp/nocontestdd/21687162/big-hoodie/m/white" target="_blank" rel="noopener"><img src="gallery/055-01-big-hoodie-white.webp" alt="RIZIN.55 055-01" loading="lazy"></a>
 <a class="gallery-card" href="https://suzuri.jp/nocontestdd/21687162/heavyweight-hoodie/l/offwhite" target="_blank" rel="noopener"><img src="gallery/055-01-heavyweight-hoodie-offwhite.webp" alt="RIZIN.55 055-01" loading="lazy"></a>
 <a class="gallery-card" href="https://suzuri.jp/nocontestdd/21687408/heavyweight-hoodie/l/black" target="_blank" rel="noopener"><img src="gallery/055-02-heavyweight-hoodie-black.webp" alt="RIZIN.55 055-02" loading="lazy"></a>
@@ -374,7 +394,41 @@ border:0;outline:0;text-decoration:none;background:#F5F5F7;border-radius:16px;ov
 <a class="gallery-card" href="https://suzuri.jp/nocontestdd/21687162/heavyweight-t-shirt/l/white" target="_blank" rel="noopener"><img src="gallery/055-01-heavyweight-t-shirt-white.webp" alt="RIZIN.55 055-01" loading="lazy"></a>
 <a class="gallery-card" href="https://suzuri.jp/nocontestdd/21687408/heavyweight-t-shirt/l/black" target="_blank" rel="noopener"><img src="gallery/055-02-heavyweight-t-shirt-black.webp" alt="RIZIN.55 055-02" loading="lazy"></a>
 </div>
+<button class="nc-carousel-btn nc-carousel-prev" type="button" aria-label="RIZIN.55 Galleryを左へスクロール"><svg viewBox="0 0 34 58" aria-hidden="true" focusable="false"><path d="M29 7 L10 29 L29 51 Z"></path></svg></button>
+<button class="nc-carousel-btn nc-carousel-next" type="button" aria-label="RIZIN.55 Galleryを右へスクロール"><svg viewBox="0 0 34 58" aria-hidden="true" focusable="false"><path d="M5 7 L24 29 L5 51 Z"></path></svg></button>
+</div>
 </section>
+<script>
+(function(){
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-nc-carousel]').forEach(function(root){
+    var track = root.querySelector('.nc-carousel-track');
+    var prev = root.querySelector('.nc-carousel-prev');
+    var next = root.querySelector('.nc-carousel-next');
+    if(!track || !prev || !next) return;
+    function update(){
+      var max = Math.max(0, track.scrollWidth - track.clientWidth);
+      var noOverflow = max <= 2;
+      prev.hidden = noOverflow;
+      next.hidden = noOverflow;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max - 2;
+    }
+    function move(dir){
+      track.scrollBy({left: dir * Math.max(240, track.clientWidth * .82),
+                      behavior: reduceMotion ? 'auto' : 'smooth'});
+    }
+    prev.addEventListener('click', function(){ move(-1); });
+    next.addEventListener('click', function(){ move(1); });
+    track.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    if(window.ResizeObserver) new ResizeObserver(update).observe(track);
+    update();
+    window.setTimeout(update, 250);
+  });
+})();
+</script>
 <p style="margin:0 0 32px;"><a class="chev-link" href="events.html">‹ 大会一覧へ戻る</a></p>
 </main>
 <footer class="site">

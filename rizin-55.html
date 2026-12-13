@@ -259,17 +259,6 @@ header.site .header-in{gap:12px;}
 .search-row input{border:0;background:transparent;font-size:15px;font-family:inherit;width:100%;outline:none;color:#1D1D1F;}
 .chev-link{color:#0066CC;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;gap:2px;}
 .chev-link:hover{text-decoration:underline;}
-.merch-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;-webkit-overflow-scrolling:touch;}
-.merch-card{flex:0 0 300px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #E8E8ED;border-radius:18px;padding:20px;box-sizing:border-box;}
-.merch-card .merch-art{background:#F5F5F7;border-radius:12px;padding:8px;margin-bottom:14px;}
-.merch-card .color-dots{display:flex;gap:8px;margin:0 0 12px;}
-.merch-card .color-dot{width:22px;height:22px;border-radius:50%;border:1px solid #D2D2D7;cursor:pointer;padding:0;}
-.merch-card .color-dot[aria-pressed="true"]{outline:2px solid #0071E3;outline-offset:2px;}
-.merch-card .merch-name{font-weight:700;font-size:16px;margin:0 0 6px;}
-.merch-card .merch-desc{font-size:13.5px;color:#6E6E73;margin:0 0 10px;line-height:1.6;}
-.merch-card .merch-price{font-size:14px;margin:0 0 14px;}
-.merch-buy{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 22px;border-radius:980px;border:1px solid #0071E3;background:#0071E3;color:#FFFFFF;font-size:14.5px;font-family:inherit;cursor:pointer;}
-.merch-buy:disabled{background:#FFFFFF;color:#86868B;border-color:#D2D2D7;cursor:default;}
 /* --- fixes 2026-11-28 --- */
 table.bouts td a{color:#0066CC;text-decoration:none;}
 table.bouts td a:hover{text-decoration:underline;}
@@ -321,7 +310,7 @@ gtag('config', 'G-C2GC7K3Q5D');
 <a href="birthdays.html">Birthdays</a>
 <a href="venues.html">Venues</a>
 <a href="calendar.html">Calendar</a>
-<a href="index.html#merch">Merch</a>
+<a href="gallery.html">Gallery</a>
 <a href="search.html" class="nav-search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></a></nav>
       </div>
     </header>
@@ -360,6 +349,23 @@ gtag('config', 'G-C2GC7K3Q5D');
             </tbody>
           </table>
         </article>
+<style>
+.gallery-sec{margin:0 0 40px;}
+.gallery-sec h2{font-size:24px;font-weight:600;margin:0 0 14px;}
+.gallery-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+-webkit-overflow-scrolling:touch;padding:2px 2px 14px;margin:0 -2px;}
+.gallery-card{flex:0 0 min(340px,78%);scroll-snap-align:start;display:block;
+border:0;outline:0;text-decoration:none;background:#F5F5F7;border-radius:16px;overflow:hidden;}
+.gallery-card img{width:100%;height:auto;display:block;border:0;}
+.event-gallery{border-top:1px solid #E8E8ED;margin:36px 0 8px;padding-top:24px;}
+</style>
+<section class="event-gallery" aria-label="Gallery">
+<div class="gallery-track">
+<a class="gallery-card" href="https://suzuri.jp/nocontestdd/21687162/big-hoodie/m/white" target="_blank" rel="noopener"><img src="gallery/055-01-big-hoodie-white.webp" alt="RIZIN.55 055-01" loading="lazy"></a>
+<a class="gallery-card" href="https://suzuri.jp/nocontestdd/21687162/heavyweight-hoodie/l/offwhite" target="_blank" rel="noopener"><img src="gallery/055-01-heavyweight-hoodie-offwhite.webp" alt="RIZIN.55 055-01" loading="lazy"></a>
+<a class="gallery-card" href="https://suzuri.jp/nocontestdd/21687408/heavyweight-hoodie/l/black" target="_blank" rel="noopener"><img src="gallery/055-02-heavyweight-hoodie-black.webp" alt="RIZIN.55 055-02" loading="lazy"></a>
+</div>
+</section>
 <p style="margin:0 0 32px;"><a class="chev-link" href="index.html">‹ 大会一覧へ戻る</a></p>
 </main>
 <footer class="site">

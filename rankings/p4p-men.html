@@ -259,20 +259,22 @@ header.site .header-in{gap:12px;}
 .search-row input{border:0;background:transparent;font-size:15px;font-family:inherit;width:100%;outline:none;color:#1D1D1F;}
 .chev-link{color:#0066CC;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;gap:2px;}
 .chev-link:hover{text-decoration:underline;}
-.merch-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;-webkit-overflow-scrolling:touch;}
-.merch-card{flex:0 0 300px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #E8E8ED;border-radius:18px;padding:20px;box-sizing:border-box;}
-.merch-card .merch-art{background:#F5F5F7;border-radius:12px;padding:8px;margin-bottom:14px;}
-.merch-card .color-dots{display:flex;gap:8px;margin:0 0 12px;}
-.merch-card .color-dot{width:22px;height:22px;border-radius:50%;border:1px solid #D2D2D7;cursor:pointer;padding:0;}
-.merch-card .color-dot[aria-pressed="true"]{outline:2px solid #0071E3;outline-offset:2px;}
-.merch-card .merch-name{font-weight:700;font-size:16px;margin:0 0 6px;}
-.merch-card .merch-desc{font-size:13.5px;color:#6E6E73;margin:0 0 10px;line-height:1.6;}
-.merch-card .merch-price{font-size:14px;margin:0 0 14px;}
-.merch-buy{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 22px;border-radius:980px;border:1px solid #0071E3;background:#0071E3;color:#FFFFFF;font-size:14.5px;font-family:inherit;cursor:pointer;}
-.merch-buy:disabled{background:#FFFFFF;color:#86868B;border-color:#D2D2D7;cursor:default;}
 /* --- fixes 2026-11-28 --- */
 table.bouts td a{color:#0066CC;text-decoration:none;}
 table.bouts td a:hover{text-decoration:underline;}
+.event-art{display:grid;grid-template-columns:340px 1fr;gap:32px;
+align-items:start;margin:16px 0 24px;}
+.event-art.no-poster{grid-template-columns:1fr;}
+.event-art .art-poster{display:block;width:100%;height:auto;border-radius:12px;}
+.event-art .art-winners svg{width:100%;height:auto;display:block;
+border-radius:12px;background:#fffefa;}
+@media (max-width:699px){.event-art{grid-template-columns:1fr;}
+.event-art .art-winners{display:none;}
+.event-art .art-poster{max-width:300px;margin:0 auto;}}
+.result-overview.has-art{display:flex;gap:24px;align-items:center;}
+.result-overview.has-art img{width:180px;height:180px;object-fit:contain;flex:none;background:#FFFFFF;border-radius:8px;}
+@media (max-width:699px){.result-overview.has-art{flex-direction:column;align-items:stretch;}
+.result-overview.has-art img{width:150px;height:150px;margin:0 auto;}}
 .result-overview dd a{color:#0066CC;text-decoration:none;}
 .result-overview dd a:hover{text-decoration:underline;}
 .event-notes{margin:28px 0 8px;background:#F5F5F7;border-radius:14px;padding:16px 18px;}
@@ -532,7 +534,7 @@ gtag('config', 'G-C2GC7K3Q5D');
 <a href="../birthdays.html">Birthdays</a>
 <a href="../venues.html">Venues</a>
 <a href="../calendar.html">Calendar</a>
-<a href="../index.html#merch">Merch</a>
+<a href="../gallery.html">Gallery</a>
 <a href="../search.html" class="nav-search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></a></nav>
       </div>
     </header>

@@ -359,24 +359,23 @@ border:0;outline:0;text-decoration:none;background:#F5F5F7;border-radius:16px;ov
 .gallery-card img{width:100%;height:auto;display:block;border:0;}
 .event-gallery{border-top:1px solid #E8E8ED;margin:36px 0 8px;padding-top:24px;}
 
-.nc-carousel{position:relative;}
 .nc-carousel-track{scrollbar-width:none;-ms-overflow-style:none;}
 .nc-carousel-track::-webkit-scrollbar{display:none;width:0;height:0;}
-.nc-carousel-btn{position:absolute;top:50%;z-index:4;width:44px;height:68px;
-padding:0;border:0;background:transparent;cursor:pointer;
-transform:translateY(-50%);-webkit-tap-highlight-color:transparent;}
-.nc-carousel-prev{left:0;}
-.nc-carousel-next{right:0;}
-.nc-carousel-btn svg{display:block;width:34px;height:58px;margin:auto;overflow:visible;}
-.nc-carousel-btn path{fill:rgba(174,174,178,.50);stroke:rgba(174,174,178,.50);
-stroke-width:9px;stroke-linejoin:round;transition:fill .18s ease,stroke .18s ease;}
-.nc-carousel-btn:hover path,.nc-carousel-btn:focus-visible path{
-fill:rgba(142,142,147,.72);stroke:rgba(142,142,147,.72);}
-.nc-carousel-btn:focus-visible{outline:2px solid rgba(0,113,227,.55);outline-offset:-4px;border-radius:999px;}
-.nc-carousel-btn[disabled]{opacity:.18;pointer-events:none;}
-.nc-carousel-btn[hidden]{display:none;}
-@media(max-width:700px){.nc-carousel-btn{width:40px;height:62px;}
-.nc-carousel-btn svg{width:30px;height:52px;}}
+.nc-carousel-controls{display:flex;justify-content:flex-end;gap:12px;margin-top:12px;}
+.nc-carousel-controls[hidden]{display:none;}
+.nc-carousel-btn{appearance:none;-webkit-appearance:none;width:44px;height:44px;
+padding:0;border:0;border-radius:50%;background:#E8E8ED;color:#1D1D1F;
+cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+transition:background-color .18s ease,color .18s ease,opacity .18s ease;
+-webkit-tap-highlight-color:transparent;}
+.nc-carousel-btn:hover{background:#DCDCE1;}
+.nc-carousel-btn:active{background:#D2D2D7;}
+.nc-carousel-btn:focus-visible{outline:2px solid #0071E3;outline-offset:2px;}
+.nc-carousel-btn svg{display:block;width:18px;height:18px;}
+.nc-carousel-btn path{fill:none;stroke:currentColor;stroke-width:2.4px;
+stroke-linecap:round;stroke-linejoin:round;}
+.nc-carousel-btn[disabled]{color:#AEAEB2;cursor:default;pointer-events:none;}
+.nc-carousel-btn[disabled]:hover{background:#E8E8ED;}
 </style>
 <section class="event-gallery" aria-label="Gallery">
 <div class="nc-carousel" data-nc-carousel>
@@ -394,8 +393,10 @@ fill:rgba(142,142,147,.72);stroke:rgba(142,142,147,.72);}
 <a class="gallery-card" href="https://suzuri.jp/nocontestdd/21687162/heavyweight-t-shirt/l/white" target="_blank" rel="noopener"><img src="gallery/055-01-heavyweight-t-shirt-white.webp" alt="RIZIN.55 055-01" loading="lazy"></a>
 <a class="gallery-card" href="https://suzuri.jp/nocontestdd/21687408/heavyweight-t-shirt/l/black" target="_blank" rel="noopener"><img src="gallery/055-02-heavyweight-t-shirt-black.webp" alt="RIZIN.55 055-02" loading="lazy"></a>
 </div>
-<button class="nc-carousel-btn nc-carousel-prev" type="button" aria-label="RIZIN.55 Galleryを左へスクロール"><svg viewBox="0 0 34 58" aria-hidden="true" focusable="false"><path d="M29 7 L10 29 L29 51 Z"></path></svg></button>
-<button class="nc-carousel-btn nc-carousel-next" type="button" aria-label="RIZIN.55 Galleryを右へスクロール"><svg viewBox="0 0 34 58" aria-hidden="true" focusable="false"><path d="M5 7 L24 29 L5 51 Z"></path></svg></button>
+<div class="nc-carousel-controls">
+<button class="nc-carousel-btn nc-carousel-prev" type="button" aria-label="RIZIN.55 Galleryを左へスクロール"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M11.5 3.5 L6 9 L11.5 14.5"></path></svg></button>
+<button class="nc-carousel-btn nc-carousel-next" type="button" aria-label="RIZIN.55 Galleryを右へスクロール"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M6.5 3.5 L12 9 L6.5 14.5"></path></svg></button>
+</div>
 </div>
 </section>
 <script>
@@ -404,14 +405,13 @@ fill:rgba(142,142,147,.72);stroke:rgba(142,142,147,.72);}
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-nc-carousel]').forEach(function(root){
     var track = root.querySelector('.nc-carousel-track');
+    var controls = root.querySelector('.nc-carousel-controls');
     var prev = root.querySelector('.nc-carousel-prev');
     var next = root.querySelector('.nc-carousel-next');
-    if(!track || !prev || !next) return;
+    if(!track || !controls || !prev || !next) return;
     function update(){
       var max = Math.max(0, track.scrollWidth - track.clientWidth);
-      var noOverflow = max <= 2;
-      prev.hidden = noOverflow;
-      next.hidden = noOverflow;
+      controls.hidden = max <= 2;
       prev.disabled = track.scrollLeft <= 2;
       next.disabled = track.scrollLeft >= max - 2;
     }

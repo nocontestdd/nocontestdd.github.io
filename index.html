@@ -259,25 +259,18 @@ header.site .header-in{gap:12px;}
 .search-row input{border:0;background:transparent;font-size:15px;font-family:inherit;width:100%;outline:none;color:#1D1D1F;}
 .chev-link{color:#0066CC;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;gap:2px;}
 .chev-link:hover{text-decoration:underline;}
-.merch-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;-webkit-overflow-scrolling:touch;}
-.merch-card{flex:0 0 300px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #E8E8ED;border-radius:18px;padding:20px;box-sizing:border-box;}
-.merch-card .merch-art{background:#F5F5F7;border-radius:12px;padding:8px;margin-bottom:14px;}
-.merch-card .color-dots{display:flex;gap:8px;margin:0 0 12px;}
-.merch-card .color-dot{width:22px;height:22px;border-radius:50%;border:1px solid #D2D2D7;cursor:pointer;padding:0;}
-.merch-card .color-dot[aria-pressed="true"]{outline:2px solid #0071E3;outline-offset:2px;}
-.merch-card .merch-name{font-weight:700;font-size:16px;margin:0 0 6px;}
-.merch-card .merch-desc{font-size:13.5px;color:#6E6E73;margin:0 0 10px;line-height:1.6;}
-.merch-card .merch-price{font-size:14px;margin:0 0 14px;}
-.merch-buy{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 22px;border-radius:980px;border:1px solid #0071E3;background:#0071E3;color:#FFFFFF;font-size:14.5px;font-family:inherit;cursor:pointer;}
-.merch-buy:disabled{background:#FFFFFF;color:#86868B;border-color:#D2D2D7;cursor:default;}
 /* --- fixes 2026-11-28 --- */
 table.bouts td a{color:#0066CC;text-decoration:none;}
 table.bouts td a:hover{text-decoration:underline;}
-.event-art{margin:16px 0 24px;}
-.event-art svg{width:100%;height:auto;display:block;border-radius:12px;}
-.event-art .art-sp{display:none;}
-@media (max-width:699px){.event-art .art-pc{display:none;}
-.event-art .art-sp{display:block;}}
+.event-art{display:grid;grid-template-columns:340px 1fr;gap:32px;
+align-items:start;margin:16px 0 24px;}
+.event-art.no-poster{grid-template-columns:1fr;}
+.event-art .art-poster{display:block;width:100%;height:auto;border-radius:12px;}
+.event-art .art-winners svg{width:100%;height:auto;display:block;
+border-radius:12px;background:#fffefa;}
+@media (max-width:699px){.event-art{grid-template-columns:1fr;}
+.event-art .art-winners{display:none;}
+.event-art .art-poster{max-width:300px;margin:0 auto;}}
 .result-overview.has-art{display:flex;gap:24px;align-items:center;}
 .result-overview.has-art img{width:180px;height:180px;object-fit:contain;flex:none;background:#FFFFFF;border-radius:8px;}
 @media (max-width:699px){.result-overview.has-art{flex-direction:column;align-items:stretch;}
@@ -317,7 +310,7 @@ gtag('config', 'G-C2GC7K3Q5D');
 <a href="birthdays.html">Birthdays</a>
 <a href="venues.html">Venues</a>
 <a href="calendar.html">Calendar</a>
-<a href="#merch">Merch</a>
+<a href="gallery.html">Gallery</a>
 <a href="search.html" class="nav-search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></a></nav>
       </div>
     </header>
@@ -2416,57 +2409,6 @@ gtag('config', 'G-C2GC7K3Q5D');
 </article>
 </div>
 </section>
-<section class="merch-sec" id="merch" aria-label="グッズ">
-<h2>グッズ</h2>
-<p class="note" style="margin:0 0 24px;">大会タイポグラフィを使ったグッズの試作です（SUZURIでの販売を想定）。色はドットをタップして切り替えます。自動では切り替わりません。販売ページと価格は準備中です。</p>
-<div class="merch-track">
-<article class="merch-card">
-<div class="merch-art">
-<svg viewBox="0 0 340 300" role="img" aria-label="RIZIN.55 タイポグラフィ Tシャツのデザイン画像" style="width:100%;height:auto;display:block;">
-<g class="garment"><path d="M110 60 L55 92 L82 138 L110 124 L110 252 L230 252 L230 124 L258 138 L285 92 L230 60 Q170 88 110 60 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3" stroke-linejoin="round"/></g>
-<text class="m-title" x="170" y="140" text-anchor="middle" font-family="Meiryo,sans-serif" font-size="26" font-weight="700" fill="#1D1D1F">RIZIN.55</text>
-<text class="m-sub" x="170" y="168" text-anchor="middle" font-family="Meiryo,sans-serif" font-size="12" fill="#1D1D1F">2026.11.08 LaLa arena TOKYO-BAY</text>
-<text x="170" y="282" text-anchor="middle" font-family="Meiryo,sans-serif" font-size="11" fill="#86868B">no contest data design</text>
-</svg>
-</div>
-<div class="color-dots" role="group" aria-label="カラーを選ぶ"><button type="button" class="color-dot" data-color="white" data-fill="#FFFFFF" data-stroke="#1D1D1F" data-text="#1D1D1F" style="background:#FFFFFF;" aria-pressed="true" aria-label="ホワイト"></button><button type="button" class="color-dot" data-color="black" data-fill="#1D1D1F" data-stroke="#1D1D1F" data-text="#FFFFFF" style="background:#1D1D1F;" aria-pressed="false" aria-label="ブラック"></button><button type="button" class="color-dot" data-color="gray" data-fill="#D2D2D7" data-stroke="#1D1D1F" data-text="#1D1D1F" style="background:#D2D2D7;" aria-pressed="false" aria-label="ヘザーグレー"></button></div>
-<p class="merch-name">RIZIN.55 タイポグラフィ Tシャツ</p>
-<p class="merch-desc">RIZIN.55の大会概要と勝敗を文字で構成したデザインを、Tシャツの前面に配置した試作です。</p>
-<p class="merch-price">価格：販売準備中</p>
-<button type="button" class="merch-buy" disabled>販売準備中</button>
-</article>
-<article class="merch-card">
-<div class="merch-art">
-<svg viewBox="0 0 340 300" role="img" aria-label="超RIZIN.5 タイポグラフィ パーカーのデザイン画像" style="width:100%;height:auto;display:block;">
-<g class="garment"><path d="M120 78 Q170 34 220 78 L262 104 L282 190 L244 198 L244 256 L96 256 L96 198 L58 190 L78 104 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3" stroke-linejoin="round"/><path d="M132 82 Q170 112 208 82" fill="none" stroke="#1D1D1F" stroke-width="3"/></g>
-<text class="m-title" x="170" y="140" text-anchor="middle" font-family="Meiryo,sans-serif" font-size="26" font-weight="700" fill="#1D1D1F">超RIZIN.5</text>
-<text class="m-sub" x="170" y="168" text-anchor="middle" font-family="Meiryo,sans-serif" font-size="12" fill="#1D1D1F">2026.09.10 京セラドーム大阪</text>
-<text x="170" y="282" text-anchor="middle" font-family="Meiryo,sans-serif" font-size="11" fill="#86868B">no contest data design</text>
-</svg>
-</div>
-<div class="color-dots" role="group" aria-label="カラーを選ぶ"><button type="button" class="color-dot" data-color="white" data-fill="#FFFFFF" data-stroke="#1D1D1F" data-text="#1D1D1F" style="background:#FFFFFF;" aria-pressed="true" aria-label="ホワイト"></button><button type="button" class="color-dot" data-color="black" data-fill="#1D1D1F" data-stroke="#1D1D1F" data-text="#FFFFFF" style="background:#1D1D1F;" aria-pressed="false" aria-label="ブラック"></button><button type="button" class="color-dot" data-color="gray" data-fill="#D2D2D7" data-stroke="#1D1D1F" data-text="#1D1D1F" style="background:#D2D2D7;" aria-pressed="false" aria-label="ヘザーグレー"></button></div>
-<p class="merch-name">超RIZIN.5 タイポグラフィ パーカー</p>
-<p class="merch-desc">超RIZIN.5 浪速の超復活祭りの大会概要と勝敗を文字で構成したデザインを、パーカーの前面に配置した試作です。</p>
-<p class="merch-price">価格：販売準備中</p>
-<button type="button" class="merch-buy" disabled>販売準備中</button>
-</article>
-<article class="merch-card">
-<div class="merch-art">
-<svg viewBox="0 0 340 300" role="img" aria-label="RIZIN.54 タイポグラフィ トートバッグのデザイン画像" style="width:100%;height:auto;display:block;">
-<g class="garment"><path d="M96 108 L244 108 L256 256 L84 256 Z" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3" stroke-linejoin="round"/><path d="M126 108 Q126 62 170 62 Q214 62 214 108" fill="none" stroke="#1D1D1F" stroke-width="5"/></g>
-<text class="m-title" x="170" y="140" text-anchor="middle" font-family="Meiryo,sans-serif" font-size="26" font-weight="700" fill="#1D1D1F">RIZIN.54</text>
-<text class="m-sub" x="170" y="168" text-anchor="middle" font-family="Meiryo,sans-serif" font-size="12" fill="#1D1D1F">2026.08.11 TOYOTA ARENA TOKYO</text>
-<text x="170" y="282" text-anchor="middle" font-family="Meiryo,sans-serif" font-size="11" fill="#86868B">no contest data design</text>
-</svg>
-</div>
-<div class="color-dots" role="group" aria-label="カラーを選ぶ"><button type="button" class="color-dot" data-color="white" data-fill="#FFFFFF" data-stroke="#1D1D1F" data-text="#1D1D1F" style="background:#FFFFFF;" aria-pressed="true" aria-label="ホワイト"></button><button type="button" class="color-dot" data-color="black" data-fill="#1D1D1F" data-stroke="#1D1D1F" data-text="#FFFFFF" style="background:#1D1D1F;" aria-pressed="false" aria-label="ブラック"></button><button type="button" class="color-dot" data-color="gray" data-fill="#D2D2D7" data-stroke="#1D1D1F" data-text="#1D1D1F" style="background:#D2D2D7;" aria-pressed="false" aria-label="ヘザーグレー"></button></div>
-<p class="merch-name">RIZIN.54 タイポグラフィ トートバッグ</p>
-<p class="merch-desc">RIZIN.54の大会概要と勝敗を文字で構成したデザインを、トートバッグの前面に配置した試作です。</p>
-<p class="merch-price">価格：販売準備中</p>
-<button type="button" class="merch-buy" disabled>販売準備中</button>
-</article>
-</div>
-</section>
 </main>
 <footer class="site">
       <div class="wrap">
@@ -2500,22 +2442,6 @@ gtag('config', 'G-C2GC7K3Q5D');
     }
   }
   searchEl.addEventListener('input', function(){ raw = searchEl.value.trim(); q = norm(raw); apply(); });
-  document.querySelectorAll('.merch-card').forEach(function(card){
-    var garmentPaths = card.querySelectorAll('.garment path');
-    var titleEl = card.querySelector('.m-title');
-    var subEl = card.querySelector('.m-sub');
-    card.querySelectorAll('.color-dot').forEach(function(dot){
-      dot.addEventListener('click', function(){
-        garmentPaths.forEach(function(p){
-          if(p.getAttribute('fill') !== 'none'){ p.setAttribute('fill', dot.getAttribute('data-fill')); }
-          p.setAttribute('stroke', dot.getAttribute('data-stroke'));
-        });
-        titleEl.setAttribute('fill', dot.getAttribute('data-text'));
-        subEl.setAttribute('fill', dot.getAttribute('data-text'));
-        card.querySelectorAll('.color-dot').forEach(function(d){ d.setAttribute('aria-pressed', d === dot ? 'true' : 'false'); });
-      });
-    });
-  });
 })();
 </script>
 

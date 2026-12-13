@@ -267,17 +267,6 @@ header.site .header-in{gap:12px;}
 .search-row input{border:0;background:transparent;font-size:15px;font-family:inherit;width:100%;outline:none;color:#1D1D1F;}
 .chev-link{color:#0066CC;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;gap:2px;}
 .chev-link:hover{text-decoration:underline;}
-.merch-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;-webkit-overflow-scrolling:touch;}
-.merch-card{flex:0 0 300px;scroll-snap-align:start;background:#FFFFFF;border:1px solid #E8E8ED;border-radius:18px;padding:20px;box-sizing:border-box;}
-.merch-card .merch-art{background:#F5F5F7;border-radius:12px;padding:8px;margin-bottom:14px;}
-.merch-card .color-dots{display:flex;gap:8px;margin:0 0 12px;}
-.merch-card .color-dot{width:22px;height:22px;border-radius:50%;border:1px solid #D2D2D7;cursor:pointer;padding:0;}
-.merch-card .color-dot[aria-pressed="true"]{outline:2px solid #0071E3;outline-offset:2px;}
-.merch-card .merch-name{font-weight:700;font-size:16px;margin:0 0 6px;}
-.merch-card .merch-desc{font-size:13.5px;color:#6E6E73;margin:0 0 10px;line-height:1.6;}
-.merch-card .merch-price{font-size:14px;margin:0 0 14px;}
-.merch-buy{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 22px;border-radius:980px;border:1px solid #0071E3;background:#0071E3;color:#FFFFFF;font-size:14.5px;font-family:inherit;cursor:pointer;}
-.merch-buy:disabled{background:#FFFFFF;color:#86868B;border-color:#D2D2D7;cursor:default;}
 /* --- fixes 2026-11-28 --- */
 table.bouts td a{color:#0066CC;text-decoration:none;}
 table.bouts td a:hover{text-decoration:underline;}
@@ -353,7 +342,7 @@ a.typo-cap{text-decoration:none;color:inherit;}
 <a href="birthdays.html" class="current" aria-current="page">Birthdays</a>
 <a href="venues.html">Venues</a>
 <a href="calendar.html">Calendar</a>
-<a href="index.html#merch">Merch</a>
+<a href="gallery.html">Gallery</a>
 <a href="search.html" class="nav-search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></a></nav>
       </div>
     </header>
@@ -363,15 +352,11 @@ a.typo-cap{text-decoration:none;color:inherit;}
 <h1>Birthdays</h1>
 <div class="art-banner" id="bdayBanner" role="img" aria-label="誕生日選手の戦績バーコードアート"></div>
 <div class="daynav"><a href="#" id="prevDay">‹ Yesterday</a><a href="#" id="todayLink" style="display:none">Today</a><a href="#" id="nextDay">Tomorrow ›</a></div>
-<div class="today-box" id="todayBox"><h2>今日の誕生日（12月12日）</h2><div class="bcards"><article class="bcard"><h3><a href="fighters/morinaga-yukito.html">森永ユキト</a><span class="bmd">12月12日</span></h3><div class="donut-card"><div class="donut-top"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-hidden="true"><circle cx="52" cy="52" r="40" fill="none" stroke="#0071E3" stroke-width="13" stroke-dasharray="249.3 2.0" stroke-dashoffset="-0.0" transform="rotate(-90 52 52)"/></svg><div><h3>勝敗内訳（MMA全1試合）</h3><div class="donut-legend"><div><span class="sw" style="background:#0071E3"></span>一本勝ち 1（100.0%）</div></div></div></div><table class="rate-t">
+<div class="today-box" id="todayBox"><h2>今日の誕生日（12月13日）</h2><div class="bcards"><article class="bcard"><h3><a href="fighters/umeno-genji.html">梅野源治</a><span class="bmd">12月13日</span></h3><div class="donut-card"><div class="donut-top"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-hidden="true"><circle cx="52" cy="52" r="40" fill="none" stroke="#7FB8F0" stroke-width="13" stroke-dasharray="123.7 127.7" stroke-dashoffset="-0.0" transform="rotate(-90 52 52)"/><circle cx="52" cy="52" r="40" fill="none" stroke="#D13438" stroke-width="13" stroke-dasharray="60.8 190.5" stroke-dashoffset="-125.7" transform="rotate(-90 52 52)"/><circle cx="52" cy="52" r="40" fill="none" stroke="#F3B8B3" stroke-width="13" stroke-dasharray="60.8 190.5" stroke-dashoffset="-188.5" transform="rotate(-90 52 52)"/></svg><div><h3>勝敗内訳（MMA全4試合）</h3><div class="donut-legend"><div><span class="sw" style="background:#7FB8F0"></span>判定勝ち 2（50.0%）</div><div><span class="sw" style="background:#D13438"></span>一本負け 1（25.0%）</div><div><span class="sw" style="background:#F3B8B3"></span>判定負け 1（25.0%）</div></div></div></div><table class="rate-t">
 <tr><th></th><th>KO・TKO</th><th>一本</th><th>判定</th><th>フィニッシュ計</th></tr>
-<tr><th>勝ち（全1勝中）</th><td>0（0.0%）</td><td>1（100.0%）</td><td>0（0.0%）</td><td>1（100.0%）</td></tr>
-<tr><th>負け（全0敗中）</th><td>0（―）</td><td>0（―）</td><td>0（―）</td><td>0（―）</td></tr>
-</table></div></article><article class="bcard"><h3><a href="fighters/sasaki-katsuyoshi.html">佐々木克義</a><span class="bmd">12月12日</span></h3><div class="donut-card"><div class="donut-top"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-hidden="true"><circle cx="52" cy="52" r="40" fill="none" stroke="#D13438" stroke-width="13" stroke-dasharray="249.3 2.0" stroke-dashoffset="-0.0" transform="rotate(-90 52 52)"/></svg><div><h3>勝敗内訳（MMA全1試合）</h3><div class="donut-legend"><div><span class="sw" style="background:#D13438"></span>一本負け 1（100.0%）</div></div></div></div><table class="rate-t">
-<tr><th></th><th>KO・TKO</th><th>一本</th><th>判定</th><th>フィニッシュ計</th></tr>
-<tr><th>勝ち（全0勝中）</th><td>0（―）</td><td>0（―）</td><td>0（―）</td><td>0（―）</td></tr>
-<tr><th>負け（全1敗中）</th><td>0（0.0%）</td><td>1（100.0%）</td><td>0（0.0%）</td><td>1（100.0%）</td></tr>
-</table></div></article><article class="bcard"><h3><a href="fighters/watabe-daiki.html">渡部太基</a><span class="bmd">12月12日</span></h3><p class="def-note">RIZIN戦績 0勝0敗（RIZINでのMMA試合はありません。キックボクシング等の試合のみ）</p></article></div></div>
+<tr><th>勝ち（全2勝中）</th><td>0（0.0%）</td><td>0（0.0%）</td><td>2（100.0%）</td><td>0（0.0%）</td></tr>
+<tr><th>負け（全2敗中）</th><td>0（0.0%）</td><td>1（50.0%）</td><td>1（50.0%）</td><td>1（50.0%）</td></tr>
+</table></div></article><article class="bcard"><h3><a href="fighters/sakurai-shin.html">櫻井芯</a><span class="bmd">12月13日</span></h3><p class="def-note">RIZIN戦績 0勝0敗（RIZINでのMMA試合はありません。キックボクシング等の試合のみ）</p></article><article class="bcard"><h3><a href="fighters/nishijima-kyohei.html">西島恭平</a><span class="bmd">12月13日</span></h3><p class="def-note">RIZIN戦績 0勝0敗（RIZINでのMMA試合はありません。キックボクシング等の試合のみ）</p></article></div></div>
 </section>
 </main>
 

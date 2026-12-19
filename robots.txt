@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nocontestdd.github.io/sitemap.xml
+Sitemap: https://nocontestdd.com/sitemap.xml

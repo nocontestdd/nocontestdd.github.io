@@ -1,0 +1,362 @@
+{
+ "rizin-55": {
+  "source": "RIZIN.55_C_MAIN_WEB_COLOR.png",
+  "md5": "351f97801d6ddf189e252c48990312b9"
+ },
+ "rizin-landmark-16": {
+  "source": "RIZIN_LANDMARK_16_C_MAIN_WEB_COLOR.png",
+  "md5": "210aab160c46d251cfbbe290df0402e0"
+ },
+ "rizin-54": {
+  "source": "RIZIN.54_C_MAIN_WEB_COLOR.png",
+  "md5": "55825ddecce636b1f31dcad3d1668241"
+ },
+ "super-rizin-5": {
+  "source": "SUPER_RIZIN.5_C_MAIN_WEB_COLOR.png",
+  "md5": "e19c323e530c1d06135ddc2abdb71a80"
+ },
+ "rizin-54-a": {
+  "source": "RIZIN.54_A_MAIN_X_COLOR.png",
+  "md5": "80bb2b0413b8c7f94fb4020f3ab75d09"
+ },
+ "rizin-55-a": {
+  "source": "RIZIN.55_A_MAIN_X_COLOR.png",
+  "md5": "b2e170fa6e42c4949580669c2d607088"
+ },
+ "rizin-landmark-16-a": {
+  "source": "RIZIN_LANDMARK_16_A_MAIN_X_COLOR.png",
+  "md5": "57d0b05b1bce473d99a2ffbb50ed0da0"
+ },
+ "super-rizin-5-a": {
+  "source": "SUPER_RIZIN.5_A_MAIN_X_COLOR.png",
+  "md5": "5cc8e8ac89d61b2d03832effff393fec"
+ },
+ "rizin-41": {
+  "source": "RIZIN.41_C_MAIN_WEB_COLOR.png",
+  "md5": "b9ce5463c53e24691d060e830ce985cc"
+ },
+ "rizin-42": {
+  "source": "RIZIN.42_C_MAIN_WEB_COLOR.png",
+  "md5": "f6febb1ab688c1c0210b99ae0b094195"
+ },
+ "rizin-43": {
+  "source": "RIZIN.43_C_MAIN_WEB_COLOR.png",
+  "md5": "a121ded4d32324f0cc4f90c96593ff3f"
+ },
+ "rizin-44": {
+  "source": "RIZIN.44_C_MAIN_WEB_COLOR.png",
+  "md5": "1f84ce5279e6d0f385114a40556064cc"
+ },
+ "rizin-45": {
+  "source": "RIZIN.45_C_MAIN_WEB_COLOR.png",
+  "md5": "931d4c560d7b0df7089a3127814a9d46"
+ },
+ "rizin-46": {
+  "source": "RIZIN.46_C_MAIN_WEB_COLOR.png",
+  "md5": "0cfbadd39a01d3db3309a8b70d09a5ed"
+ },
+ "rizin-47": {
+  "source": "RIZIN.47_C_MAIN_WEB_COLOR.png",
+  "md5": "c1dd9e77143e5f9e03df5b97e5bdc2fe"
+ },
+ "rizin-48": {
+  "source": "RIZIN.48_C_MAIN_WEB_COLOR.png",
+  "md5": "70a8d4d9008c7be05a9519c949213016"
+ },
+ "rizin-49": {
+  "source": "RIZIN.49_C_MAIN_WEB_COLOR.png",
+  "md5": "fea2671106325d9a28ae3fd6d75606de"
+ },
+ "rizin-50": {
+  "source": "RIZIN.50_C_MAIN_WEB_COLOR.png",
+  "md5": "858e54c71d71d77615f621cdad8dc8d1"
+ },
+ "rizin-52": {
+  "source": "RIZIN.52_C_MAIN_WEB_COLOR.png",
+  "md5": "57a13cb98b92535994421c41fe025ea7"
+ },
+ "rizin-landmark-10": {
+  "source": "RIZIN_LANDMARK_10_C_MAIN_WEB_COLOR.png",
+  "md5": "13bf3cc1b38983adfdad14d8219153fa"
+ },
+ "rizin-landmark-13": {
+  "source": "RIZIN_LANDMARK_13_C_MAIN_WEB_COLOR.png",
+  "md5": "5d07680bc931a7d5c383dfe221ef91b8"
+ },
+ "rizin-landmark-14": {
+  "source": "RIZIN_LANDMARK_14_C_MAIN_WEB_COLOR.png",
+  "md5": "7fecec586caf230e5b0e8086e314da8b"
+ },
+ "rizin-landmark-15": {
+  "source": "RIZIN_LANDMARK_15_C_MAIN_WEB_COLOR.png",
+  "md5": "5098b495747984017b62e815f26b629e"
+ },
+ "rizin-landmark-5": {
+  "source": "RIZIN_LANDMARK_5_C_MAIN_WEB_COLOR.png",
+  "md5": "70e10ce1f6407163c46838e561d7cdda"
+ },
+ "rizin-landmark-6": {
+  "source": "RIZIN_LANDMARK_6_C_MAIN_WEB_COLOR.png",
+  "md5": "1389ec41123d0ba07c948c0e22b9db3d"
+ },
+ "rizin-landmark-7": {
+  "source": "RIZIN_LANDMARK_7_C_MAIN_WEB_COLOR.png",
+  "md5": "fd3e2b46b846f193349f493d65e7207b"
+ },
+ "rizin-landmark-8": {
+  "source": "RIZIN_LANDMARK_8_C_MAIN_WEB_COLOR.png",
+  "md5": "8de7ed553f8343b2feeba0a4de0fe5f2"
+ },
+ "rizin-landmark-9": {
+  "source": "RIZIN_LANDMARK_9_C_MAIN_WEB_COLOR.png",
+  "md5": "acb9a93426ec229736ce6e643da363a9"
+ },
+ "rizin-otokomatsuri": {
+  "source": "RIZIN_OTOKO_MATSURI_C_MAIN_WEB_COLOR.png",
+  "md5": "aff80ef6e92964d82ed9679919f64d91"
+ },
+ "rizin-world-series-in-korea": {
+  "source": "RIZIN_WORLD_SERIES_IN_KOREA_C_MAIN_WEB_COLOR.png",
+  "md5": "177c9e5053d665cf19f69d21dd8b0770"
+ },
+ "super-rizin-3": {
+  "source": "SUPER_RIZIN.3_C_MAIN_WEB_COLOR.png",
+  "md5": "6b48ce6db3ef6e86bdde045a18d31564"
+ },
+ "super-rizin-4": {
+  "source": "SUPER_RIZIN.4_C_MAIN_WEB_COLOR.png",
+  "md5": "5addb7949cee44d17d99aeb2be56dd60"
+ },
+ "rizin-landmark-11-in-sapporo": {
+  "source": "RIZIN_LANDMARK_11_C_MAIN_WEB_COLOR.png",
+  "md5": "59cdac33cccf7ef9d540b08654f47156"
+ },
+ "rizin-landmark-12-in-kobe": {
+  "source": "RIZIN_LANDMARK_12_C_MAIN_WEB_COLOR.png",
+  "md5": "c4327da940d2b555d6ebb6f3db1944cf"
+ },
+ "rizin-shiwasu-no-chokyosha-matsuri": {
+  "source": "RIZIN_SHIWASU_NO_CHO_TSUWAMONO_MATSURI_C_MAIN_WEB_COLOR.png",
+  "md5": "03569e00a043482ca99f045fd56b2bd9"
+ },
+ "bellator-japan": {
+  "source": "BELLATOR_JAPAN_C_MAIN_WEB_COLOR.png",
+  "md5": "879b4cc13d41456785da5f23a8843f65"
+ },
+ "rizin-1": {
+  "source": "RIZIN.1_C_MAIN_WEB_COLOR.png",
+  "md5": "475f604c61e49e3ea255f7255e2348c9"
+ },
+ "rizin-10": {
+  "source": "RIZIN.10_C_MAIN_WEB_COLOR.png",
+  "md5": "92edb5694b41c75454f365eae01b8866"
+ },
+ "rizin-11": {
+  "source": "RIZIN.11_C_MAIN_WEB_COLOR.png",
+  "md5": "8585ba95ef1d8b2e5ae4072799461306"
+ },
+ "rizin-12": {
+  "source": "RIZIN.12_C_MAIN_WEB_COLOR.png",
+  "md5": "0c93b497db5b3b6cdb4fdb999a73c869"
+ },
+ "rizin-13": {
+  "source": "RIZIN.13_C_MAIN_WEB_COLOR.png",
+  "md5": "6bbb3b25821cdb37e934a0411e816bf7"
+ },
+ "rizin-14": {
+  "source": "RIZIN.14_C_MAIN_WEB_COLOR.png",
+  "md5": "78f8afecb76ce409406be05f79e7edb0"
+ },
+ "rizin-15": {
+  "source": "RIZIN.15_C_MAIN_WEB_COLOR.png",
+  "md5": "1b7c316abbf10fcc13b3b13eb0ccc816"
+ },
+ "rizin-16": {
+  "source": "RIZIN.16_C_MAIN_WEB_COLOR.png",
+  "md5": "f808587b07aafbdd46659bf36f43b5f6"
+ },
+ "rizin-17": {
+  "source": "RIZIN.17_C_MAIN_WEB_COLOR.png",
+  "md5": "e1839163a7561284f1330cbf31375232"
+ },
+ "rizin-18": {
+  "source": "RIZIN.18_C_MAIN_WEB_COLOR.png",
+  "md5": "95a7e990b72acd88c0572efb02b35380"
+ },
+ "rizin-19": {
+  "source": "RIZIN.19_C_MAIN_WEB_COLOR.png",
+  "md5": "ee8a82f9b6f186ed96b1d8ceeea1a704"
+ },
+ "rizin-2-rizin-fighting-world-grand-prix-2016": {
+  "source": "RIZIN.2_C_MAIN_WEB_COLOR.png",
+  "md5": "97c1d43afafc4fd32e7a739a9201488c"
+ },
+ "rizin-20": {
+  "source": "RIZIN.20_C_MAIN_WEB_COLOR.png",
+  "md5": "36a44c49397aa0a474f5c6652306d320"
+ },
+ "rizin-21": {
+  "source": "RIZIN.21_C_MAIN_WEB_COLOR.png",
+  "md5": "d10a1c7755493f79adbb2e942dccb634"
+ },
+ "rizin-22-starting-over": {
+  "source": "RIZIN.22_C_MAIN_WEB_COLOR.png",
+  "md5": "c6dda4128af9e8fb97158fdc2d7aa785"
+ },
+ "rizin-23-calling-over": {
+  "source": "RIZIN.23_C_MAIN_WEB_COLOR.png",
+  "md5": "0b2a705cc7814d4aaeb032a4765507cd"
+ },
+ "rizin-24": {
+  "source": "RIZIN.24_C_MAIN_WEB_COLOR.png",
+  "md5": "6defbf6ac0958a8fa7a066eb19e5d0d1"
+ },
+ "rizin-25": {
+  "source": "RIZIN.25_C_MAIN_WEB_COLOR.png",
+  "md5": "9467a5d3f397456a06a5e7a1080107bc"
+ },
+ "rizin-26": {
+  "source": "RIZIN.26_C_MAIN_WEB_COLOR.png",
+  "md5": "57e5081a25d8b3b4ea81597290513767"
+ },
+ "rizin-27": {
+  "source": "RIZIN.27_C_MAIN_WEB_COLOR.png",
+  "md5": "10943811fea950d67cffc27ea2effb79"
+ },
+ "rizin-28": {
+  "source": "RIZIN.28_C_MAIN_WEB_COLOR.png",
+  "md5": "73928b240b4026c742fe9c4b31edddd9"
+ },
+ "rizin-29": {
+  "source": "RIZIN.29_C_MAIN_WEB_COLOR.png",
+  "md5": "dcd404b850bbb548793202f785656376"
+ },
+ "rizin-3-rizin-fighting-world-grand-prix-2016-2nd-round": {
+  "source": "RIZIN.3_C_MAIN_WEB_COLOR.png",
+  "md5": "9d62f7b9d2574da197764d8b7ab6c65f"
+ },
+ "rizin-30": {
+  "source": "RIZIN.30_C_MAIN_WEB_COLOR.png",
+  "md5": "41454376a4c919c226191aeb2f418ee8"
+ },
+ "rizin-31": {
+  "source": "RIZIN.31_C_MAIN_WEB_COLOR.png",
+  "md5": "3581e3c1851ce6cd23aaa3bbe2c41f62"
+ },
+ "rizin-32": {
+  "source": "RIZIN.32_C_MAIN_WEB_COLOR.png",
+  "md5": "6b6e182e18677bb1e745f7da15266b88"
+ },
+ "rizin-33": {
+  "source": "RIZIN.33_C_MAIN_WEB_COLOR.png",
+  "md5": "56761e70d0a1eac52229cbd5caa193fd"
+ },
+ "rizin-34": {
+  "source": "RIZIN.34_C_MAIN_WEB_COLOR.png",
+  "md5": "b72b3f8da10298da497ea1e18248480e"
+ },
+ "rizin-35": {
+  "source": "RIZIN.35_C_MAIN_WEB_COLOR.png",
+  "md5": "93108a8dde6eb870dc8653d26f911004"
+ },
+ "rizin-36": {
+  "source": "RIZIN.36_C_MAIN_WEB_COLOR.png",
+  "md5": "7344ca68a10af44ede3ad7f7745079e1"
+ },
+ "rizin-37": {
+  "source": "RIZIN.37_C_MAIN_WEB_COLOR.png",
+  "md5": "bf882eb710faad2fac79c5f58dcdb1a4"
+ },
+ "rizin-38": {
+  "source": "RIZIN.38_C_MAIN_WEB_COLOR.png",
+  "md5": "9ecbc0ad9f89219fe2fec9956e1dac16"
+ },
+ "rizin-39": {
+  "source": "RIZIN.39_C_MAIN_WEB_COLOR.png",
+  "md5": "4721f9c1711d971d8a4f9c6578a008e2"
+ },
+ "rizin-4-rizin-fighting-world-grand-prix-2016-final-round": {
+  "source": "RIZIN.4_C_MAIN_WEB_COLOR.png",
+  "md5": "dcfb6238842fa134d55c2f6c41f138d4"
+ },
+ "rizin-40": {
+  "source": "RIZIN.40_C_MAIN_WEB_COLOR.png",
+  "md5": "61305d146944ad37dc62ca0b9306f37c"
+ },
+ "rizin-5-rizin-2017-in-yokohama-sakura": {
+  "source": "RIZIN.5_C_MAIN_WEB_COLOR.png",
+  "md5": "9b17b099baf69d273ba24bcd27dae641"
+ },
+ "rizin-6-rizin-fighting-world-grand-prix-2017-1st-round": {
+  "source": "RIZIN.6_C_MAIN_WEB_COLOR.png",
+  "md5": "de7145c29b08b821dfbd9d832a39e937"
+ },
+ "rizin-7-rizin-fighting-world-grand-prix-2017-1st-round": {
+  "source": "RIZIN.7_C_MAIN_WEB_COLOR.png",
+  "md5": "1bb74b99a03cae3b175407a32f289ded"
+ },
+ "rizin-8-rizin-fighting-world-grand-prix-2017-2nd-round": {
+  "source": "RIZIN.8_C_MAIN_WEB_COLOR.png",
+  "md5": "86b35171f2459c254f84ee9a3af2b81d"
+ },
+ "rizin-9-rizin-fighting-world-grand-prix-2017-final-round": {
+  "source": "RIZIN.9_C_MAIN_WEB_COLOR.png",
+  "md5": "7466945326775210af7b47c49928777a"
+ },
+ "rizin-landmark-4": {
+  "source": "RIZIN_LANDMARK_4_C_MAIN_WEB_COLOR.png",
+  "md5": "aa1d04a1826bc67556981e74d691da0d"
+ },
+ "super-rizin": {
+  "source": "SUPER_RIZIN_C_MAIN_WEB_COLOR.png",
+  "md5": "4f8b063773fec5d16a8682fa92a4c954"
+ },
+ "rizin-fighting-world-grand-prix-2015-iza": {
+  "source": "IZA_NO_MAI_C_MAIN_WEB_COLOR.png",
+  "md5": "b8532dcfdc8dc8009b8f53d37636d774"
+ },
+ "rizin-fighting-world-grand-prix-2015-saraba": {
+  "source": "SARABA_NO_UTAGE_C_MAIN_WEB_COLOR.png",
+  "md5": "624ed369e16334004f2e4a7b82a920b2"
+ },
+ "rizin-landmark-vol-1": {
+  "source": "RIZIN_LANDMARK_1_C_MAIN_WEB_COLOR.png",
+  "md5": "1eec681897bc387cd7558056a734e208"
+ },
+ "rizin-landmark-vol-2": {
+  "source": "RIZIN_LANDMARK_2_C_MAIN_WEB_COLOR.png",
+  "md5": "a3ba18aa4211bc688b476ef75bf8dc79"
+ },
+ "rizin-landmark-vol-3": {
+  "source": "RIZIN_LANDMARK_3_C_MAIN_WEB_COLOR.png",
+  "md5": "a913e46472a0bb630498fa9f86196b32"
+ },
+ "rizin-trigger-1st": {
+  "source": "RIZIN_TRIGGER_1_C_MAIN_WEB_COLOR.png",
+  "md5": "685644114be04d169af7aba3704a5ce8"
+ },
+ "rizin-trigger-2nd": {
+  "source": "RIZIN_TRIGGER_2_C_MAIN_WEB_COLOR.png",
+  "md5": "b1caab6f8e0a7a6add3c4b9a2124358a"
+ },
+ "rizin-trigger-3rd": {
+  "source": "RIZIN_TRIGGER_3_C_MAIN_WEB_COLOR.png",
+  "md5": "e457f385b17d92d4c5fefa2155f49cfd"
+ },
+ "rizin-yarenoka": {
+  "source": "RIZIN_HEISEI_SAIGO_NO_YARENNOKA_C_MAIN_WEB_COLOR.png",
+  "md5": "de9f2ae31c9b99d9d8ac72c7b4faff96"
+ },
+ "rizin-51": {
+  "source": "RIZIN.51_C_MAIN_WEB_COLOR.png",
+  "md5": "743f60d9d05ab69031e06da979f9dba6"
+ },
+ "rizin-53": {
+  "source": "RIZIN.53_C_MAIN_WEB_COLOR.png",
+  "md5": "f43c49476a717a03db148b6cf3bfc296"
+ },
+ "super-rizin-2": {
+  "source": "SUPER_RIZIN.2_C_MAIN_WEB_COLOR.png",
+  "md5": "930f880e16895da4cc21a8c175c36fd5"
+ }
+}

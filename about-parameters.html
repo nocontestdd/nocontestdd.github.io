@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>スタイルパラメータの算出方法｜RIZINデータベース | no contest data design</title>
+<title>スタイルパラメータ・データ予想（勝率予想）の算出方法｜RIZINデータベース | no contest data design</title>
 <!-- seo:start -->
-<meta name="description" content="選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）とElo推移の算出方法。RIZINのMMA戦績データから、5試合以上の選手内での位置として50を平均に算出しています。" />
+<meta name="description" content="選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）、Elo推移、対戦カードのデータ予想（勝率予想）の算出方法。RIZINのMMA戦績データから算出しています。" />
 <link rel="canonical" href="https://nocontestdd.com/about-parameters" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
 <meta property="og:site_name" content="no contest data design" />
 <meta property="og:locale" content="ja_JP" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="スタイルパラメータの算出方法｜RIZINデータベース | no contest data design" />
-<meta property="og:description" content="選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）とElo推移の算出方法。RIZINのMMA戦績データから、5試合以上の選手内での位置として50を平均に算出しています。" />
+<meta property="og:title" content="スタイルパラメータ・データ予想（勝率予想）の算出方法｜RIZINデータベース | no contest data design" />
+<meta property="og:description" content="選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）、Elo推移、対戦カードのデータ予想（勝率予想）の算出方法。RIZINのMMA戦績データから算出しています。" />
 <meta property="og:url" content="https://nocontestdd.com/about-parameters" />
 <meta property="og:image" content="https://nocontestdd.com/ncdd-logo.png" />
-<meta property="og:image:alt" content="スタイルパラメータの算出方法｜RIZINデータベース | no contest data design" />
+<meta property="og:image:alt" content="スタイルパラメータ・データ予想（勝率予想）の算出方法｜RIZINデータベース | no contest data design" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="スタイルパラメータの算出方法｜RIZINデータベース | no contest data design" />
-<meta name="twitter:description" content="選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）とElo推移の算出方法。RIZINのMMA戦績データから、5試合以上の選手内での位置として50を平均に算出しています。" />
+<meta name="twitter:title" content="スタイルパラメータ・データ予想（勝率予想）の算出方法｜RIZINデータベース | no contest data design" />
+<meta name="twitter:description" content="選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）、Elo推移、対戦カードのデータ予想（勝率予想）の算出方法。RIZINのMMA戦績データから算出しています。" />
 <meta name="twitter:image" content="https://nocontestdd.com/ncdd-logo.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://nocontestdd.com/about-parameters#webpage","url":"https://nocontestdd.com/about-parameters","name":"スタイルパラメータの算出方法｜RIZINデータベース | no contest data design","description":"選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）とElo推移の算出方法。RIZINのMMA戦績データから、5試合以上の選手内での位置として50を平均に算出しています。","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"no contest data design","alternateName":"NO CONTEST","url":"https://nocontestdd.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://nocontestdd.com/about-parameters#webpage","url":"https://nocontestdd.com/about-parameters","name":"スタイルパラメータ・データ予想（勝率予想）の算出方法｜RIZINデータベース | no contest data design","description":"選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）、Elo推移、対戦カードのデータ予想（勝率予想）の算出方法。RIZINのMMA戦績データから算出しています。","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"no contest data design","alternateName":"NO CONTEST","url":"https://nocontestdd.com/"},"dateModified":"2026-12-23"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://nocontestdd.com/"},{"@type":"ListItem","position":2,"name":"スタイルパラメータの算出方法","item":"https://nocontestdd.com/about-parameters"}]}</script>
 <!-- seo:end -->
 <link rel="icon" type="image/png" href="favicon.png" />
@@ -316,7 +316,7 @@ gtag('config', 'G-C2GC7K3Q5D');
 <h2>タイプ別について</h2>
 <p>対戦相手を勝ち方の傾向でKO型・一本型・判定型・バランス型に分け、それぞれのタイプの相手への勝敗を集計しています。相手のタイプは対戦時点までの戦績で判定するため、集計の合計が総試合数より少なくなる場合があります。</p>
 
-<h2>Next Eventのデータ予想について</h2>
+<h2>Next Event・vsページのデータ予想（勝率予想）について</h2>
 <p>Next Eventページの各対戦カードに表示する「データ予想」は、両選手のEloレーティングの差と、RIZINのMMA試合数の差から算出した勝率の参考値です。過去の試合で答え合わせを行い、スタイルパラメータの要素は予想精度を上げなかったため、予想の計算には入れず、比較表示として併記しています。表示は互角寄りに圧縮し、5%刻みです。RIZINのMMA試合数が少ない選手を含むカードは、データ不足・参考値と明記しています。勝敗を保証するものではありません。</p>
 
 <p>一部の選手（現在5人）については、Wikipediaに掲載された総合格闘技の総戦績からRIZINでの戦績を差し引いて他団体での戦績を推定し、データ予想の初期値に小さく反映しています。具体的には、他団体勝率を平均寄りに縮小してEloレーティングへ上限付きで加点し、経験の試合数にも上限付きで一部を加算します。WikipediaのデータはCC BY-SAライセンスに基づき、出典は各選手のWikipediaページです。対象選手のカードには、その旨を注記しています。あくまで参考値です。</p>
@@ -336,6 +336,6 @@ gtag('config', 'G-C2GC7K3Q5D');
         <p>データ出典：Wikipedia等の公開情報を基に作成したユーザーのデータベース。入場者数は主催者発表の数値です。</p>
         <p>未発表情報は掲載していません。掲載内容は公開済みの大会情報・試合結果のみです。</p>
       <p>各パネルを選ぶと、その大会の詳細（勝敗表）へ移動します。開催地・都道府県の表記は公開用に整えています。</p><p><a href="about-data">データの引用・リンクについて</a></p></div>
-    <p class="trust-line">データ更新日：2026年12月20日｜出典：<a href="about-data">データの引用・リンクについて</a>｜訂正のご連絡：<a href="https://x.com/nocontest_dd" target="_blank" rel="noopener">X @nocontest_dd</a></p></footer>
+    <p class="trust-line">データ更新日：2026年12月23日｜出典：<a href="about-data">データの引用・リンクについて</a>｜訂正のご連絡：<a href="https://x.com/nocontest_dd" target="_blank" rel="noopener">X @nocontest_dd</a></p></footer>
 </body>
 </html>

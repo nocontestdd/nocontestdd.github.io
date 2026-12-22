@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スタイルパラメータの算出方法｜RIZINデータベース | no contest data design</title>
+<!-- seo:start -->
+<meta name="description" content="選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）とElo推移の算出方法。RIZINのMMA戦績データから、5試合以上の選手内での位置として50を平均に算出しています。" />
+<link rel="canonical" href="https://nocontestdd.com/about-parameters" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta property="og:site_name" content="no contest data design" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="スタイルパラメータの算出方法｜RIZINデータベース | no contest data design" />
+<meta property="og:description" content="選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）とElo推移の算出方法。RIZINのMMA戦績データから、5試合以上の選手内での位置として50を平均に算出しています。" />
+<meta property="og:url" content="https://nocontestdd.com/about-parameters" />
+<meta property="og:image" content="https://nocontestdd.com/ncdd-logo.png" />
+<meta property="og:image:alt" content="スタイルパラメータの算出方法｜RIZINデータベース | no contest data design" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="スタイルパラメータの算出方法｜RIZINデータベース | no contest data design" />
+<meta name="twitter:description" content="選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）とElo推移の算出方法。RIZINのMMA戦績データから、5試合以上の選手内での位置として50を平均に算出しています。" />
+<meta name="twitter:image" content="https://nocontestdd.com/ncdd-logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://nocontestdd.com/about-parameters#webpage","url":"https://nocontestdd.com/about-parameters","name":"スタイルパラメータの算出方法｜RIZINデータベース | no contest data design","description":"選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）とElo推移の算出方法。RIZINのMMA戦績データから、5試合以上の選手内での位置として50を平均に算出しています。","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"no contest data design","alternateName":"NO CONTEST","url":"https://nocontestdd.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://nocontestdd.com/"},{"@type":"ListItem","position":2,"name":"スタイルパラメータの算出方法","item":"https://nocontestdd.com/about-parameters"}]}</script>
+<!-- seo:end -->
+<link rel="icon" type="image/png" href="favicon.png" />
+<style>
+      :root{
+        --white:#FFFFFF;
+        --ink:#1D1D1F;
+        --bg:#F5F5F7;
+        --sub:#6E6E73;
+        --tertiary:#86868B;
+        --line:#D2D2D7;
+        --line-weak:#E8E8ED;
+        --link:#0066CC;
+        --btn:#0071E3;
+        --btn-hover:#0077ED;
+        --accent:#0071E3;
+      }
+      *{box-sizing:border-box;}
+      html{scroll-behavior:smooth;}
+      body{
+        margin:0;
+        font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,"メイリオ",sans-serif;
+        color:var(--ink);
+        background:var(--white);
+        font-size:17px;
+        line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+      }
+      a{color:var(--link);}
+      a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid var(--btn);outline-offset:2px;}
+      .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+      @media (max-width:640px){.wrap{padding:0 16px;}}
+
+      /* Header */
+      header.site{
+        background:var(--white);
+        border-bottom:1px solid var(--line);
+        position:sticky;top:0;z-index:20;
+      }
+      .header-in{
+        display:flex;align-items:center;justify-content:space-between;gap:24px;
+        min-height:64px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap;
+      }
+      .brand{display:flex;flex-direction:column;line-height:1.3;gap:2px;}
+      .brand a{display:inline-flex;text-decoration:none;}
+      .brand-logo{display:block;height:44px;width:auto;max-width:180px;object-fit:contain;}
+      @media (max-width:640px){.brand-logo{height:36px;max-width:148px;}}
+      .brand-sub{font-size:13px;color:var(--sub);}
+      nav.main{display:flex;gap:2px;flex-wrap:wrap;align-items:center;}
+      nav.main a{
+        display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;
+        color:var(--ink);text-decoration:none;font-size:14px;border-radius:980px;white-space:nowrap;
+      }
+      nav.main a:hover{background:var(--bg);text-decoration:none;}
+      nav.main a.current{color:var(--link);font-weight:700;}
+      nav.main a.next-event{font-weight:600;}
+      nav.main a.next-event:hover{background:var(--btn);color:var(--white);}
+      @media (max-width:640px){
+        .header-in{gap:8px;}
+        nav.main a{padding:6px 9px;font-size:13px;min-height:34px;}
+      }
+
+      main{padding:32px 0 48px;}
+      h1{font-size:32px;font-weight:600;line-height:1.25;margin:0 0 16px;}
+      h2{font-size:24px;font-weight:600;line-height:1.3;margin:0 0 24px;}
+      h3{font-size:18px;font-weight:600;line-height:1.35;margin:0;}
+      .note{font-size:13px;color:var(--tertiary);line-height:1.5;}
+      .lead-note{
+        background:var(--bg);border-radius:12px;padding:16px 24px;margin:0 0 32px;
+      }
+      .lead-note p{margin:0 0 8px;font-size:13px;color:var(--ink);}
+      .lead-note p:last-child{margin-bottom:0;color:var(--tertiary);}
+
+      /* Filter */
+      .filter-sec{margin-bottom:32px;}
+      .filter-label{font-size:13px;color:var(--sub);margin:0 0 8px;}
+      .filter-row{display:flex;gap:8px;flex-wrap:wrap;}
+      button{font-family:inherit;cursor:pointer;}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:6px;
+        min-height:44px;padding:10px 24px;border-radius:980px;font-size:17px;line-height:1.2;
+        border:1.5px solid var(--btn);background:var(--white);color:var(--btn);
+        text-decoration:none;font-weight:600;
+        box-shadow:0 1px 2px rgba(0,0,0,.08);
+        transition:background .15s ease,color .15s ease,transform .1s ease;
+      }
+      .btn:active{transform:scale(.98);}
+      .btn .chev{font-weight:400;font-size:19px;line-height:1;}
+      .btn-primary{background:var(--btn);color:var(--white);border-color:var(--btn);box-shadow:0 2px 8px rgba(0,113,227,.28);}
+      .btn-primary:hover{background:var(--btn-hover);border-color:var(--btn-hover);}
+      .btn-secondary{background:var(--white);color:var(--btn);border-color:var(--btn);}
+      .btn-secondary:hover{background:var(--bg);text-decoration:none;}
+      .btn[disabled]{
+        background:var(--bg);color:var(--tertiary);border-color:var(--line);cursor:not-allowed;font-weight:400;
+      }
+      .btn[disabled]:hover{text-decoration:none;}
+      .filter-count{font-size:13px;color:var(--tertiary);margin:16px 0 0;}
+
+      /* Event cards */
+      .cards{
+        display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px;
+      }
+      @media (max-width:760px){.cards{grid-template-columns:1fr;}}
+      .card{
+        background:var(--white);border:1px solid var(--line);border-radius:12px;
+        padding:24px;display:flex;flex-direction:column;gap:16px;
+      }
+      .card-head{display:flex;flex-direction:column;gap:8px;}
+      .card-head h3 a{color:var(--ink);text-decoration:none;}
+      .card-head h3 a:hover{color:var(--link);text-decoration:underline;}
+
+      /* Top typography gallery */
+      .top-gallery{margin:0 0 40px;}
+      .top-gallery-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px;}
+      .top-gallery-head h2{margin:0;}
+      .top-gallery .note{margin:0 0 20px;}
+      .typo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+      @media (max-width:900px){.typo-grid{grid-template-columns:repeat(2,1fr);}}
+      @media (max-width:520px){.typo-grid{grid-template-columns:1fr;}}
+      .typo-item{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white);}
+      .typo-item img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--white);}
+      .typo-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line-weak);font-size:15px;font-weight:600;}
+      .typo-cap .go{color:var(--link);font-weight:600;white-space:nowrap;font-size:14px;}
+      .typo-item:hover{border-color:var(--btn);}
+      .typo-item:hover .typo-cap .go{text-decoration:underline;}
+      .hidden-typo{display:none !important;}
+
+      /* Merch carousel */
+      .merch-sec{border-top:1px solid var(--line);padding-top:32px;margin-top:48px;}
+      .merch-view{background:var(--bg);border-radius:12px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;}
+      @media (max-width:760px){.merch-view{grid-template-columns:1fr;}}
+      .merch-art{background:var(--white);border:1px solid var(--line-weak);border-radius:12px;padding:16px;text-align:center;}
+      .merch-art svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto;}
+      .merch-name{font-size:20px;font-weight:600;margin:0 0 8px;}
+      .merch-desc{font-size:15px;color:var(--sub);margin:0 0 16px;}
+      .color-label{font-size:15px;margin:0 0 8px;}
+      .color-dots{display:flex;gap:12px;align-items:center;margin:0 0 20px;}
+      .color-dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer;}
+      .color-dot[aria-pressed="true"]{border-color:var(--btn);outline:2px solid var(--btn);outline-offset:2px;}
+      .merch-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+      .merch-count{font-size:13px;color:var(--tertiary);margin-left:4px;}
+      dl.meta{margin:0;display:grid;grid-template-columns:88px 1fr;row-gap:8px;column-gap:16px;}
+      dl.meta dt{font-size:13px;color:var(--sub);padding-top:2px;}
+      dl.meta dd{margin:0;font-size:17px;}
+      .num{text-align:right;font-variant-numeric:tabular-nums;}
+      .main-event{
+        background:var(--bg);border-radius:12px;padding:16px;font-size:17px;margin:0;
+      }
+      .main-event .me-label{font-size:13px;color:var(--sub);display:block;margin-bottom:8px;}
+      .card-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;align-items:flex-start;border-top:1px solid var(--line-weak);padding-top:16px;}
+      .prep-note{font-size:13px;color:var(--tertiary);margin:0;}
+
+      /* Results */
+      .results-sec{border-top:1px solid var(--line);padding-top:32px;}
+      .result-block{margin-bottom:48px;}
+      .result-block:last-child{margin-bottom:0;}
+      .result-overview{
+        background:var(--bg);border-radius:12px;padding:24px;margin:16px 0 24px;
+      }
+      .result-overview dl{margin:0;display:grid;grid-template-columns:88px 1fr;row-gap:8px;column-gap:16px;}
+      .result-overview dt{font-size:13px;color:var(--sub);padding-top:2px;}
+      .result-overview dd{margin:0;font-size:17px;}
+      .highlight{outline:2px solid var(--btn);outline-offset:4px;border-radius:12px;}
+
+      table.bouts{width:100%;border-collapse:collapse;font-size:17px;}
+      table.bouts caption{text-align:left;font-size:13px;color:var(--tertiary);padding:0 0 8px;}
+      table.bouts th, table.bouts td{
+        border-bottom:1px solid var(--line);padding:12px 8px;vertical-align:top;text-align:left;
+      }
+      table.bouts thead th{background:var(--bg);font-weight:600;border-top:1px solid var(--line);}
+      table.bouts th.no, table.bouts td.no{width:40px;text-align:right;color:var(--sub);}
+      .winner{font-weight:700;color:var(--ink);}
+      .loser{font-weight:400;color:var(--sub);}
+      .vs{color:var(--sub);font-size:13px;padding:0 4px;}
+      .finish{font-size:16px;}
+      .bout-note{display:block;font-size:13px;color:var(--tertiary);margin-top:4px;}
+      @media (max-width:640px){
+        table.bouts{font-size:15px;}
+        table.bouts th, table.bouts td{padding:10px 6px;}
+        .finish{font-size:14px;}
+        table.bouts th.no, table.bouts td.no{width:28px;}
+      }
+
+      footer.site{
+        background:var(--bg);border-top:1px solid var(--line);padding:32px 0 48px;margin-top:48px;
+      }
+      footer.site p{font-size:13px;color:var(--tertiary);margin:0 0 8px;line-height:1.7;}
+      footer.site p strong{color:var(--ink);}
+      .hidden-card{display:none !important;}
+    
+      /* Top typography gallery — all 86 events */
+      .top-gallery{margin:0 0 40px;}
+      .typo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
+      @media (max-width:820px){.typo-grid{grid-template-columns:1fr;}}
+      .typo-item{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white);}
+      .typo-item:hover{border-color:var(--btn);}
+      .tp-art{display:block;padding:20px 20px 16px;}
+      .tp-roof{display:block;}
+      .tp-roof svg{width:100%;height:44px;display:block;}
+      .tp-venue{display:block;text-align:center;font-size:11px;letter-spacing:2px;color:var(--sub);margin:6px 0 10px;text-transform:uppercase;}
+      .tp-name{display:block;font-size:21px;font-weight:700;line-height:1.35;margin:0 0 6px;overflow-wrap:anywhere;}
+      .tp-meta{display:block;font-size:13px;color:var(--sub);line-height:1.55;}
+      .tp-rule{display:block;border-top:2px solid var(--line);margin:12px 0 10px;}
+      .tp-sec{display:block;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--sub);margin:10px 0 4px;}
+      .tp-bout{display:block;font-size:13.5px;line-height:1.6;padding:3px 0;border-bottom:1px solid var(--line-weak);}
+      .tp-no{color:var(--sub);font-variant-numeric:tabular-nums;}
+      .tp-bout .bw{font-weight:700;}
+      .tp-fin{color:var(--sub);font-size:12.5px;}
+      .tp-foot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--tertiary);margin-top:12px;flex-wrap:wrap;}
+      .typo-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line-weak);font-size:15px;font-weight:600;}
+      .typo-cap .go{color:var(--link);font-weight:600;white-space:nowrap;font-size:14px;}
+      .typo-item:hover .typo-cap .go{text-decoration:underline;}
+      .hidden-typo{display:none !important;}
+      tr.sec-row td{background:var(--bg);font-weight:700;font-size:14px;color:var(--sub);}
+
+      /* Top typography gallery — all 86 events */
+      .top-gallery{margin:0 0 40px;}
+      .typo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start;}
+      @media (max-width:820px){.typo-grid{grid-template-columns:1fr;}}
+      .typo-item{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white);}
+      .typo-item:hover{border-color:var(--btn);}
+      .tp-art{display:block;padding:20px 20px 16px;}
+      .tp-roof{display:block;}
+      .tp-roof svg{width:100%;height:44px;display:block;}
+      .tp-venue{display:block;text-align:center;font-size:11px;letter-spacing:2px;color:var(--sub);margin:6px 0 10px;text-transform:uppercase;}
+      .tp-name{display:block;font-size:21px;font-weight:700;line-height:1.35;margin:0 0 6px;overflow-wrap:anywhere;}
+      .tp-meta{display:block;font-size:13px;color:var(--sub);line-height:1.55;}
+      .tp-rule{display:block;border-top:2px solid var(--line);margin:12px 0 10px;}
+      .tp-sec{display:block;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--sub);margin:10px 0 4px;}
+      .tp-bout{display:block;font-size:13.5px;line-height:1.6;padding:3px 0;border-bottom:1px solid var(--line-weak);}
+      .tp-no{color:var(--sub);font-variant-numeric:tabular-nums;}
+      .tp-bout .bw{font-weight:700;}
+      .tp-fin{color:var(--sub);font-size:12.5px;}
+      .tp-foot{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--tertiary);margin-top:12px;flex-wrap:wrap;}
+      .typo-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-top:1px solid var(--line-weak);font-size:15px;font-weight:600;}
+      .typo-cap .go{color:var(--link);font-weight:600;white-space:nowrap;font-size:14px;}
+      .typo-item:hover .typo-cap .go{text-decoration:underline;}
+      .hidden-typo{display:none !important;}
+      tr.sec-row td{background:var(--bg);font-weight:700;font-size:14px;color:var(--sub);}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C2GC7K3Q5D"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-C2GC7K3Q5D');
+</script>
+</head>
+<body>
+<header class="site">
+      <div class="wrap header-in">
+        <div class="brand">
+          <a href="./" aria-label="no contest data design">
+            <img class="brand-logo" src="logo.png" alt="no contest data design" width="1188" height="419" />
+          </a>
+          
+        </div>
+        <nav class="main" aria-label="Main navigation"><a href="#" class="current" aria-current="page">Events</a>
+<a href="next-event" class="next-event">Next Event</a>
+<a href="champions">Champions</a>
+<a href="rankings">Rankings</a>
+<a href="fighters">Fighters</a>
+<a href="entrance-songs">Entrance Songs</a>
+<a href="birthdays">Birthdays</a>
+<a href="venues">Venues</a>
+<a href="calendar">Calendar</a>
+<a href="gallery">Gallery</a>
+<a href="videos">Videos</a>
+<a href="search" class="nav-search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></a></nav>
+      </div>
+    </header>
+
+<main class="wrap">
+<h1>スタイルパラメータの算出方法</h1>
+<p>選手ページの「スタイルパラメータ」は、RIZINのMMAルールでの戦績データからプログラムで算出した参考値です。選手の能力を断定するものではなく、過去の試合結果の傾向を4つの軸で表したものです。大会が終わるごとに、最新の戦績で再計算されます。</p>
+
+<h2>数値の読み方</h2>
+<p>数値は0〜100で、RIZINのMMAで5試合以上戦った選手の中での位置を表します。50が平均で、高いほどその要素が強いことを示します。例えば打撃74は、5試合以上の選手の上位およそ4分の1に位置するという意味です。</p>
+<p>対象はMMA3試合以上の選手です。信頼度は試合数で決まり、10試合以上がA、5〜9試合がB、3〜4試合がC（参考値）です。試合数が少ない選手の率は、極端な値にならないよう平均寄りに補正しています。1〜2試合の選手には表示していません。</p>
+
+<h2>4つの軸</h2>
+<ul>
+<li><strong>打撃</strong>：KO・TKO勝ちの数と、勝ち数に占めるKO・TKO勝ちの割合から算出します。打撃の手数や命中率のデータは使っていません。</li>
+<li><strong>極</strong>：一本勝ちの数、勝ち数に占める一本勝ちの割合、一本勝ちまでの速さから算出します。</li>
+<li><strong>スタミナ</strong>：10分を超えた試合での勝率から算出します。試合時間が長いこと自体ではなく、長引いた試合で勝てているかを見ています。10分を超えた試合が無い選手は平均付近の値になります。</li>
+<li><strong>タフネス</strong>：KO負けの数と割合、直近のKO負けからの経過期間、年齢による緩やかな低下を合成して算出します。医学的な診断ではなく、戦績データからの推定です。</li>
+</ul>
+
+<h2>Elo推移について</h2>
+<p>Elo推移は、初期値1500から試合ごとに増減するレーティングの折れ線です。強い相手に勝つほど大きく上がり、格下の相手に負けるほど大きく下がります。丸数字はタイトルマッチ（王座決定戦を含む）で、赤が勝ち、白抜きが負け、灰色がノーコンテストです。番号はグラフ下の注記と対応しています。</p>
+
+<h2>タイプ別について</h2>
+<p>対戦相手を勝ち方の傾向でKO型・一本型・判定型・バランス型に分け、それぞれのタイプの相手への勝敗を集計しています。相手のタイプは対戦時点までの戦績で判定するため、集計の合計が総試合数より少なくなる場合があります。</p>
+
+<h2>注意点</h2>
+<p>パラメータはRIZINのMMA試合のみを対象にしています。他団体での戦績やキックボクシング等の試合は含めていません。そのため、RIZIN参戦が浅い選手は実力より低く出る場合があります。数値は大会ごとに再計算され、出場していない選手の値も、比較対象の選手構成が変わることで少し変動します。</p>
+<p>データの出典については<a href="about-data">データの引用・リンクについて</a>をご覧ください。本サイトは非公式ファンデータベースです。</p>
+</main>
+
+<footer class="site">
+      <div class="wrap">
+        <p><strong>no contest data design — RIZINデータベース（非公式）</strong></p>
+        <p>© 2026 no contest data design. All Rights Reserved.</p>
+        <p>本サイトは非公式ファンデータベースです。RIZIN FF等の公式団体とは関係ありません。選手写真・公式ロゴ・公式映像は使用していません。</p>
+        <p>データ出典：Wikipedia等の公開情報を基に作成したユーザーのデータベース。入場者数は主催者発表の数値です。</p>
+        <p>未発表情報は掲載していません。掲載内容は公開済みの大会情報・試合結果のみです。</p>
+      <p>各パネルを選ぶと、その大会の詳細（勝敗表）へ移動します。開催地・都道府県の表記は公開用に整えています。</p><p><a href="about-data">データの引用・リンクについて</a></p></div>
+    <p class="trust-line">データ更新日：2026年12月20日｜出典：<a href="about-data">データの引用・リンクについて</a>｜訂正のご連絡：<a href="https://x.com/nocontest_dd" target="_blank" rel="noopener">X @nocontest_dd</a></p></footer>
+</body>
+</html>

@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）、Elo推移、対戦カードのデータ予想（勝率予想）の算出方法。RIZINのMMA戦績データから算出しています。" />
 <meta name="twitter:image" content="https://nocontestdd.com/ncdd-logo.png" />
 <meta name="twitter:image:alt" content="スタイルパラメータ・データ予想（勝率予想）の算出方法｜RIZINデータベース | no contest data design" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://nocontestdd.com/about-parameters#webpage","url":"https://nocontestdd.com/about-parameters","name":"スタイルパラメータ・データ予想（勝率予想）の算出方法｜RIZINデータベース | no contest data design","description":"選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）、Elo推移、対戦カードのデータ予想（勝率予想）の算出方法。RIZINのMMA戦績データから算出しています。","inLanguage":"ja","dateModified":"2026-12-23T18:59:47+09:00","isPartOf":{"@type":"WebSite","@id":"https://nocontestdd.com/#website","name":"no contest data design","alternateName":"NO CONTEST","url":"https://nocontestdd.com/"},"publisher":{"@type":"Organization","@id":"https://nocontestdd.com/#organization","name":"no contest data design","url":"https://nocontestdd.com/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nocontestdd.com/ncdd-logo.png","contentUrl":"https://nocontestdd.com/ncdd-logo.png","caption":"スタイルパラメータ・データ予想（勝率予想）の算出方法｜RIZINデータベース | no contest data design","width":384,"height":138}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://nocontestdd.com/about-parameters#webpage","url":"https://nocontestdd.com/about-parameters","name":"スタイルパラメータ・データ予想（勝率予想）の算出方法｜RIZINデータベース | no contest data design","description":"選手ページのスタイルパラメータ（打撃・極・スタミナ・タフネス）、Elo推移、対戦カードのデータ予想（勝率予想）の算出方法。RIZINのMMA戦績データから算出しています。","inLanguage":"ja","dateModified":"2027-01-01T18:06:26+09:00","isPartOf":{"@type":"WebSite","@id":"https://nocontestdd.com/#website","name":"no contest data design","alternateName":"NO CONTEST","url":"https://nocontestdd.com/"},"publisher":{"@type":"Organization","@id":"https://nocontestdd.com/#organization","name":"no contest data design","url":"https://nocontestdd.com/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://nocontestdd.com/ncdd-logo.png","contentUrl":"https://nocontestdd.com/ncdd-logo.png","caption":"スタイルパラメータ・データ予想（勝率予想）の算出方法｜RIZINデータベース | no contest data design","width":384,"height":138}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://nocontestdd.com/"},{"@type":"ListItem","position":2,"name":"スタイルパラメータの算出方法","item":"https://nocontestdd.com/about-parameters"}]}</script>
 <!-- seo:end -->
 <link rel="icon" type="image/png" href="favicon.png" />
@@ -285,7 +285,8 @@ gtag('config', 'G-C2GC7K3Q5D');
         <nav class="main" aria-label="メインナビゲーション"><a href="#" class="current" aria-current="page">大会一覧</a>
 <a href="next-event" class="next-event">次回大会</a>
 <a href="champions">歴代王者</a>
-<a href="rankings">ランキング</a><a href="predictions">勝敗予想</a>
+<a href="rankings">ランキング</a>
+<a href="predictions">勝敗予想</a>
 <a href="fighters">選手一覧</a>
 <a href="entrance-songs">入場曲</a>
 <a href="birthdays">誕生日</a>
@@ -317,7 +318,6 @@ gtag('config', 'G-C2GC7K3Q5D');
 
 <h2>Elo推移について</h2>
 <p>Elo推移は、初期値1500から試合ごとに増減するレーティングの折れ線です。強い相手に勝つほど大きく上がり、格下の相手に負けるほど大きく下がります。丸数字はタイトルマッチ（王座決定戦を含む）で、赤が勝ち、白抜きが負け、灰色がノーコンテストです。番号はグラフ下の注記と対応しています。</p>
-
 <p>フィニッシュ（KO・TKO・一本）で決着した試合は、判定決着の試合よりレーティングの変動量を1.25倍にしています。フィニッシュ勝ちは判定勝ちより大きく加点し、フィニッシュ負けは判定負けより大きく減点します。KOと一本の間に優劣は付けていません。あくまで勝利数・勝率が優先で、フィニッシュはその次の評価です。ランキングの階級別レーティングでも同じ1.25倍を使っています。</p>
 
 <h2>タイプ別について</h2>
@@ -325,9 +325,7 @@ gtag('config', 'G-C2GC7K3Q5D');
 
 <h2>Next Event・vsページのデータ予想（勝率予想）について</h2>
 <p>Next Eventページの各対戦カードに表示する「データ予想」は、両選手のEloレーティングの差と、RIZINのMMA試合数の差から算出した勝率の参考値です。過去の試合で答え合わせを行い、スタイルパラメータの要素は予想精度を上げなかったため、予想の計算には入れず、比較表示として併記しています。表示は互角寄りに圧縮し、5%刻みです。RIZINのMMA試合数が少ない選手を含むカードは、データ不足・参考値と明記しています。勝敗を保証するものではありません。算出値が50%・50%の試合は勝ち予想を出さない「予想なし」とし、予想アーカイブの的中率の分母には入れません。％は検索と透明性のため併記します。</p>
-
 <p>一部の選手（現在5人）については、Wikipediaに掲載された総合格闘技の総戦績からRIZINでの戦績を差し引いて他団体での戦績を推定し、データ予想の初期値に小さく反映しています。具体的には、他団体勝率を平均寄りに縮小してEloレーティングへ上限付きで加点し、経験の試合数にも上限付きで一部を加算します。WikipediaのデータはCC BY-SAライセンスに基づき、出典は各選手のWikipediaページです。対象選手のカードには、その旨を注記しています。あくまで参考値です。</p>
-
 <p>あわせて、選手の経歴・実績もデータ予想に反映しています。実績は、UFC王者、直近2年以内にUFCランキング10位以内、五輪メダル・Bellator／PFL王者、五輪出場・世界選手権メダル・主要団体挑戦者・国別代表、その他団体王者、国内王者・主要団体出場の順に格付けし、両選手の実績差に応じて、予想を最大で15ポイント程度まで補正します。実績データはWikipedia（CC BY-SAライセンス、出典は各選手のWikipediaページ）から取得しています。実績を反映したカードには、その旨を注記しています。あくまで参考値です。</p>
 
 <h2>注意点</h2>
@@ -343,6 +341,6 @@ gtag('config', 'G-C2GC7K3Q5D');
         <p>データ出典：Wikipedia等の公開情報を基に作成したユーザーのデータベース。入場者数は主催者発表の数値です。</p>
         <p>未発表情報は掲載していません。掲載内容は公開済みの大会情報・試合結果のみです。</p>
       <p>各パネルを選ぶと、その大会の詳細（勝敗表）へ移動します。開催地・都道府県の表記は公開用に整えています。</p><p><a href="about-data">データの引用・リンクについて</a></p></div>
-    <p class="trust-line">データ更新日：2026年12月23日｜出典：<a href="about-data.html">データの引用・リンクについて</a>｜訂正のご連絡：<a href="https://x.com/nocontest_dd" target="_blank" rel="noopener">X @nocontest_dd</a></p></footer>
+    <p class="trust-line">データ更新日：2027年1月1日｜出典：<a href="about-data">データの引用・リンクについて</a>｜訂正のご連絡：<a href="https://x.com/nocontest_dd" target="_blank" rel="noopener">X @nocontest_dd</a></p></footer>
 </body>
 </html>
